@@ -15,3 +15,5 @@ services:
       start_period: 5s
     security_opt:
       - no-new-privileges:true
+    volumes:
+      - ./data/api:/usr/share/nginx/html/api
