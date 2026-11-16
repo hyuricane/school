@@ -9,21 +9,21 @@ export function Navbar({ config }: { config: ProgramConfig }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#090d16]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#090d16]/90 backdrop-blur-xl">
       {/* Top micro-banner */}
-      <div className="border-b border-white/5 bg-slate-950/40 px-4 py-1.5 text-xs text-slate-400">
+      <div className="border-b border-white/5 bg-slate-950/60 px-4 py-1.5 text-xs text-slate-400">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="font-medium text-slate-300">
-              {config.program.accreditation.body} Terakreditasi {config.program.accreditation.rating}
+            <span className="flex h-1.5 w-1.5 bg-cyan-400 animate-pulse" />
+            <span className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
+              {config.program.accreditation.body} • TERAKREDITASI {config.program.accreditation.rating}
             </span>
-            <span className="hidden sm:inline text-slate-600">•</span>
-            <span className="hidden sm:inline text-slate-400">
+            <span className="hidden sm:inline text-slate-600">|</span>
+            <span className="hidden sm:inline font-mono text-[11px] text-slate-400">
               {config.program.accreditation.international}
             </span>
           </div>
-          <div className="text-slate-400 hidden md:block">
+          <div className="text-slate-400 hidden md:block font-mono text-[11px]">
             {config.program.hospital} • {config.program.institution}
           </div>
         </div>
@@ -32,14 +32,14 @@ export function Navbar({ config }: { config: ProgramConfig }) {
       {/* Main Navbar */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-            <Shield className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-black transition-colors">
+            <Shield className="h-4 w-4" />
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-tight text-white group-hover:text-cyan-400 transition-colors">
+            <span className="text-sm font-bold tracking-wider text-white group-hover:text-cyan-400 transition-colors">
               PPDS ILMU BEDAH SARAF
             </span>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-[11px] text-slate-400 font-mono tracking-tight">
               FKUI — RSCM JAKARTA
             </span>
           </div>
@@ -53,7 +53,7 @@ export function Navbar({ config }: { config: ProgramConfig }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-cyan-500/20 hover:brightness-110 transition-all"
+                  className="ml-3 inline-flex items-center gap-1.5 border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300 hover:bg-cyan-500 hover:text-black transition-all"
                 >
                   <span>{item.label}</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -64,7 +64,7 @@ export function Navbar({ config }: { config: ProgramConfig }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
+                className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
               >
                 {item.label}
               </Link>
@@ -76,7 +76,7 @@ export function Navbar({ config }: { config: ProgramConfig }) {
         <div className="flex lg:hidden">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-white"
+            className="p-2 text-slate-400 hover:bg-white/5 hover:text-white"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -87,15 +87,15 @@ export function Navbar({ config }: { config: ProgramConfig }) {
       {/* Mobile Drawer */}
       {isOpen && (
         <div className="border-b border-white/10 bg-[#090d16] px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-2">
+          <nav className="flex flex-col gap-1">
             {config.navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                className={`px-3 py-2 text-xs font-mono uppercase tracking-wider ${
                   item.isCta
-                    ? "bg-cyan-500 text-white text-center font-semibold"
+                    ? "bg-cyan-500 text-black text-center font-bold"
                     : "text-slate-300 hover:bg-white/5 hover:text-white"
                 }`}
               >

@@ -4,41 +4,41 @@ import type { Facility } from "@/types";
 
 export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
   return (
-    <section className="py-16 md:py-24 border-t border-white/5 bg-slate-950/70">
+    <section className="py-16 md:py-24 border-b border-white/10 bg-slate-950/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-3 py-1 text-xs font-semibold text-cyan-300 mb-3">
+            <div className="inline-flex items-center gap-2 border border-cyan-500/30 bg-cyan-950/40 px-3 py-1 text-xs font-mono font-semibold text-cyan-300 uppercase tracking-wider mb-3">
               Fasilitas & Infrastruktur
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight uppercase">
               Pusat Pelatihan Mikrobedah & Laboratorium Simulasi
             </h2>
-            <p className="mt-2 text-slate-400 text-sm sm:text-base max-w-2xl">
+            <p className="mt-2 text-slate-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
               Fasilitas wet-lab berstandar internasional, suite MRI intraoperatif bergerak 3-Tesla, dan jejaring rotasi 4 rumah sakit rujukan utama di Jakarta.
             </p>
           </div>
           <Link
             href="/facilities"
-            className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+            className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
           >
             <span>Detail Semua Fasilitas</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Facilities Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Facilities Grid - sharp technical cells */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-white/10 p-px">
           {facilities.map((fac) => (
             <div
               key={fac.id}
-              className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-md glass-card-hover flex flex-col justify-between"
+              className="bg-[#090d16] p-6 hover:bg-slate-900/60 transition-colors flex flex-col justify-between"
             >
               <div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-4">
+                <div className="flex h-10 w-10 items-center justify-center bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-4">
                   <Microscope className="h-5 w-5" />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-1">
+                <h3 className="text-base sm:text-lg font-bold text-white mb-1">
                   {fac.name}
                 </h3>
                 <div className="text-xs font-mono text-cyan-400 mb-3">
@@ -49,8 +49,8 @@ export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/5 space-y-1.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="pt-4 border-t border-white/5 space-y-1.5 font-mono">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                   Fitur Utama:
                 </span>
                 {fac.features.slice(0, 3).map((feat, i) => (

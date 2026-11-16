@@ -13,31 +13,31 @@ export default async function FacilitiesPage() {
     <div className="py-12 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-3.5 py-1 text-xs font-semibold text-cyan-300">
+          <div className="inline-flex items-center gap-2 border border-cyan-500/30 bg-cyan-950/40 px-3.5 py-1 text-xs font-mono font-semibold text-cyan-300 uppercase tracking-wider">
             <Microscope className="h-3.5 w-3.5" />
             <span>Fasilitas & Infrastruktur Mutakhir</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
             Laboratorium Simulasi & Jejaring Rumah Sakit
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             Pusat keunggulan pendidikan yang menyediakan sarana pelatihan bedah saraf dengan teknologi mutakhir untuk memastikan kesiapan operasi mandiri yang aman dan presisi tinggi.
           </p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           {facilities.map((fac) => (
             <div
               key={fac.id}
-              className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 md:p-10 backdrop-blur-md space-y-6"
+              className="border border-white/10 bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-6"
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-white/10 gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-                    <Building2 className="h-6 w-6" />
+                  <div className="flex h-11 w-11 items-center justify-center bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+                    <Building2 className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-white">
+                    <h2 className="text-lg sm:text-xl font-bold text-white">
                       {fac.name}
                     </h2>
                     <div className="flex items-center gap-1.5 text-xs text-cyan-400 font-mono mt-1">
@@ -48,17 +48,17 @@ export default async function FacilitiesPage() {
                 </div>
               </div>
 
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 {fac.description}
               </p>
 
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-3">
                   Kelengkapan & Fitur Unggulan:
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {fac.features.map((feat, i) => (
-                    <div key={i} className="flex items-center gap-2.5 rounded-2xl bg-slate-950/60 border border-white/5 p-3.5 text-xs sm:text-sm text-slate-200">
+                    <div key={i} className="flex items-center gap-2.5 bg-slate-950/80 border border-white/5 p-3.5 text-xs text-slate-200 font-mono">
                       <Check className="h-4 w-4 text-cyan-400 shrink-0" />
                       <span>{feat}</span>
                     </div>

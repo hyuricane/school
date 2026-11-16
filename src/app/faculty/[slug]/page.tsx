@@ -19,7 +19,6 @@ export default async function FacultyDetailPage({
   const doc = await getFacultyBySlug(slug);
 
   if (!doc) {
-    // If specific detailed JSON file doesn't exist, we fall back to list summary
     const all = await getFacultyList();
     const summary = all.find((d) => d.slug === slug);
     if (!summary) notFound();
@@ -29,16 +28,16 @@ export default async function FacultyDetailPage({
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
           <Link
             href="/faculty"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-cyan-400 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Kembali ke Staf Pengajar</span>
           </Link>
-          <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-8 backdrop-blur-md space-y-4">
-            <h1 className="text-2xl sm:text-3xl font-bold text-white">{summary.name}</h1>
-            <div className="text-sm text-cyan-400 font-medium">{summary.role}</div>
+          <div className="border border-white/10 bg-slate-900/60 p-8 backdrop-blur-md space-y-4">
+            <h1 className="text-2xl sm:text-3xl font-bold text-white uppercase">{summary.name}</h1>
+            <div className="text-sm text-cyan-400 font-mono">{summary.role}</div>
             <div className="text-xs text-slate-400">{summary.academicRank}</div>
-            <div className="pt-4 border-t border-white/5 text-xs text-slate-300">
+            <div className="pt-4 border-t border-white/5 text-xs font-mono text-slate-300">
               Jadwal Praktek Konsultasi: {summary.clinicDays}
             </div>
           </div>
@@ -52,50 +51,50 @@ export default async function FacultyDetailPage({
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
         <Link
           href="/faculty"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-cyan-400 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Kembali ke Staf Pengajar</span>
         </Link>
 
-        {/* Doctor Header Profile */}
-        <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-10 backdrop-blur-md space-y-6">
+        {/* Doctor Header Profile - sharp box */}
+        <div className="border border-white/10 bg-slate-900/60 p-6 sm:p-10 backdrop-blur-md space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-white/10">
             <div className="flex items-center gap-5">
-              <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-cyan-600 to-blue-700 text-white font-bold text-2xl shadow-xl shadow-cyan-500/20">
+              <div className="flex h-16 w-16 items-center justify-center bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono font-bold text-xl">
                 {doc.name.slice(0, 2)}
               </div>
               <div>
-                <span className="rounded-full bg-cyan-950/80 border border-cyan-500/30 px-3 py-0.5 text-xs font-mono text-cyan-300">
+                <span className="border border-cyan-500/30 bg-cyan-950/80 px-2.5 py-0.5 text-[11px] font-mono text-cyan-300 uppercase">
                   {doc.specialty}
                 </span>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                <h1 className="text-2xl sm:text-3xl font-black text-white mt-1 uppercase">
                   {doc.name}
                 </h1>
-                <div className="text-sm text-cyan-400 font-medium">{doc.title}</div>
+                <div className="text-xs sm:text-sm text-cyan-400 font-mono">{doc.title}</div>
                 <div className="text-xs text-slate-400">{doc.academicRank}</div>
               </div>
             </div>
 
-            <div className="flex sm:flex-col items-center sm:items-end gap-3 text-xs">
-              <div className="rounded-xl bg-slate-950/80 border border-white/10 p-3 text-center sm:text-right">
-                <div className="text-xs text-slate-400">Scopus H-Index</div>
+            <div className="flex sm:flex-col items-center sm:items-end gap-3 text-xs font-mono">
+              <div className="border border-white/10 bg-slate-950 p-3 text-center sm:text-right">
+                <div className="text-[10px] uppercase tracking-wider text-slate-400">Scopus H-Index</div>
                 <div className="text-xl font-bold text-cyan-400">{doc.metrics.hIndex}</div>
-                <div className="text-[11px] text-slate-400">{doc.metrics.citations} Sitasi</div>
+                <div className="text-[10px] text-slate-400">{doc.metrics.citations} Sitasi</div>
               </div>
             </div>
           </div>
 
-          <div className="text-sm text-slate-300 leading-relaxed">
+          <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             {doc.bio}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
             <div className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-cyan-400" />
               <span>{doc.email}</span>
             </div>
-            <span>•</span>
+            <span>|</span>
             <div>{doc.affiliations.join(" • ")}</div>
           </div>
         </div>
@@ -103,33 +102,33 @@ export default async function FacultyDetailPage({
         {/* Education & Clinic Schedule Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Education */}
-          <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <div className="border border-white/10 bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4">
+            <h2 className="text-base font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
               <GraduationCap className="h-5 w-5 text-cyan-400" />
               <span>Riwayat Pendidikan & Fellowship</span>
             </h2>
-            <ul className="space-y-3">
+            <ul className="space-y-3 font-mono">
               {doc.education.map((edu, i) => (
-                <li key={i} className="text-xs sm:text-sm text-slate-300 border-l-2 border-cyan-500/40 pl-3 py-0.5">
+                <li key={i} className="text-xs text-slate-300 border-l-2 border-cyan-500/40 pl-3 py-0.5">
                   <div className="font-semibold text-white">{edu.degree}</div>
-                  <div className="text-xs text-slate-400">{edu.institution} ({edu.year})</div>
+                  <div className="text-[11px] text-slate-400">{edu.institution} ({edu.year})</div>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Clinic Schedule */}
-          <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <div className="border border-white/10 bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4">
+            <h2 className="text-base font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
               <Calendar className="h-5 w-5 text-cyan-400" />
               <span>Jadwal Pelayanan Klinis</span>
             </h2>
-            <ul className="space-y-3">
+            <ul className="space-y-3 font-mono">
               {doc.clinicSchedule.map((sched, i) => (
-                <div key={i} className="rounded-2xl bg-slate-950/60 border border-white/5 p-4 text-xs sm:text-sm space-y-1">
+                <div key={i} className="bg-slate-950 border border-white/5 p-4 text-xs space-y-1">
                   <div className="font-semibold text-white">{sched.hospital}</div>
-                  <div className="text-cyan-400 text-xs font-mono">{sched.days}</div>
-                  <div className="text-slate-400 text-xs">{sched.hours}</div>
+                  <div className="text-cyan-400 font-mono">{sched.days}</div>
+                  <div className="text-slate-400">{sched.hours}</div>
                 </div>
               ))}
             </ul>
@@ -138,15 +137,15 @@ export default async function FacultyDetailPage({
 
         {/* Publications */}
         {doc.publications && doc.publications.length > 0 && (
-          <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <div className="border border-white/10 bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4">
+            <h2 className="text-base font-bold text-white flex items-center gap-2 uppercase tracking-wider font-mono">
               <BookOpen className="h-5 w-5 text-cyan-400" />
               <span>Publikasi Ilmiah Unggulan</span>
             </h2>
             <div className="space-y-3">
               {doc.publications.map((pub, i) => (
-                <div key={i} className="rounded-2xl bg-slate-950/60 border border-white/5 p-4 space-y-1.5">
-                  <div className="text-sm font-semibold text-white">{pub.title}</div>
+                <div key={i} className="bg-slate-950 border border-white/5 p-4 space-y-1.5 font-mono">
+                  <div className="text-xs sm:text-sm font-semibold text-white">{pub.title}</div>
                   <div className="text-xs text-slate-400">
                     <span className="text-cyan-400">{pub.journal}</span> ({pub.year})
                   </div>
