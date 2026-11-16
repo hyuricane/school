@@ -98,7 +98,7 @@ export function Footer({ config }: { config: ProgramConfig }) {
 
         {/* Bottom bar */}
         <div className="mt-12 border-t border-slate-200 dark:border-white/5 pt-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono">
-          <p>© {new Date().getFullYear()} {config.program.shortName} FKUI - RSUPN Dr. Cipto Mangunkusumo.</p>
+          <p>© 2026 {config.program.shortName} FKUI - RSUPN Dr. Cipto Mangunkusumo.</p>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <span className="text-[11px] text-slate-500">Theme:</span>

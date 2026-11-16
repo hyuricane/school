@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, GraduationCap, CheckCircle } from "lucide-react";
+import { ArrowRight, GraduationCap, CheckCircle } from "lucide-react";
 import type { AdmissionInfo } from "@/types";
 
 export function AdmissionCta({ admission }: { admission: AdmissionInfo }) {

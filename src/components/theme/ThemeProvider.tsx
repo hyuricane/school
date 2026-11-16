@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark" | "system";
 
@@ -12,51 +12,56 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("theme-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("theme-change", callback);
+  };
+}
+
+function getThemeSnapshot(): Theme {
+  return (localStorage.getItem("theme") as Theme) || "system";
+}
+
+function getThemeServerSnapshot(): Theme {
+  return "system";
+}
+
+function subscribeMediaQuery(callback: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getSystemSnapshot(): boolean {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function getSystemServerSnapshot(): boolean {
+  return true;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("system");
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("dark");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
+  const systemPrefersDark = useSyncExternalStore(subscribeMediaQuery, getSystemSnapshot, getSystemServerSnapshot);
+
+  const resolvedTheme: "light" | "dark" =
+    theme === "dark" || (theme === "system" && systemPrefersDark) ? "dark" : "light";
 
   useEffect(() => {
-    setMounted(true);
-    const savedTheme = (localStorage.getItem("theme") as Theme) || "system";
-    setThemeState(savedTheme);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    function applyTheme() {
-      const isDark =
-        theme === "dark" || (theme === "system" && mediaQuery.matches);
-
-      if (isDark) {
-        document.documentElement.classList.add("dark");
-        setResolvedTheme("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-        setResolvedTheme("light");
-      }
+    if (resolvedTheme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
     }
-
-    applyTheme();
-
-    const handleChange = () => {
-      if (theme === "system") {
-        applyTheme();
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [theme, mounted]);
+  }, [resolvedTheme]);
 
   const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
     try {
       localStorage.setItem("theme", newTheme);
+      window.dispatchEvent(new Event("theme-change"));
     } catch {}
   };
 

@@ -1,7 +1,7 @@
 import { getFacultyList, getFacultyBySlug } from "@/lib/api";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Mail, Award, GraduationCap, Calendar, BookOpen, ExternalLink } from "lucide-react";
+import { ArrowLeft, Mail, GraduationCap, Calendar, BookOpen, ExternalLink } from "lucide-react";
 
 export async function generateStaticParams() {
   const faculty = await getFacultyList();
