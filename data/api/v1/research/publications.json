@@ -1,0 +1,46 @@
+[
+  {
+    "id": "pub-01",
+    "title": "Endovascular Coiling vs Microsurgical Clipping in Complex Anterior Communicating Aneurysms: A 10-Year Clinical Cohort at National Referral Hospital",
+    "authors": ["Ahmad Fauzi", "Rian Hidayat", "Dewi Sartika", "Budi Santoso"],
+    "journal": "World Neurosurgery",
+    "year": 2025,
+    "doi": "https://doi.org/10.1016/j.wneu.2025.01.042",
+    "division": "Vaskular & Endovaskular",
+    "indexing": "Scopus Q1",
+    "abstract": "Cohort observasional 10 tahun membandingkan tingkat oklusi total dan luaran morbiditas fungsional mRS 90 hari pada 420 kasus aneurisma ACoA kompleks di pusat rujukan nasional Indonesia."
+  },
+  {
+    "id": "pub-02",
+    "title": "Molecular Stratification and 5-ALA Fluorescence-Guided Resection in Adult Glioblastoma: The Jakarta Experience",
+    "authors": ["Budi Santoso", "Ratna Wulandari", "Agus Setiawan"],
+    "journal": "Neurosurgical Focus",
+    "year": 2024,
+    "doi": "https://doi.org/10.3171/2024.08.FOCUS24312",
+    "division": "Onkologi & Skull Base",
+    "indexing": "Scopus Q1",
+    "abstract": "Analisis dampak pembedahan panduan fluoresensi 5-ALA terhadap tingkat reseksi total dan kesintasan hidup (progression-free survival) pada glioblastoma dewasa dengan korelasi status mutasi IDH-1."
+  },
+  {
+    "id": "pub-03",
+    "title": "Percutaneous Biportal Endoscopic Decompression for Lumbar Spinal Stenosis: Early Clinical Results and Learning Curve Analysis",
+    "authors": ["Hendra Kusuma", "Arief Wibowo", "Ilham Pratama"],
+    "journal": "Spine Journal",
+    "year": 2024,
+    "doi": "https://doi.org/10.1016/j.spinee.2024.05.019",
+    "division": "Spine & Saraf Tepi",
+    "indexing": "Scopus Q1",
+    "abstract": "Evaluasi kurva pembelajaran teknik UBE (Unilateral Biportal Endoscopy) pada 85 kasus stenosis foraminal lumbal lansia dengan tingkat komplikasi minimal dan pemulihan cepat."
+  },
+  {
+    "id": "pub-04",
+    "title": "Continuous Multimodal ICP and Brain Tissue Oxygenation (PbtO2) Monitoring in Severe Traumatic Brain Injury: Association with Long-Term Neurocognitive Outcome",
+    "authors": ["Ilham Pratama", "Ahmad Fauzi", "Siti Nurhaliza"],
+    "journal": "Journal of Neurotrauma",
+    "year": 2024,
+    "doi": "https://doi.org/10.1089/neu.2024.0118",
+    "division": "Neurotrauma & NICU",
+    "indexing": "Scopus Q1",
+    "abstract": "Pemberian target terapi bertingkat dengan monitor PbtO2 dan ICP berkorelasi signifikan dengan penurunan mortalitas pada pasien cedera kepala tertutup berat."
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "slug": "dr-ahmad-fauzi",
+  "name": "Dr. dr. Ahmad Fauzi, Sp.BS(K)",
+  "title": "Ketua Divisi Bedah Saraf Vaskular & Endovaskular",
+  "academicRank": "Lektor Kepala / Dokter Pendidik Klinis Utama",
+  "email": "ahmad.fauzi@ui.ac.id",
+  "affiliations": ["RSUPN Dr. Cipto Mangunkusumo", "FKUI"],
+  "specialty": "Vaskular & Endovaskular",
+  "bio": "Pakar bedah saraf vaskular terkemuka dengan pengalaman klinis lebih dari 18 tahun. Memimpin program pelatihan mikro-anastomosis dan intervensi stroke hiperakut di Indonesia.",
+  "education": [
+    { "degree": "Dokter Spesialis Bedah Saraf (Sp.BS)", "institution": "Universitas Indonesia", "year": 2008 },
+    { "degree": "Fellowship in Cerebrovascular & Skull Base Surgery", "institution": "Shinshu University, Japan", "year": 2012 },
+    { "degree": "Doktor Ilmu Kedokteran (Dr.)", "institution": "Universitas Indonesia", "year": 2018 }
+  ],
+  "clinicSchedule": [
+    { "hospital": "Poli Bedah Saraf RSCM Kencana", "days": "Selasa & Kamis", "hours": "14:00 - 17:00 WIB" }
+  ],
+  "metrics": {
+    "scopusId": "57201948201",
+    "hIndex": 15,
+    "citations": 840
+  },
+  "publications": [
+    {
+      "title": "Endovascular Coiling vs Microsurgical Clipping in Complex Anterior Communicating Aneurysms: A 10-Year Clinical Cohort at National Referral Hospital",
+      "journal": "World Neurosurgery",
+      "year": 2025,
+      "doi": "https://doi.org/10.1016/j.wneu.2025.01.042"
+    },
+    {
+      "title": "Outcomes of Emergent Mechanical Thrombectomy for Large Vessel Occlusion in Indonesian Tertiary Stroke Center",
+      "journal": "Journal of Clinical Neuroscience",
+      "year": 2024,
+      "doi": "https://doi.org/10.1016/j.jocn.2024.04.015"
+    }
+  ]
+}

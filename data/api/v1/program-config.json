@@ -1,0 +1,32 @@
+{
+  "program": {
+    "name": "Program Studi Spesialis Bedah Saraf",
+    "shortName": "PPDS Ilmu Bedah Saraf",
+    "institution": "Fakultas Kedokteran Universitas Indonesia",
+    "hospital": "RSUPN Dr. Cipto Mangunkusumo",
+    "accreditation": {
+      "rating": "Unggul",
+      "body": "LAM-PTKes",
+      "international": "WFME Recognition Status",
+      "validUntil": "2029"
+    },
+    "tagline": "Pioneering Neurosurgical Excellence, Research & Clinical Mastery",
+    "description": "Program pendidikan dokter spesialis bedah saraf terkemuka di Indonesia yang memadukan pelatihan mikrobedah mutakhir, volume kasus rujukan nasional, dan riset translasi bereputasi internasional.",
+    "contact": {
+      "secretariat": "Departemen Bedah Saraf FKUI - Gedung A Lantai 5, RSUPN Dr. Cipto Mangunkusumo",
+      "address": "Jl. Diponegoro No. 71, Jakarta Pusat, DKI Jakarta 10430",
+      "phone": "+62 21 3148566",
+      "email": "bedahsaraf.fkui@ui.ac.id",
+      "website": "https://fk.ui.ac.id/departemen/departemen-ilmu-bedah-saraf.html"
+    }
+  },
+  "navigation": [
+    { "label": "Beranda", "href": "/" },
+    { "label": "Kurikulum & Tahap", "href": "/curriculum" },
+    { "label": "Divisi Sub-Spesialis", "href": "/divisions" },
+    { "label": "Konsulen & Staf", "href": "/faculty" },
+    { "label": "Fasilitas & Lab", "href": "/facilities" },
+    { "label": "Riset & Publikasi", "href": "/research" },
+    { "label": "Penerimaan PPDS", "href": "/admission", "isCta": true }
+  ]
+}

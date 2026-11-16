@@ -1,0 +1,38 @@
+[
+  {
+    "id": "wet-lab",
+    "name": "Microsurgery Skills & Simulation Wet-Lab",
+    "location": "Gedung IASTH Lantai 4, Kampus Salemba FKUI",
+    "description": "Fasilitas pelatihan mikrobedah 12-stasiun kerja berstandar internasional, dilengkapi dengan mikroskop Carl Zeiss OPMI, sistem perfusi pembuluh tiruan, instrumen mikro berpresisi tinggi, dan rekaman video 4K untuk evaluasi objektif kelancaran diseksi.",
+    "features": [
+      "12 Stasiun Kerja Mikrobedah Individual",
+      "Mikroskop Operasi Berdaya Pembesaran Tinggi",
+      "Model Latihan Kateterisasi Endovaskular Silikon 3D",
+      "Sistem Penilaian Objektif OSCE & Global Rating Scale"
+    ]
+  },
+  {
+    "id": "intraoperative-mri",
+    "name": "Intraoperative 3T MRI & Hybrid Surgical Suite",
+    "location": "Gedung Bedah Pusat Terpadu, RSUPN Dr. Cipto Mangunkusumo",
+    "description": "Kamar operasi canggih yang terhubung langsung dengan pemindai MRI 3-Tesla intraoperatif. Memungkinkan pemindaian real-time saat operasi pengangkatan tumor otak untuk memastikan reseksi maksimal dan keselamatan fungsional saraf pasien.",
+    "features": [
+      "Scanner 3-Tesla Intraoperatif Bergerak",
+      "Navigasi Bedah 3D Terintegrasi StealthStation S8",
+      "Sistem Pemantauan Neurofisiologi Intraoperatif (IONM)",
+      "Pencahayaan LED Khusus Pembedahan Saraf Presisi"
+    ]
+  },
+  {
+    "id": "teaching-network",
+    "name": "Jejaring 4 Rumah Sakit Pendidikan Rujukan Utama",
+    "location": "Jakarta Raya",
+    "description": "Residen menjalani rotasi terstruktur di pusat-pusat keunggulan spesifik: RSUPN Dr. Cipto Mangunkusumo (rujukan umum & riset), RS Pusat Otak Nasional (spesialisasi stroke & vaskular), RS Kanker Dharmais (neuro-onkologi komprehensif), dan RS Fatmawati (neurotrauma akut).",
+    "features": [
+      "RSUPN Dr. Cipto Mangunkusumo (Rumah Sakit Pendidikan Utama)",
+      "RS Pusat Otak Nasional Prof. Dr. dr. Mahar Mardjono (RS Jejaring Khusus)",
+      "RS Kanker Dharmais (RS Jejaring Onkologi)",
+      "RS Fatmawati (RS Jejaring Neurotrauma & Spine)"
+    ]
+  }
+]

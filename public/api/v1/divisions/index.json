@@ -1,0 +1,68 @@
+[
+  {
+    "id": "neuro-vascular",
+    "order": "01",
+    "title": "Divisi Bedah Saraf Vaskular & Endovaskular",
+    "badge": "Advanced Microvascular",
+    "summary": "Tata laksana mikrobedah terbuka dan intervensi endovaskular pada aneurisma intrakranial, malformasi arteri-vena (AVM), dural AVF, cavernoma, serta penanganan stroke iskemik akut.",
+    "leadDoctor": "Dr. dr. Ahmad Fauzi, Sp.BS(K)",
+    "annualCases": "750+ Kasus Bedah & Intervensi",
+    "keyTech": ["Hybrid Operating Room", "Biplane Digital Subtraction Angiography", "ICG Videoangiography FLOW 800"],
+    "icon": "Activity"
+  },
+  {
+    "id": "neuro-oncology",
+    "order": "02",
+    "title": "Divisi Neuro-Onkologi & Dasar Tengkorak",
+    "badge": "Precision Skull Base",
+    "summary": "Reseksi tumor otak primer, glioma ganas, meningioma dasar tengkorak, schwannoma vestibular, dan tumor hipofisis dengan bantuan neuronavigasi 3D dan pemantauan neurofisiologi intraoperatif.",
+    "leadDoctor": "Prof. Dr. dr. Budi Santoso, Sp.BS(K)",
+    "annualCases": "620+ Kasus Reseksi Tumor",
+    "keyTech": ["Intraoperative MRI / CT Suite", "Robotic Exoscope", "Endoskopik Transnasal Dasar Tengkorak"],
+    "icon": "Target"
+  },
+  {
+    "id": "spine",
+    "order": "03",
+    "title": "Divisi Tulang Belakang & Saraf Tepi",
+    "badge": "Minimally Invasive Spine",
+    "summary": "Penanganan komprehensif kelainan degeneratif tulang belakang, skoliosis, tumor medula spinalis, trauma servikal-torakolumbal, serta rekonstruksi saraf tepi menggunakan teknik invasif minimal.",
+    "leadDoctor": "Dr. dr. Hendra Kusuma, Sp.BS(K)",
+    "annualCases": "800+ Rekonstruksi & Stabilisasi Spine",
+    "keyTech": ["Spinal Neuronavigation O-Arm", "Full-Endoscopic Spine Surgery", "Intraoperative Neuromonitoring (IONM)"],
+    "icon": "ShieldCheck"
+  },
+  {
+    "id": "pediatric",
+    "order": "04",
+    "title": "Divisi Bedah Saraf Anak (Pediatrik)",
+    "badge": "Pediatric Microsurgery",
+    "summary": "Penanganan kasus kelainan kongenital kraniofasial, kraniosinostosis, hidrosefalus neonatus, disrafisme spinal kompleks, dan tumor fossa posterior pediatrik dengan pendekatan multidisiplin.",
+    "leadDoctor": "Dr. dr. Ratna Wulandari, Sp.BS(K)",
+    "annualCases": "400+ Kasus Bedah Saraf Anak",
+    "keyTech": ["Endoscopic Third Ventriculostomy (ETV)", "Distraction Osteogenesis Kraniofasial", "Poli Terpadu Pediatrik"],
+    "icon": "HeartHandshake"
+  },
+  {
+    "id": "neurotrauma",
+    "order": "05",
+    "title": "Divisi Neurotrauma & Perawatan Kritis",
+    "badge": "Critical Neuro-Care",
+    "summary": "Pusat rujukan nasional penanganan trauma kranioserebral parah, cedera medula spinalis akut, resusitasi intrakranial dini, dan tata laksana lanjutan di Neurointensive Care Unit (NICU).",
+    "leadDoctor": "Dr. dr. Ilham Pratama, Sp.BS(K)",
+    "annualCases": "1,200+ Pasien Trauma & Emergensi",
+    "keyTech": ["Continuous Multimodal ICP / PbtO2 Monitoring", "Protokol Dekompresi TIK Agresif", "Unit Reanimasi Trauma"],
+    "icon": "AlertTriangle"
+  },
+  {
+    "id": "functional",
+    "order": "06",
+    "title": "Divisi Fungsional, Epilepsi & Nyeri",
+    "badge": "Neuromodulation Pioneer",
+    "summary": "Inovasi Deep Brain Stimulation (DBS) untuk Penyakit Parkinson dan distonia, bedah reseksi epileptogenik terpandu elektrokortikografi (ECoG), serta mikrovaskular dekompresi (MVD) trigeminal neuralgia.",
+    "leadDoctor": "Dr. dr. Gita Sasmita, Sp.BS(K)",
+    "annualCases": "250+ Prosedur Neuromodulasi & Fungsional",
+    "keyTech": ["Frame-based & Frameless Stereotactic Systems", "Microelectrode Recording (MER)", "Intraoperative ECoG 64-Channel"],
+    "icon": "Cpu"
+  }
+]

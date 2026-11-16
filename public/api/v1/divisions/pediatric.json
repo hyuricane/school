@@ -1,0 +1,24 @@
+{
+  "id": "pediatric",
+  "order": "04",
+  "title": "Divisi Bedah Saraf Anak (Pediatrik)",
+  "badge": "Pediatric Microsurgery",
+  "leadDoctor": "Dr. dr. Ratna Wulandari, Sp.BS(K)",
+  "overview": "Divisi Bedah Saraf Anak menangani spektrum kelainan kongenital dan didapat pada sistem saraf pusat bayi dan anak, mulai dari hidrosefalus neonatus, disrafisme spinal, kraniosinostosis hingga tumor otak anak.",
+  "annualCases": "400+ Kasus Bedah Saraf Anak",
+  "residentTrainingHighlights": [
+    "Teknik Endoscopic Third Ventriculostomy (ETV) dan koagulasi pleksus koroid (CPC) pada bayi",
+    "Koreksi rekonstruksi kraniofasial multidisiplin pada kraniosinostosis kompleks",
+    "Pembedahan mikro reseksi medulloblastoma dan ependymoma fossa posterior",
+    "Tethered cord release dan penutupan mielomeningokel neonatus"
+  ],
+  "facilities": [
+    "Pediatric Operating Suite Terpadu",
+    "Karl Storz Pediatric Flexible & Rigid Neuroendoscopy",
+    "NICU & PICU Bedah Saraf Terintegrasi"
+  ],
+  "researchFocus": [
+    "Prediktor keberhasilan ETV/CPC pada hidrosefalus pasca-meningitis neonatus",
+    "Analisis molekuler subgrup medulloblastoma anak di Indonesia"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "functional",
+  "order": "06",
+  "title": "Divisi Fungsional, Epilepsi & Nyeri",
+  "badge": "Neuromodulation Pioneer",
+  "leadDoctor": "Dr. dr. Gita Sasmita, Sp.BS(K)",
+  "overview": "Divisi Fungsional memimpin kemajuan dalam bedah stereotaktik dan neuromodulasi di Indonesia. Meliputi Deep Brain Stimulation (DBS) untuk gangguan gerak, bedah reseksi epileptogenik presisi, dan penanganan sindrom nyeri neuropatik kronis.",
+  "annualCases": "250+ Prosedur Neuromodulasi & Fungsional",
+  "residentTrainingHighlights": [
+    "Perhitungan koordinat target stereotaktik Subthalamic Nucleus (STN) dan Globus Pallidus internus (GPi)",
+    "Perekaman sinyal neurofisiologi mikroelektroda (Microelectrode Recording / MER) intraoperatif",
+    "Pemasangan grid elektrokortikografi subdural (ECoG) dan Stereo-EEG (sEEG) untuk pemetaan zona bangkitan epilepsi",
+    "Dekompresi mikrovaskular (MVD) saraf kranial V dan VII untuk neuralgia trigeminal dan spasme hemifasial"
+  ],
+  "facilities": [
+    "Leksell Stereotactic System & Software Pemetaan 3D",
+    "FHC Intraoperative Microelectrode Recording (MER)",
+    "Unit Video-EEG Telemetri Presurgikal 32-Channel"
+  ],
+  "researchFocus": [
+    "Efektivitas stimulasi STN vs GPi terhadap kualitas hidup pasien Parkinson di Indonesia",
+    "Hasil kognitif pasca-lobektomi temporal anterior pada epilepsi refrakter"
+  ]
+}

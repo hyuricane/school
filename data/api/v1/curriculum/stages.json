@@ -1,0 +1,70 @@
+[
+  {
+    "stage": "01",
+    "id": "tahap-1",
+    "name": "Tahap Magang Bedah Dasar & Neuro-Emergensi",
+    "semesters": "Semester 1 - 2",
+    "duration": "12 Bulan",
+    "badge": "Fondasi Klinis & Bedah",
+    "focus": "Penguasaan prinsip bedah umum dasar, kegawatdaruratan neurotrauma akut, manajemen peningkatan tekanan intrakranial (TIK), dan tata laksana neurointensif (NICU).",
+    "competencies": [
+      "Penanganan cedera kepala berat (GCS ≤ 8) dan politrauma",
+      "Pemasangan External Ventricular Drain (EVD) & ICP monitor",
+      "Kraniotomi dekompresi darurat pada perdarahan epidural / subdural akut",
+      "Latihan mikro-diseksi dasar di Wet-Lab Bedah Saraf (50 jam)"
+    ],
+    "hospitalRotations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Fatmawati"],
+    "logbookTarget": "≥ 80 prosedur terasistensi / mandiri tersupervisi"
+  },
+  {
+    "stage": "02",
+    "id": "tahap-2",
+    "name": "Tahap Bedah Saraf Dasar & Elektif",
+    "semesters": "Semester 3 - 5",
+    "duration": "18 Bulan",
+    "badge": "Kompetensi Operatif Inti",
+    "focus": "Operasi terencana pada hidrosefalus, tumor otak konveksitas supratentorial, trauma tulang belakang tanpa komplikasi, dan kelainan infeksi susunan saraf pusat.",
+    "competencies": [
+      "Ventriculoperitoneal (VP) Shunt & Endoscopic Third Ventriculostomy (ETV)",
+      "Kraniotomi eksisi glioma & meningioma konveksitas",
+      "Laminektomi dekompresi stenosis lumbal & fusi sederhana",
+      "Koreksi disrafisme spinal (mielomeningokel) pada pasien anak"
+    ],
+    "hospitalRotations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Pusat Otak Nasional"],
+    "logbookTarget": "≥ 200 prosedur operatif terencana"
+  },
+  {
+    "stage": "03",
+    "id": "tahap-3",
+    "name": "Tahap Sub-Spesialisasi & Kasus Kompleks",
+    "semesters": "Semester 6 - 8",
+    "duration": "18 Bulan",
+    "badge": "Mikrobedah Lanjut",
+    "focus": "Rotasi intensif pada 6 divisi sub-spesialis: vaskular intrakranial, tumor dasar tengkorak (skull base), instrumentasi vertebra kompleks, bedah saraf anak lanjut, dan bedah epilepsi/fungsional.",
+    "competencies": [
+      "Asistensi mikro-kliping aneurisma intrakranial & reseksi AVM",
+      "Pendekatan dasar tengkorak (orbitozigomatik, transfenoid endoskopi)",
+      "Fusi servikal posterior & anterior (ACDF) dan reduksi deformitas",
+      "Simulasi mikrovaskular bypass end-to-side pada pembuluh 1 mm"
+    ],
+    "hospitalRotations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Kanker Dharmais", "RS Pusat Otak Nasional"],
+    "logbookTarget": "≥ 350 prosedur mikrobedah lanjut"
+  },
+  {
+    "stage": "04",
+    "id": "tahap-4",
+    "name": "Tahap Chief Resident & Kolegium Board",
+    "semesters": "Semester 9 - 10",
+    "duration": "12 Bulan",
+    "badge": "Kepemimpinan Klinis",
+    "focus": "Chief of Service pelayanan bedah saraf, memimpin tim operasi pada kasus-kasus tersier mandiri terawasi, penyelesaian publikasi tesis akhir internasional, dan ujian nasional Kolegium.",
+    "competencies": [
+      "Kepemimpinan tim jaga operasi gawat darurat dan elektif tersier",
+      "Supervisi dan bimbingan klinis terhadap residen junior",
+      "Ujian Nasional Teori (CBT) & OSCE Kolegium Bedah Saraf Indonesia",
+      "Publikasi 1 manuskrip jurnal internasional bereputasi (Scopus Q1/Q2)"
+    ],
+    "hospitalRotations": ["RSUPN Dr. Cipto Mangunkusumo"],
+    "logbookTarget": "Mandiri penuh dengan kesiapan sertifikasi spesialis"
+  }
+]

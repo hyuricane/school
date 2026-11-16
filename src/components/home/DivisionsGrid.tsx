@@ -1,0 +1,95 @@
+import Link from "next/link";
+import {
+  Activity,
+  Target,
+  ShieldCheck,
+  HeartHandshake,
+  AlertTriangle,
+  Cpu,
+  ArrowRight,
+} from "lucide-react";
+import type { DivisionSummary } from "@/types";
+
+const iconMap: Record<string, React.ElementType> = {
+  Activity,
+  Target,
+  ShieldCheck,
+  HeartHandshake,
+  AlertTriangle,
+  Cpu,
+};
+
+export function DivisionsGrid({ divisions }: { divisions: DivisionSummary[] }) {
+  return (
+    <section className="py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-3 py-1 text-xs font-semibold text-cyan-300 mb-3">
+              Keunggulan Sub-Spesialisasi
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              6 Divisi Pelatihan Klinis Terdepan
+            </h2>
+            <p className="mt-2 text-slate-400 text-sm sm:text-base max-w-2xl">
+              Residen mendapatkan eksposur langsung pada seluruh spektrum bedah saraf modern, dipandu oleh konsulen spesialis terkemuka di rumah sakit rujukan nasional.
+            </p>
+          </div>
+          <Link
+            href="/divisions"
+            className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+          >
+            <span>Eksplorasi Seluruh Divisi</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* 6 Divisions Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {divisions.map((div) => {
+            const Icon = iconMap[div.icon] || Activity;
+            return (
+              <div
+                key={div.id}
+                className="group relative rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-md glass-card-hover flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 group-hover:bg-cyan-500 group-hover:text-black transition-colors">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-xs font-mono font-bold text-slate-500">
+                      {div.order}
+                    </span>
+                  </div>
+
+                  <span className="inline-block rounded-full bg-cyan-950/60 border border-cyan-500/20 px-2.5 py-0.5 text-[11px] font-medium text-cyan-300 mb-2">
+                    {div.badge}
+                  </span>
+
+                  <h3 className="text-base font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+                    {div.title}
+                  </h3>
+
+                  <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                    {div.summary}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-white/5 space-y-2">
+                  <div className="text-[11px] text-slate-400">
+                    <span className="text-slate-500">Ketua Divisi: </span>
+                    <span className="text-slate-200 font-medium">{div.leadDoctor}</span>
+                  </div>
+                  <div className="text-[11px] text-cyan-400 font-mono">
+                    {div.annualCases}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,26 @@
+{
+  "id": "spine",
+  "order": "03",
+  "title": "Divisi Tulang Belakang & Saraf Tepi",
+  "badge": "Minimally Invasive Spine",
+  "leadDoctor": "Dr. dr. Hendra Kusuma, Sp.BS(K)",
+  "overview": "Divisi Spine berfokus pada rekonstruksi biomekanik kolumna vertebralis, reseksi tumor intradural-ekstramedular dan intramedular, koreksi deformitas, serta pembedahan saraf tepi dan pleksus brakialis.",
+  "annualCases": "800+ Rekonstruksi & Stabilisasi Spine",
+  "residentTrainingHighlights": [
+    "Teknik instrumentasi pedicle screw perkutan dan kanulasi transpedikular navigasi O-Arm",
+    "Pembedahan endoskopi spine bi-portal dan uni-portal untuk herniasi nukleus pulposus (HNP)",
+    "Dekompresi mikrosirkular mikroskopis laminektomi & korpektomi servikal",
+    "Pemanfaatan Intraoperative Neuromonitoring (MEP/SSEP) untuk mencegah cedera defisit neurologis"
+  ],
+  "facilities": [
+    "Medtronic O-Arm Multidimensional Imaging System",
+    "32-Channel NIM-Eclipse Intraoperative Neuromonitoring System",
+    "High-speed Spine Drill Midas Rex Legend",
+    "Full-Endoscopic Spine Instrumentation Kits"
+  ],
+  "researchFocus": [
+    "Evaluasi kestabilan biomekanik konstruksi servikotorakal posterior",
+    "Luaran klinis endoskopi dekompresi foraminal stenosis lumbal lansia",
+    "Regenerasi saraf tepi dengan autologus nerve grafting dan konduit kolagen"
+  ]
+}

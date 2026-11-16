@@ -1,0 +1,69 @@
+import Link from "next/link";
+import { Microscope, ArrowRight, Check } from "lucide-react";
+import type { Facility } from "@/types";
+
+export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
+  return (
+    <section className="py-16 md:py-24 border-t border-white/5 bg-slate-950/70">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-3 py-1 text-xs font-semibold text-cyan-300 mb-3">
+              Fasilitas & Infrastruktur
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Pusat Pelatihan Mikrobedah & Laboratorium Simulasi
+            </h2>
+            <p className="mt-2 text-slate-400 text-sm sm:text-base max-w-2xl">
+              Fasilitas wet-lab berstandar internasional, suite MRI intraoperatif bergerak 3-Tesla, dan jejaring rotasi 4 rumah sakit rujukan utama di Jakarta.
+            </p>
+          </div>
+          <Link
+            href="/facilities"
+            className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+          >
+            <span>Detail Semua Fasilitas</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* Facilities Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {facilities.map((fac) => (
+            <div
+              key={fac.id}
+              className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-md glass-card-hover flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-4">
+                  <Microscope className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-1">
+                  {fac.name}
+                </h3>
+                <div className="text-xs font-mono text-cyan-400 mb-3">
+                  {fac.location}
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed mb-6">
+                  {fac.description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-white/5 space-y-1.5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Fitur Utama:
+                </span>
+                {fac.features.slice(0, 3).map((feat, i) => (
+                  <div key={i} className="flex items-center gap-2 text-xs text-slate-300">
+                    <Check className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+                    <span>{feat}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
