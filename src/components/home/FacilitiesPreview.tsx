@@ -15,7 +15,7 @@ export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
               Pusat Pelatihan Mikrobedah & Laboratorium Simulasi
             </h2>
             <p className="mt-2 text-slate-600 dark:text-slate-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
-              Fasilitas wet-lab berstandar internasional, suite MRI intraoperatif bergerak 3-Tesla, dan jejaring rotasi 4 rumah sakit rujukan utama di Jakarta.
+              Fasilitas wet-lab berstandar internasional, suite hybrid bedah canggih, dan jejaring rotasi 4 rumah sakit rujukan utama di Aceh.
             </p>
           </div>
           <Link

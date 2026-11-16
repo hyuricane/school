@@ -2,7 +2,7 @@ import { getPublications } from "@/lib/api";
 import { BookOpen, ExternalLink, Award } from "lucide-react";
 
 export const metadata = {
-  title: "Riset & Publikasi Ilmiah | PPDS Bedah Saraf FKUI",
+  title: "Riset & Publikasi Ilmiah | PPDS Bedah Saraf FK USK",
   description: "Arsip publikasi jurnal internasional bereputasi (Scopus Q1/PubMed) dan riset klinis residen bedah saraf.",
 };
 

@@ -7,13 +7,13 @@
   },
   {
     "id": "stat-cases",
-    "value": "4,500+",
+    "value": "3,800+",
     "label": "Prosedur Bedah / Tahun",
     "subtext": "Di seluruh jejaring rumah sakit pendidikan utama"
   },
   {
     "id": "stat-faculty",
-    "value": "18",
+    "value": "16",
     "label": "Konsulen Sub-Spesialis",
     "subtext": "Guru besar & dokter pendidik klinis tersertifikasi"
   },
@@ -21,6 +21,6 @@
     "id": "stat-hospitals",
     "value": "4",
     "label": "Rumah Sakit Rujukan Utama",
-    "subtext": "RSCM, RS PON, RS Kanker Dharmais, RS Fatmawati"
+    "subtext": "RSUDZA, RS USK, RSUD Meuraxa, RSUD dr. Fauziah"
   }
 ]

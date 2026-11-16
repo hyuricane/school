@@ -1,6 +1,6 @@
 {
   "academicYear": "2026/2027",
-  "programName": "Program Pendidikan Dokter Spesialis (PPDS) Bedah Saraf FKUI",
+  "programName": "Program Pendidikan Dokter Spesialis (PPDS) Bedah Saraf FK USK",
   "duration": "10 Semester (5 Tahun)",
   "degree": "Dokter Spesialis Bedah Saraf - Sp.BS",
   "intakePeriods": [
@@ -67,8 +67,8 @@
     },
     {
       "step": "02",
-      "title": "Ujian SIMAK UI (TPA & Bahasa Inggris)",
-      "desc": "Ujian tertulis tersentralisasi Universitas Indonesia untuk mengukur kemampuan logika analitis dan pemahaman teks medis."
+      "title": "Ujian Masuk PPDS USK (TPA & Bahasa Inggris)",
+      "desc": "Ujian tertulis tersentralisasi Universitas Syiah Kuala untuk mengukur kemampuan logika analitis dan pemahaman teks medis."
     },
     {
       "step": "03",
@@ -78,7 +78,7 @@
     {
       "step": "04",
       "title": "Uji Keterampilan Psikomotorik & Mikro-Diseksi",
-      "desc": "Pengujian langsung koordinasi mikroskopis di Wet-Lab, keterampilan menjahit pembuluh halus, dan ketelitian manipulasi instrumen mikro."
+      "desc": "Pengujian langsung koordinasi mikroskopis di Wet-Lab FK USK, keterampilan menjahit pembuluh halus, dan ketelitian manipulasi instrumen mikro."
     },
     {
       "step": "05",
@@ -98,9 +98,9 @@
       "coverage": "SPP universitas, dana riset tesis, tunjangan bulanan, dan publikasi internasional."
     },
     {
-      "name": "Tugas Belajar RSUD / Instansi Pemerintah Daerah",
+      "name": "Tugas Belajar RSUD / Pemerintah Aceh (BPSDM)",
       "type": "Pemerintah Daerah",
-      "coverage": "Dukungan sponsor pemda untuk pemenuhan kebutuhan dokter spesialis di daerah."
+      "coverage": "Dukungan sponsor Pemerintah Aceh / Pemda untuk pemenuhan dokter spesialis di rumah sakit daerah."
     }
   ]
 }

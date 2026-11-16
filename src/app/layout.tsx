@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PPDS Ilmu Bedah Saraf FKUI - RSUPN Dr. Cipto Mangunkusumo",
+  title: "PPDS Ilmu Bedah Saraf FK USK - RSUD dr. Zainoel Abidin",
   description:
-    "Program Studi Spesialis Bedah Saraf FKUI - Pusat pendidikan bedah saraf unggulan nasional dengan kurikulum 5 tahun, 6 divisi sub-spesialisasi, dan fasilitas wet-lab canggih.",
+    "Program Studi Spesialis Bedah Saraf Fakultas Kedokteran Universitas Syiah Kuala - Pusat pendidikan bedah saraf unggulan regional & nasional dengan kurikulum 5 tahun, 6 divisi sub-spesialisasi, dan fasilitas wet-lab canggih di Banda Aceh.",
 };
 
 export default async function RootLayout({

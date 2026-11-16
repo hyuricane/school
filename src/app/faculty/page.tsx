@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Calendar, Award, ArrowRight } from "lucide-react";
 
 export const metadata = {
-  title: "Konsulen & Pendidik Klinis | PPDS Bedah Saraf FKUI",
-  description: "Daftar guru besar, konsulen sub-spesialis, dan dokter pendidik klinis PPDS Ilmu Bedah Saraf FKUI - RSCM.",
+  title: "Konsulen & Pendidik Klinis | PPDS Bedah Saraf FK USK",
+  description: "Daftar guru besar, konsulen sub-spesialis, dan dokter pendidik klinis PPDS Ilmu Bedah Saraf FK USK - RSUD dr. Zainoel Abidin.",
 };
 
 export default async function FacultyPage() {

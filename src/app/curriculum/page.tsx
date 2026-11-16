@@ -2,8 +2,8 @@ import { getCurriculumStages } from "@/lib/api";
 import { CheckCircle2, Hospital, Layers, Award } from "lucide-react";
 
 export const metadata = {
-  title: "Kurikulum & 4 Tahapan Pendidikan | PPDS Bedah Saraf FKUI",
-  description: "Struktur kurikulum 5 tahun (10 semester) PPDS Ilmu Bedah Saraf FKUI - RSUPN Dr. Cipto Mangunkusumo.",
+  title: "Kurikulum & 4 Tahapan Pendidikan | PPDS Bedah Saraf FK USK",
+  description: "Struktur kurikulum 5 tahun (10 semester) PPDS Ilmu Bedah Saraf FK USK - RSUD dr. Zainoel Abidin.",
 };
 
 export default async function CurriculumPage() {

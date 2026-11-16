@@ -41,7 +41,7 @@ export function Navbar({ config }: { config: ProgramConfig }) {
               PPDS ILMU BEDAH SARAF
             </span>
             <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-tight">
-              FKUI — RSCM JAKARTA
+              FK USK — RSUDZA BANDA ACEH
             </span>
           </div>
         </Link>

@@ -2,8 +2,8 @@ import { getFacilities } from "@/lib/api";
 import { Microscope, MapPin, Check, Building2 } from "lucide-react";
 
 export const metadata = {
-  title: "Fasilitas & Lab Simulasi | PPDS Bedah Saraf FKUI",
-  description: "Fasilitas wet-lab mikrobedah, kamar operasi intraoperative MRI 3T, dan jejaring rumah sakit pendidikan.",
+  title: "Fasilitas & Lab Simulasi | PPDS Bedah Saraf FK USK",
+  description: "Fasilitas wet-lab mikrobedah, kamar operasi hybrid, dan jejaring rumah sakit pendidikan.",
 };
 
 export default async function FacilitiesPage() {

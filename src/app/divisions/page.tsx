@@ -20,8 +20,8 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export const metadata = {
-  title: "Divisi Sub-Spesialisasi | PPDS Bedah Saraf FKUI",
-  description: "6 Divisi Sub-Spesialisasi Pelatihan Bedah Saraf FKUI - RSUPN Dr. Cipto Mangunkusumo.",
+  title: "Divisi Sub-Spesialisasi | PPDS Bedah Saraf FK USK",
+  description: "6 Divisi Sub-Spesialisasi Pelatihan Bedah Saraf FK USK - RSUD dr. Zainoel Abidin.",
 };
 
 export default async function DivisionsPage() {

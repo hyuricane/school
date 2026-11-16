@@ -2,8 +2,8 @@ import { getAdmissionInfo } from "@/lib/api";
 import { GraduationCap, Calendar, CheckCircle2, Award } from "lucide-react";
 
 export const metadata = {
-  title: "Penerimaan & Syarat Masuk PPDS | Bedah Saraf FKUI",
-  description: "Panduan lengkap syarat penerimaan dokter spesialis, tahapan ujian SIMAK & psikomotorik wet-lab, dan beasiswa.",
+  title: "Penerimaan & Syarat Masuk PPDS | Bedah Saraf FK USK",
+  description: "Panduan lengkap syarat penerimaan dokter spesialis, tahapan ujian masuk & psikomotorik wet-lab, dan beasiswa.",
 };
 
 export default async function AdmissionPage() {
@@ -22,7 +22,7 @@ export default async function AdmissionPage() {
             Panduan Seleksi & Syarat Masuk
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Informasi komprehensif bagi calon peserta didik spesialis (PPDS) Bedah Saraf FKUI - RSUPN Dr. Cipto Mangunkusumo mengenai kriteria eligibilitas, jadwal intake, tahapan seleksi psikomotorik wet-lab, dan beasiswa.
+            Informasi komprehensif bagi calon peserta didik spesialis (PPDS) Bedah Saraf FK USK - RSUD dr. Zainoel Abidin mengenai kriteria eligibilitas, jadwal intake, tahapan seleksi psikomotorik wet-lab, dan beasiswa.
           </p>
         </div>
 

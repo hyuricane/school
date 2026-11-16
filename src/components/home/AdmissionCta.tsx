@@ -21,7 +21,7 @@ export function AdmissionCta({ admission }: { admission: AdmissionInfo }) {
               </h2>
 
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                Daftarkan diri Anda untuk mengikuti seleksi masuk Program Studi Spesialis Bedah Saraf FKUI. Akses panduan lengkap persyaratan administrasi, uji psikomotorik wet-lab, dan beasiswa pemerintah.
+                Daftarkan diri Anda untuk mengikuti seleksi masuk Program Studi Spesialis Bedah Saraf FK USK. Akses panduan lengkap persyaratan administrasi, uji psikomotorik wet-lab, dan beasiswa pemerintah.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">

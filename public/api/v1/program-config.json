@@ -2,8 +2,8 @@
   "program": {
     "name": "Program Studi Spesialis Bedah Saraf",
     "shortName": "PPDS Ilmu Bedah Saraf",
-    "institution": "Fakultas Kedokteran Universitas Indonesia",
-    "hospital": "RSUPN Dr. Cipto Mangunkusumo",
+    "institution": "Fakultas Kedokteran Universitas Syiah Kuala",
+    "hospital": "RSUD dr. Zainoel Abidin",
     "accreditation": {
       "rating": "Unggul",
       "body": "LAM-PTKes",
@@ -11,13 +11,13 @@
       "validUntil": "2029"
     },
     "tagline": "Pioneering Neurosurgical Excellence, Research & Clinical Mastery",
-    "description": "Program pendidikan dokter spesialis bedah saraf terkemuka di Indonesia yang memadukan pelatihan mikrobedah mutakhir, volume kasus rujukan nasional, dan riset translasi bereputasi internasional.",
+    "description": "Program pendidikan dokter spesialis bedah saraf terkemuka di Indonesia yang memadukan pelatihan mikrobedah mutakhir, volume kasus rujukan regional & nasional, dan riset translasi bereputasi internasional.",
     "contact": {
-      "secretariat": "Departemen Bedah Saraf FKUI - Gedung A Lantai 5, RSUPN Dr. Cipto Mangunkusumo",
-      "address": "Jl. Diponegoro No. 71, Jakarta Pusat, DKI Jakarta 10430",
-      "phone": "+62 21 3148566",
-      "email": "bedahsaraf.fkui@ui.ac.id",
-      "website": "https://fk.ui.ac.id/departemen/departemen-ilmu-bedah-saraf.html"
+      "secretariat": "Departemen Bedah Saraf FK USK - Gedung Pusat Pendidikan Profesi Dokter, RSUD dr. Zainoel Abidin",
+      "address": "Jl. Tgk. Tanoh Abee, Kopelma Darussalam, Kec. Syiah Kuala, Kota Banda Aceh, Aceh 23111",
+      "phone": "+62 651 7551843",
+      "email": "bedahsaraf@fk.usk.ac.id",
+      "website": "https://fk.usk.ac.id"
     }
   },
   "navigation": [

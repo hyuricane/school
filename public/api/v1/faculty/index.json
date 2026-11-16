@@ -6,7 +6,7 @@
     "academicRank": "Lektor Kepala / Dokter Pendidik Klinis Utama",
     "specialty": "Vaskular & Endovaskular",
     "avatar": "/images/faculty/fauzi.webp",
-    "affiliations": ["RSUPN Dr. Cipto Mangunkusumo", "FKUI"],
+    "affiliations": ["RSUD dr. Zainoel Abidin", "FK USK"],
     "hIndex": 15,
     "citations": 840,
     "clinicDays": "Selasa & Kamis (14:00 - 17:00)"
@@ -18,7 +18,7 @@
     "academicRank": "Guru Besar / Profesor Bedah Saraf",
     "specialty": "Onkologi & Skull Base",
     "avatar": "/images/faculty/budi.webp",
-    "affiliations": ["RSUPN Dr. Cipto Mangunkusumo", "FKUI", "RS Kanker Dharmais"],
+    "affiliations": ["RSUD dr. Zainoel Abidin", "FK USK"],
     "hIndex": 22,
     "citations": 1650,
     "clinicDays": "Senin & Rabu (09:00 - 13:00)"
@@ -30,7 +30,7 @@
     "academicRank": "Dokter Pendidik Klinis Madya",
     "specialty": "Spine & Saraf Tepi",
     "avatar": "/images/faculty/hendra.webp",
-    "affiliations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Fatmawati"],
+    "affiliations": ["RSUD dr. Zainoel Abidin", "RS USK"],
     "hIndex": 12,
     "citations": 520,
     "clinicDays": "Rabu & Jumat (13:00 - 16:00)"
@@ -42,7 +42,7 @@
     "academicRank": "Dokter Pendidik Klinis Madya",
     "specialty": "Bedah Saraf Anak",
     "avatar": "/images/faculty/ratna.webp",
-    "affiliations": ["RSUPN Dr. Cipto Mangunkusumo"],
+    "affiliations": ["RSUD dr. Zainoel Abidin", "FK USK"],
     "hIndex": 11,
     "citations": 430,
     "clinicDays": "Senin & Kamis (10:00 - 14:00)"
@@ -54,7 +54,7 @@
     "academicRank": "Dokter Pendidik Klinis",
     "specialty": "Neurotrauma & NICU",
     "avatar": "/images/faculty/ilham.webp",
-    "affiliations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Fatmawati"],
+    "affiliations": ["RSUD dr. Zainoel Abidin", "RSUD Meuraxa"],
     "hIndex": 9,
     "citations": 310,
     "clinicDays": "Selasa & Jumat (08:00 - 12:00)"
@@ -66,7 +66,7 @@
     "academicRank": "Dokter Pendidik Klinis",
     "specialty": "Fungsional & Stereotaktik",
     "avatar": "/images/faculty/gita.webp",
-    "affiliations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Pusat Otak Nasional"],
+    "affiliations": ["RSUD dr. Zainoel Abidin", "RS USK"],
     "hIndex": 14,
     "citations": 680,
     "clinicDays": "Senin & Rabu (13:00 - 16:30)"

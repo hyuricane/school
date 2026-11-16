@@ -11,9 +11,9 @@
       "Penanganan cedera kepala berat (GCS ≤ 8) dan politrauma",
       "Pemasangan External Ventricular Drain (EVD) & ICP monitor",
       "Kraniotomi dekompresi darurat pada perdarahan epidural / subdural akut",
-      "Latihan mikro-diseksi dasar di Wet-Lab Bedah Saraf (50 jam)"
+      "Latihan mikro-diseksi dasar di Wet-Lab Bedah Saraf FK USK (50 jam)"
     ],
-    "hospitalRotations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Fatmawati"],
+    "hospitalRotations": ["RSUD dr. Zainoel Abidin", "RSUD Meuraxa"],
     "logbookTarget": "≥ 80 prosedur terasistensi / mandiri tersupervisi"
   },
   {
@@ -30,7 +30,7 @@
       "Laminektomi dekompresi stenosis lumbal & fusi sederhana",
       "Koreksi disrafisme spinal (mielomeningokel) pada pasien anak"
     ],
-    "hospitalRotations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Pusat Otak Nasional"],
+    "hospitalRotations": ["RSUD dr. Zainoel Abidin", "RS Universitas Syiah Kuala"],
     "logbookTarget": "≥ 200 prosedur operatif terencana"
   },
   {
@@ -47,7 +47,7 @@
       "Fusi servikal posterior & anterior (ACDF) dan reduksi deformitas",
       "Simulasi mikrovaskular bypass end-to-side pada pembuluh 1 mm"
     ],
-    "hospitalRotations": ["RSUPN Dr. Cipto Mangunkusumo", "RS Kanker Dharmais", "RS Pusat Otak Nasional"],
+    "hospitalRotations": ["RSUD dr. Zainoel Abidin", "RS Universitas Syiah Kuala", "RSUD Meuraxa"],
     "logbookTarget": "≥ 350 prosedur mikrobedah lanjut"
   },
   {
@@ -64,7 +64,7 @@
       "Ujian Nasional Teori (CBT) & OSCE Kolegium Bedah Saraf Indonesia",
       "Publikasi 1 manuskrip jurnal internasional bereputasi (Scopus Q1/Q2)"
     ],
-    "hospitalRotations": ["RSUPN Dr. Cipto Mangunkusumo"],
+    "hospitalRotations": ["RSUD dr. Zainoel Abidin"],
     "logbookTarget": "Mandiri penuh dengan kesiapan sertifikasi spesialis"
   }
 ]
