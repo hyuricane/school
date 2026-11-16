@@ -1,26 +1,27 @@
 import Link from "next/link";
 import { Shield, MapPin, Phone, Mail, Award, ArrowUpRight } from "lucide-react";
+import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
 import type { ProgramConfig } from "@/types";
 
 export function Footer({ config }: { config: ProgramConfig }) {
   return (
-    <footer className="border-t border-white/10 bg-slate-950 text-slate-400">
+    <footer className="border-t border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           {/* Col 1: Brand & Accreditation */}
           <div className="space-y-4 md:col-span-2">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+              <div className="flex h-9 w-9 items-center justify-center bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30">
                 <Shield className="h-5 w-5" />
               </div>
-              <span className="text-base font-bold text-white tracking-wider font-mono">
+              <span className="text-base font-bold text-slate-900 dark:text-white tracking-wider font-mono">
                 {config.program.shortName}
               </span>
             </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-md">
+            <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-md">
               {config.program.description}
             </p>
-            <div className="inline-flex items-center gap-2 border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-300 font-mono">
+            <div className="inline-flex items-center gap-2 border border-amber-600/30 dark:border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-700 dark:text-amber-300 font-mono">
               <Award className="h-4 w-4" />
               <span>
                 AKREDITASI {config.program.accreditation.rating} ({config.program.accreditation.body}) • BERLAKU HINGGA {config.program.accreditation.validUntil}
@@ -30,32 +31,32 @@ export function Footer({ config }: { config: ProgramConfig }) {
 
           {/* Col 2: Quick Links */}
           <div className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white font-mono">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
               Navigasi Program
             </h3>
             <ul className="space-y-2 text-xs font-mono">
               <li>
-                <Link href="/curriculum" className="hover:text-cyan-400 transition-colors">
+                <Link href="/curriculum" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
                   [01] Kurikulum & 4 Tahap Pelatihan
                 </Link>
               </li>
               <li>
-                <Link href="/divisions" className="hover:text-cyan-400 transition-colors">
+                <Link href="/divisions" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
                   [02] 6 Divisi Sub-Spesialisasi
                 </Link>
               </li>
               <li>
-                <Link href="/faculty" className="hover:text-cyan-400 transition-colors">
+                <Link href="/faculty" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
                   [03] Daftar Konsulen & Pendidik Klinis
                 </Link>
               </li>
               <li>
-                <Link href="/facilities" className="hover:text-cyan-400 transition-colors">
+                <Link href="/facilities" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
                   [04] Microsurgery Wet-Lab & Fasilitas
                 </Link>
               </li>
               <li>
-                <Link href="/admission" className="hover:text-cyan-400 transition-colors">
+                <Link href="/admission" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
                   [05] Panduan Seleksi PPDS
                 </Link>
               </li>
@@ -64,20 +65,20 @@ export function Footer({ config }: { config: ProgramConfig }) {
 
           {/* Col 3: Contact & Location */}
           <div className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white font-mono">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
               Sekretariat Program
             </h3>
-            <div className="space-y-2.5 text-xs text-slate-400">
+            <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
               <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
                 <span>{config.program.contact.address}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-cyan-400 shrink-0" />
+                <Phone className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
                 <span className="font-mono">{config.program.contact.phone}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-cyan-400 shrink-0" />
+                <Mail className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
                 <span className="font-mono">{config.program.contact.email}</span>
               </div>
               <div className="pt-2">
@@ -85,7 +86,7 @@ export function Footer({ config }: { config: ProgramConfig }) {
                   href={config.program.contact.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:underline font-mono"
+                  className="inline-flex items-center gap-1 text-xs text-cyan-600 dark:text-cyan-400 hover:underline font-mono"
                 >
                   <span>Portal Departemen FKUI</span>
                   <ArrowUpRight className="h-3 w-3" />
@@ -96,12 +97,15 @@ export function Footer({ config }: { config: ProgramConfig }) {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 border-t border-white/5 pt-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono">
+        <div className="mt-12 border-t border-slate-200 dark:border-white/5 pt-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono">
           <p>© {new Date().getFullYear()} {config.program.shortName} FKUI - RSUPN Dr. Cipto Mangunkusumo.</p>
-          <div className="flex gap-4">
-            <span>Next.js 16 SSG Architecture</span>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] text-slate-500">Theme:</span>
+              <ThemeSwitch />
+            </div>
             <span>|</span>
-            <span>Static JSON Data APIs</span>
+            <span>Next.js 16 SSG</span>
           </div>
         </div>
       </div>

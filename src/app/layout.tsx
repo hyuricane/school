@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import { getProgramConfig } from "@/lib/api";
 
 const geistSans = Geist({
@@ -31,12 +32,18 @@ export default async function RootLayout({
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#090d16] text-slate-100 selection:bg-cyan-500 selection:text-black">
-        <Navbar config={config} />
-        <main className="flex-1">{children}</main>
-        <Footer config={config} />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 selection:bg-cyan-500 selection:text-black transition-colors duration-150">
+        <ThemeProvider>
+          <Navbar config={config} />
+          <main className="flex-1">{children}</main>
+          <Footer config={config} />
+        </ThemeProvider>
       </body>
     </html>
   );
