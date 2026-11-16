@@ -1,9 +1,44 @@
+"use client"
+
 import Link from "next/link";
 import { Shield, MapPin, Phone, Mail, Award, ArrowUpRight } from "lucide-react";
 import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
 import type { ProgramConfig } from "@/types";
+import { useEffect, useState } from "react";
+import { getProgramConfig } from "@/lib/api";
 
-export function Footer({ config }: { config: ProgramConfig }) {
+export function Footer() {
+  const [config, setConfig] = useState<ProgramConfig>({
+    navigation: [],
+    program: {
+      name: "",
+      accreditation: {
+        body: "",
+        rating: "",
+        international: "",
+        validUntil: "",
+      },
+      hospital: "",
+      institution: "",
+      contact: {
+        phone: "",
+        email: "",
+        website: "",
+        address: "",
+        secretariat: "",
+      },
+      description: "",
+      shortName: "",
+      tagline: ""
+    }
+  });
+  useEffect(() => {
+    const fetchConfig = async () => {
+      const config = await getProgramConfig();
+      setConfig(config);
+    };
+    fetchConfig();
+  }, []);
   return (
     <footer className="border-t border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

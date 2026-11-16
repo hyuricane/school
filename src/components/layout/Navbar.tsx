@@ -1,13 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, Shield, ChevronRight } from "lucide-react";
 import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
 import type { ProgramConfig } from "@/types";
+import { getProgramConfig } from "@/lib/api";
 
-export function Navbar({ config }: { config: ProgramConfig }) {
+export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [config, setConfig] = useState<ProgramConfig>({
+    navigation: [],
+    program: {
+      name: "",
+      accreditation: {
+        body: "",
+        rating: "",
+        international: "",
+        validUntil: "",
+      },
+      hospital: "",
+      institution: "",
+      contact: {
+        phone: "",
+        email: "",
+        website: "",
+        address: "",
+        secretariat: "",
+      },
+      description: "",
+      shortName: "",
+      tagline: ""
+    }
+  });
+
+  useEffect(() => {
+    const fetchConfig = async () => {
+      const config = await getProgramConfig();
+      setConfig(config);
+    };
+    fetchConfig();
+  }, []);
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#090d16]/90 backdrop-blur-xl">
@@ -101,11 +135,10 @@ export function Navbar({ config }: { config: ProgramConfig }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`px-3 py-2 text-xs font-mono uppercase tracking-wider ${
-                  item.isCta
-                    ? "bg-cyan-500 text-black text-center font-bold"
-                    : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white"
-                }`}
+                className={`px-3 py-2 text-xs font-mono uppercase tracking-wider ${item.isCta
+                  ? "bg-cyan-500 text-black text-center font-bold"
+                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white"
+                  }`}
               >
                 {item.label}
               </Link>

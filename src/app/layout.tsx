@@ -4,7 +4,6 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
-import { getProgramConfig } from "@/lib/api";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,8 +26,6 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const config = await getProgramConfig();
-
   return (
     <html
       lang="id"
@@ -40,9 +37,9 @@ export default async function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 selection:bg-cyan-500 selection:text-black transition-colors duration-150">
         <ThemeProvider>
-          <Navbar config={config} />
+          <Navbar />
           <main className="flex-1">{children}</main>
-          <Footer config={config} />
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
