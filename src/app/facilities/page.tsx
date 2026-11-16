@@ -1,13 +1,27 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { getFacilities } from "@/lib/api";
 import { Microscope, MapPin, Check, Building2 } from "lucide-react";
+import { LoadingState } from "@/components/ui/LoadingState";
+import type { Facility } from "@/types";
 
-export const metadata = {
-  title: "Fasilitas & Lab Simulasi | PPDS Bedah Saraf FK USK",
-  description: "Fasilitas wet-lab mikrobedah, kamar operasi hybrid, dan jejaring rumah sakit pendidikan.",
-};
+export default function FacilitiesPage() {
+  const [facilities, setFacilities] = useState<Facility[] | null>(null);
 
-export default async function FacilitiesPage() {
-  const facilities = await getFacilities();
+  useEffect(() => {
+    let isMounted = true;
+    getFacilities().then((res) => {
+      if (isMounted) setFacilities(res);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!facilities) {
+    return <LoadingState endpoint="/api/v1/facilities.json" />;
+  }
 
   return (
     <div className="py-12 md:py-20">

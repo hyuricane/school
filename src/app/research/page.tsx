@@ -1,13 +1,27 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { getPublications } from "@/lib/api";
 import { BookOpen, ExternalLink, Award } from "lucide-react";
+import { LoadingState } from "@/components/ui/LoadingState";
+import type { Publication } from "@/types";
 
-export const metadata = {
-  title: "Riset & Publikasi Ilmiah | PPDS Bedah Saraf FK USK",
-  description: "Arsip publikasi jurnal internasional bereputasi (Scopus Q1/PubMed) dan riset klinis residen bedah saraf.",
-};
+export default function ResearchPage() {
+  const [publications, setPublications] = useState<Publication[] | null>(null);
 
-export default async function ResearchPage() {
-  const publications = await getPublications();
+  useEffect(() => {
+    let isMounted = true;
+    getPublications().then((res) => {
+      if (isMounted) setPublications(res);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!publications) {
+    return <LoadingState endpoint="/api/v1/research/publications.json" />;
+  }
 
   return (
     <div className="py-12 md:py-20">

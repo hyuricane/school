@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { getDivisions } from "@/lib/api";
 import Link from "next/link";
 import {
@@ -9,6 +12,8 @@ import {
   Cpu,
   ArrowRight,
 } from "lucide-react";
+import { LoadingState } from "@/components/ui/LoadingState";
+import type { DivisionSummary } from "@/types";
 
 const iconMap: Record<string, React.ElementType> = {
   Activity,
@@ -19,13 +24,22 @@ const iconMap: Record<string, React.ElementType> = {
   Cpu,
 };
 
-export const metadata = {
-  title: "Divisi Sub-Spesialisasi | PPDS Bedah Saraf FK USK",
-  description: "6 Divisi Sub-Spesialisasi Pelatihan Bedah Saraf FK USK - RSUD dr. Zainoel Abidin.",
-};
+export default function DivisionsPage() {
+  const [divisions, setDivisions] = useState<DivisionSummary[] | null>(null);
 
-export default async function DivisionsPage() {
-  const divisions = await getDivisions();
+  useEffect(() => {
+    let isMounted = true;
+    getDivisions().then((res) => {
+      if (isMounted) setDivisions(res);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!divisions) {
+    return <LoadingState endpoint="/api/v1/divisions/index.json" />;
+  }
 
   return (
     <div className="py-12 md:py-20">

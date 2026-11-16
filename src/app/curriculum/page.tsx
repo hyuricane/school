@@ -1,13 +1,27 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { getCurriculumStages } from "@/lib/api";
 import { CheckCircle2, Hospital, Layers, Award } from "lucide-react";
+import { LoadingState } from "@/components/ui/LoadingState";
+import type { CurriculumStage } from "@/types";
 
-export const metadata = {
-  title: "Kurikulum & 4 Tahapan Pendidikan | PPDS Bedah Saraf FK USK",
-  description: "Struktur kurikulum 5 tahun (10 semester) PPDS Ilmu Bedah Saraf FK USK - RSUD dr. Zainoel Abidin.",
-};
+export default function CurriculumPage() {
+  const [stages, setStages] = useState<CurriculumStage[] | null>(null);
 
-export default async function CurriculumPage() {
-  const stages = await getCurriculumStages();
+  useEffect(() => {
+    let isMounted = true;
+    getCurriculumStages().then((res) => {
+      if (isMounted) setStages(res);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!stages) {
+    return <LoadingState endpoint="/api/v1/curriculum/stages.json" />;
+  }
 
   return (
     <div className="py-12 md:py-20">

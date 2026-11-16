@@ -1,13 +1,27 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { getAdmissionInfo } from "@/lib/api";
 import { GraduationCap, Calendar, CheckCircle2, Award } from "lucide-react";
+import { LoadingState } from "@/components/ui/LoadingState";
+import type { AdmissionInfo } from "@/types";
 
-export const metadata = {
-  title: "Penerimaan & Syarat Masuk PPDS | Bedah Saraf FK USK",
-  description: "Panduan lengkap syarat penerimaan dokter spesialis, tahapan ujian masuk & psikomotorik wet-lab, dan beasiswa.",
-};
+export default function AdmissionPage() {
+  const [admission, setAdmission] = useState<AdmissionInfo | null>(null);
 
-export default async function AdmissionPage() {
-  const admission = await getAdmissionInfo();
+  useEffect(() => {
+    let isMounted = true;
+    getAdmissionInfo().then((res) => {
+      if (isMounted) setAdmission(res);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!admission) {
+    return <LoadingState endpoint="/api/v1/admission/requirements.json" />;
+  }
 
   return (
     <div className="py-12 md:py-20">

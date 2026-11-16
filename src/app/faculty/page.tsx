@@ -1,14 +1,28 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { getFacultyList } from "@/lib/api";
 import Link from "next/link";
 import { Calendar, Award, ArrowRight } from "lucide-react";
+import { LoadingState } from "@/components/ui/LoadingState";
+import type { FacultySummary } from "@/types";
 
-export const metadata = {
-  title: "Konsulen & Pendidik Klinis | PPDS Bedah Saraf FK USK",
-  description: "Daftar guru besar, konsulen sub-spesialis, dan dokter pendidik klinis PPDS Ilmu Bedah Saraf FK USK - RSUD dr. Zainoel Abidin.",
-};
+export default function FacultyPage() {
+  const [faculty, setFaculty] = useState<FacultySummary[] | null>(null);
 
-export default async function FacultyPage() {
-  const faculty = await getFacultyList();
+  useEffect(() => {
+    let isMounted = true;
+    getFacultyList().then((res) => {
+      if (isMounted) setFaculty(res);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!faculty) {
+    return <LoadingState endpoint="/api/v1/faculty/index.json" />;
+  }
 
   return (
     <div className="py-12 md:py-20">
