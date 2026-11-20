@@ -1,10 +1,10 @@
 {
   "id": "neurotrauma",
-  "order": "05",
-  "title": "Divisi Neurotrauma & Perawatan Kritis",
+  "order": "01",
+  "title": "Divisi Neurotrauma dan Intensive Care",
   "badge": "Critical Neuro-Care",
   "leadDoctor": "Dr. dr. Ilham Pratama, Sp.BS(K)",
-  "overview": "Divisi Neurotrauma & Perawatan Kritis mengelola penanganan gawat darurat trauma kepala dan tulang belakang rujukan regional Aceh dan Sumatera bagian utara. Residen dilatih dalam pengambilan keputusan kilat, resusitasi intrakranial, dekompresi bedah darurat, serta manajemen neurointensif multimodal.",
+  "overview": "Divisi Neurotrauma dan Intensive Care mengelola penanganan gawat darurat trauma kepala dan tulang belakang rujukan regional Aceh dan Sumatera bagian utara. Residen dilatih dalam pengambilan keputusan kilat, resusitasi intrakranial, dekompresi bedah darurat, serta manajemen neurointensif multimodal.",
   "annualCases": "1,100+ Pasien Trauma & Emergensi",
   "residentTrainingHighlights": [
     "Penguasaan protokol dekompresi kraniektomi primer dan sekunder sesuai Brain Trauma Foundation Guidelines",

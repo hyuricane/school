@@ -1,10 +1,10 @@
 {
   "id": "neuro-oncology",
-  "order": "02",
-  "title": "Divisi Neuro-Onkologi & Dasar Tengkorak",
+  "order": "04",
+  "title": "Divisi Neurooncology",
   "badge": "Precision Skull Base",
   "leadDoctor": "Prof. Dr. dr. Budi Santoso, Sp.BS(K)",
-  "overview": "Divisi Neuro-Onkologi dan Dasar Tengkorak mengelola spektrum terluas kasus neoplasma sistem saraf pusat di Indonesia. Menggabungkan neuronavigasi mutakhir, awake craniotomy dengan brain mapping fungsional, dan pembedahan endoskopi transnasal.",
+  "overview": "Divisi Neurooncology mengelola spektrum terluas kasus neoplasma sistem saraf pusat dan dasar tengkorak. Menggabungkan neuronavigasi mutakhir, awake craniotomy dengan brain mapping fungsional, dan pembedahan endoskopi transnasal.",
   "annualCases": "620+ Kasus Reseksi Tumor",
   "residentTrainingHighlights": [
     "Penguasaan teknik diseksi dasar tengkorak (pendekatan fronto-basal, transpetrosal, dan retrosigmoid)",

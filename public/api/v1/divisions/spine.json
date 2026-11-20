@@ -1,10 +1,10 @@
 {
   "id": "spine",
-  "order": "03",
-  "title": "Divisi Tulang Belakang & Saraf Tepi",
+  "order": "02",
+  "title": "Divisi Tulang Belakang dan Saraf Tepi",
   "badge": "Minimally Invasive Spine",
   "leadDoctor": "Dr. dr. Hendra Kusuma, Sp.BS(K)",
-  "overview": "Divisi Spine berfokus pada rekonstruksi biomekanik kolumna vertebralis, reseksi tumor intradural-ekstramedular dan intramedular, koreksi deformitas, serta pembedahan saraf tepi dan pleksus brakialis.",
+  "overview": "Divisi Tulang Belakang dan Saraf Tepi berfokus pada rekonstruksi biomekanik kolumna vertebralis, reseksi tumor intradural-ekstramedular dan intramedular, koreksi deformitas, serta pembedahan saraf tepi dan pleksus brakialis.",
   "annualCases": "800+ Rekonstruksi & Stabilisasi Spine",
   "residentTrainingHighlights": [
     "Teknik instrumentasi pedicle screw perkutan dan kanulasi transpedikular navigasi O-Arm",

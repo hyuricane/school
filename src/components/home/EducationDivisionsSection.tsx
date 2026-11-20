@@ -127,7 +127,7 @@ export function EducationDivisionsSection({
                   >
                     <div>
                       <h3 className="text-base font-semibold text-[#0f480a] dark:text-emerald-300 group-hover:underline">
-                        Divisi {div.title}
+                        {div.title}
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                         Ketua: {div.leadDoctor} • {div.annualCases}
