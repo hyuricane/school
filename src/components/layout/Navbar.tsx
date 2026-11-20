@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, Shield, ChevronRight } from "lucide-react";
 import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
@@ -18,7 +19,13 @@ const DEFAULT_NAV: ProgramConfig["navigation"] = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
   const [config, setConfig] = useState<ProgramConfig>({
     navigation: DEFAULT_NAV,
     program: {
@@ -97,12 +104,18 @@ export function Navbar() {
         <div className="hidden lg:flex items-center gap-2">
           <nav className="flex items-center gap-0.5">
             {config.navigation.map((item) => {
+              const active = isActive(item.href);
               if (item.isCta) {
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="ml-3 inline-flex items-center gap-1.5 border border-[#0f480a] bg-[#0f480a] dark:border-emerald-500 dark:bg-emerald-600 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#1a6113] dark:hover:bg-emerald-500 transition-colors"
+                    aria-current={active ? "page" : undefined}
+                    className={`ml-3 inline-flex items-center gap-1.5 border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                      active
+                        ? "border-[#ddb533] bg-[#1a6113] dark:bg-emerald-500 text-white ring-1 ring-[#ddb533]"
+                        : "border-[#0f480a] bg-[#0f480a] dark:border-emerald-500 dark:bg-emerald-600 text-white hover:bg-[#1a6113] dark:hover:bg-emerald-500"
+                    }`}
                   >
                     <span>{item.label}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -113,7 +126,12 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f480a] dark:hover:text-emerald-400 hover:bg-[#e7ede7]/60 dark:hover:bg-white/5 transition-colors"
+                  aria-current={active ? "page" : undefined}
+                  className={`px-3 py-2 text-xs transition-colors border-b-2 ${
+                    active
+                      ? "border-[#0f480a] dark:border-emerald-400 bg-[#e7ede7] dark:bg-emerald-950/60 font-semibold text-[#0f480a] dark:text-emerald-300"
+                      : "border-transparent font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f480a] dark:hover:text-emerald-400 hover:bg-[#e7ede7]/60 dark:hover:bg-white/5"
+                  }`}
                 >
                   {item.label}
                 </Link>
@@ -143,20 +161,28 @@ export function Navbar() {
       {isOpen && (
         <div className="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#090d16] px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-1">
-            {config.navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className={`px-3 py-2.5 text-xs font-semibold uppercase tracking-wider ${
-                  item.isCta
-                    ? "bg-[#0f480a] dark:bg-emerald-600 text-white text-center mt-1"
-                    : "text-slate-700 dark:text-slate-300 hover:bg-[#e7ede7] dark:hover:bg-white/5 hover:text-[#0f480a] dark:hover:text-emerald-400"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {config.navigation.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setIsOpen(false)}
+                  className={`px-3 py-2.5 text-xs font-semibold uppercase tracking-wider border-l-2 ${
+                    item.isCta
+                      ? active
+                        ? "border-[#ddb533] bg-[#1a6113] dark:bg-emerald-500 text-white text-center mt-1"
+                        : "border-transparent bg-[#0f480a] dark:bg-emerald-600 text-white text-center mt-1"
+                      : active
+                        ? "border-[#0f480a] dark:border-emerald-400 bg-[#e7ede7] dark:bg-emerald-950/60 text-[#0f480a] dark:text-emerald-300"
+                        : "border-transparent text-slate-700 dark:text-slate-300 hover:bg-[#e7ede7] dark:hover:bg-white/5 hover:text-[#0f480a] dark:hover:text-emerald-400"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       )}
