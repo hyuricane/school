@@ -1,18 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Award } from "lucide-react";
+import { ContentImage } from "@/components/ui/ContentImage";
 import type { FacultySummary } from "@/types";
-
-function getInitials(name: string): string {
-  const cleaned = name
-    .replace(/\b(Prof\.|Dr\.|dr\.|Sp\.BS.*|Subsp\..*|Ph\.D|M\.Kes|M\.Sc|FINPS|FICS)\b/gi, "")
-    .replace(/[,()]/g, " ")
-    .trim();
-  const parts = cleaned.split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) {
-    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-  }
-  return name.slice(0, 2).toUpperCase();
-}
 
 export function FacultySpotlight({ faculty }: { faculty: FacultySummary[] }) {
   return (
@@ -32,7 +21,7 @@ export function FacultySpotlight({ faculty }: { faculty: FacultySummary[] }) {
           </p>
         </div>
 
-        {/* Personnel Grid - centered portrait cards like Kingster personnel-grid */}
+        {/* Personnel Grid - centered portrait cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
           {faculty.map((doc) => (
             <Link
@@ -40,19 +29,22 @@ export function FacultySpotlight({ faculty }: { faculty: FacultySummary[] }) {
               href={`/faculty/${doc.slug}`}
               className="group bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:border-[#0f480a] dark:hover:border-emerald-500/60 transition-colors flex flex-col text-center"
             >
-              {/* Portrait Placeholder Block */}
-              <div className="aspect-[4/4] bg-[#e7ede7] dark:bg-[#0e1713] border-b border-slate-200 dark:border-white/10 flex flex-col items-center justify-center p-4 group-hover:bg-[#dce6dc] dark:group-hover:bg-emerald-950/50 transition-colors">
-                <div className="h-16 w-16 flex items-center justify-center bg-[#0f480a] dark:bg-emerald-900 text-[#ddb533] text-lg font-bold tracking-wider border border-[#ddb533]/40">
-                  {getInitials(doc.name)}
-                </div>
-                <span className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-[#0f480a] dark:text-emerald-400">
-                  {doc.specialty}
-                </span>
+              {/* Avatar Portrait */}
+              <div className="aspect-square bg-[#e7ede7] dark:bg-[#0e1713] border-b border-slate-200 dark:border-white/10 overflow-hidden relative">
+                <ContentImage
+                  src={doc.avatar}
+                  fallbackSrc="/images/defaults/avatar-male.svg"
+                  alt={doc.name}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
               </div>
 
               {/* Name & Role */}
               <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
                 <div>
+                  <span className="inline-block text-[10px] font-semibold uppercase tracking-wider text-[#0f480a] dark:text-emerald-400 mb-1">
+                    {doc.specialty}
+                  </span>
                   <h3 className="text-xs font-bold leading-snug text-slate-900 dark:text-white group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 transition-colors">
                     {doc.name}
                   </h3>

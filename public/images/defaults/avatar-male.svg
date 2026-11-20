@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#e7ede7"/>
+  <rect x="16" y="16" width="368" height="368" stroke="#0f480a" stroke-opacity="0.18" stroke-width="2"/>
+  <!-- Shoulders / Coat -->
+  <path d="M84 384 C84 300 132 260 200 260 C268 260 316 300 316 384 Z" fill="#0f480a"/>
+  <!-- Lab Coat Lapels -->
+  <path d="M168 262 L200 336 L232 262 Z" fill="#ffffff"/>
+  <path d="M192 262 L200 308 L208 262 Z" fill="#ddb533"/>
+  <!-- Neck & Head -->
+  <rect x="180" y="218" width="40" height="46" fill="#1e4d2b"/>
+  <circle cx="200" cy="162" r="62" fill="#1e4d2b"/>
+  <!-- Subtle Top Gold Bar -->
+  <rect x="16" y="16" width="368" height="6" fill="#ddb533"/>
+</svg>

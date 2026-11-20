@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0d1f14"/>
+  <rect x="0" y="0" width="640" height="5" fill="#ddb533"/>
+  <!-- Hybrid OR Surgical Light & Monitor -->
+  <path d="M320 40 V95" stroke="#ddb533" stroke-width="6"/>
+  <path d="M240 120 H400 L380 95 H260 Z" fill="#1e4d2b" stroke="#ddb533" stroke-width="2"/>
+  <circle cx="290" cy="108" r="5" fill="#f3d46b"/>
+  <circle cx="320" cy="108" r="5" fill="#f3d46b"/>
+  <circle cx="350" cy="108" r="5" fill="#f3d46b"/>
+  <!-- Operating Table -->
+  <rect x="180" y="220" width="280" height="18" fill="#e7ede7"/>
+  <rect x="295" y="238" width="50" height="44" fill="#1e4d2b"/>
+  <rect x="245" y="282" width="150" height="10" fill="#ddb533"/>
+  <!-- Monitor Waveform -->
+  <rect x="465" y="100" width="120" height="80" fill="#09150d" stroke="#2f5e3b" stroke-width="2"/>
+  <path d="M475 142 H498 L508 118 L520 162 L532 136 L544 142 H575" stroke="#34d399" stroke-width="2.5"/>
+  <text x="320" y="330" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="3">HYBRID OPERATING SUITE</text>
+</svg>

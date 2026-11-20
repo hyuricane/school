@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0d1f14"/>
+  <rect x="0" y="0" width="640" height="5" fill="#ddb533"/>
+  <!-- Microscope Geometry -->
+  <rect x="230" y="276" width="180" height="16" fill="#ddb533"/>
+  <rect x="260" y="256" width="120" height="20" fill="#1e4d2b"/>
+  <path d="M350 256 V140 C350 105 325 90 295 90" stroke="#e7ede7" stroke-width="14" stroke-linecap="square"/>
+  <rect x="255" y="76" width="44" height="90" transform="rotate(-18 255 76)" fill="#183823" stroke="#ddb533" stroke-width="3"/>
+  <rect x="240" y="214" width="110" height="8" fill="#6ee7b7"/>
+  <text x="320" y="330" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="3">MICROSURGERY WET-LAB</text>
+</svg>

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ChevronRight, FileText, Award, Building2, CheckCircle2 } from "lucide-react";
+import { ChevronRight, FileText, Award, CheckCircle2 } from "lucide-react";
+import { ContentImage } from "@/components/ui/ContentImage";
 import type { ProgramConfig, StatItem } from "@/types";
 
 const MISSIONS = [
@@ -92,47 +93,31 @@ export function HeroSection({
               </div>
             </div>
 
-            {/* Right Column: Institutional Showcase Panel + 4 Stats Grid */}
-            <div className="space-y-6">
-              {/* Crisp Architectural Feature Banner (equivalent to Department Frontdesk Image) */}
-              <div className="border border-slate-200 dark:border-white/10 bg-[#0d1f14] text-white p-8 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-15 pointer-events-none bg-[linear-gradient(to_right,#ffffff18_1px,transparent_1px),linear-gradient(to_bottom,#ffffff18_1px,transparent_1px)] bg-[size:28px_28px]" />
-                <div className="relative space-y-6">
-                  <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                    <div className="flex items-center gap-2.5">
-                      <Building2 className="h-5 w-5 text-[#ddb533]" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#f3d46b]">
-                        Pusat Pendidikan & Rujukan Tersier
-                      </span>
-                    </div>
-                    <span className="text-[11px] font-mono text-white/70">BANDA ACEH</span>
-                  </div>
+            {/* Right Column: Institutional Photo + 4 Stats Grid */}
+            <div className="border border-slate-200 dark:border-white/10 bg-[#0d1f14] text-white overflow-hidden">
+              <div className="aspect-[16/9] w-full bg-[#0d1f14] border-b border-white/15 overflow-hidden">
+                <ContentImage
+                  src={config.program.heroImage}
+                  fallbackSrc="/images/defaults/hero-department.svg"
+                  alt={config.program.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-                  <div className="space-y-2 py-2">
-                    <div className="text-xl sm:text-2xl font-bold leading-snug text-white">
-                      {config.program.name}
+              <div className="grid grid-cols-2 gap-px bg-white/15 p-px">
+                {stats.map((stat) => (
+                  <div key={stat.id} className="bg-[#0d1f14] p-4">
+                    <div className="text-2xl sm:text-3xl font-extrabold text-[#ddb533] tracking-tight">
+                      {stat.value}
                     </div>
-                    <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
-                      {config.program.hospital} • {config.program.institution}
-                    </p>
+                    <div className="mt-1 text-xs font-semibold text-white">
+                      {stat.label}
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-emerald-100/65">
+                      {stat.subtext}
+                    </div>
                   </div>
-
-                  <div className="grid grid-cols-2 gap-px bg-white/15 p-px">
-                    {stats.map((stat) => (
-                      <div key={stat.id} className="bg-[#0d1f14] p-4">
-                        <div className="text-2xl sm:text-3xl font-extrabold text-[#ddb533] tracking-tight">
-                          {stat.value}
-                        </div>
-                        <div className="mt-1 text-xs font-semibold text-white">
-                          {stat.label}
-                        </div>
-                        <div className="mt-0.5 text-[11px] text-emerald-100/65">
-                          {stat.subtext}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>

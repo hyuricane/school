@@ -17,3 +17,4 @@ services:
       - no-new-privileges:true
     volumes:
       - ./public/api:/usr/share/nginx/html/api
+      - ./public/images:/usr/share/nginx/html/images

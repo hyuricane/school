@@ -12,6 +12,7 @@ export interface ProgramConfig {
     };
     tagline: string;
     description: string;
+    heroImage?: string;
     contact: {
       secretariat: string;
       address: string;
@@ -107,7 +108,7 @@ export interface FacultySummary {
   role: string;
   academicRank: string;
   specialty: string;
-  avatar: string;
+  avatar?: string;
   affiliations: string[];
   hIndex: number;
   citations: number;
@@ -120,6 +121,7 @@ export interface FacultyDetail {
   title: string;
   academicRank: string;
   email: string;
+  avatar?: string;
   affiliations: string[];
   specialty: string;
   bio: string;
@@ -151,6 +153,7 @@ export interface Facility {
   name: string;
   location: string;
   description: string;
+  image?: string;
   features: string[];
 }
 
@@ -163,5 +166,6 @@ export interface Publication {
   doi: string;
   division: string;
   indexing: string;
+  image?: string;
   abstract: string;
 }

@@ -8,6 +8,7 @@
     "doi": "https://doi.org/10.1016/j.wneu.2025.01.042",
     "division": "Vaskular & Endovaskular",
     "indexing": "Scopus Q1",
+    "image": "/images/defaults/research-cover.svg",
     "abstract": "Cohort observasional 10 tahun membandingkan tingkat oklusi total dan luaran morbiditas fungsional mRS 90 hari pada 420 kasus aneurisma ACoA kompleks di pusat rujukan regional Aceh dan Sumatera bagian utara."
   },
   {
@@ -19,6 +20,7 @@
     "doi": "https://doi.org/10.3171/2024.08.FOCUS24312",
     "division": "Onkologi & Skull Base",
     "indexing": "Scopus Q1",
+    "image": "/images/defaults/research-cover.svg",
     "abstract": "Analisis dampak pembedahan panduan fluoresensi 5-ALA terhadap tingkat reseksi total dan kesintasan hidup (progression-free survival) pada glioblastoma dewasa dengan korelasi status mutasi IDH-1."
   },
   {
@@ -30,6 +32,7 @@
     "doi": "https://doi.org/10.1016/j.spinee.2024.05.019",
     "division": "Spine & Saraf Tepi",
     "indexing": "Scopus Q1",
+    "image": "/images/defaults/research-cover.svg",
     "abstract": "Evaluasi kurva pembelajaran teknik UBE (Unilateral Biportal Endoscopy) pada 85 kasus stenosis foraminal lumbal lansia dengan tingkat komplikasi minimal dan pemulihan cepat."
   },
   {
@@ -41,6 +44,7 @@
     "doi": "https://doi.org/10.1089/neu.2024.0118",
     "division": "Neurotrauma & NICU",
     "indexing": "Scopus Q1",
+    "image": "/images/defaults/research-cover.svg",
     "abstract": "Pemberian target terapi bertingkat dengan monitor PbtO2 dan ICP berkorelasi signifikan dengan penurunan mortalitas pada pasien cedera kepala tertutup berat."
   }
 ]

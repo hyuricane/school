@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Microscope, ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { ContentImage } from "@/components/ui/ContentImage";
 import type { Facility } from "@/types";
 
 export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
@@ -25,27 +26,32 @@ export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
           {facilities.map((fac) => (
             <div
               key={fac.id}
-              className="bg-white dark:bg-[#090d16] border border-slate-200/90 dark:border-white/10 p-6 flex flex-col justify-between hover:border-[#0f480a] dark:hover:border-emerald-500/60 transition-colors"
+              className="bg-white dark:bg-[#090d16] border border-slate-200/90 dark:border-white/10 flex flex-col justify-between hover:border-[#0f480a] dark:hover:border-emerald-500/60 transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex h-10 w-10 items-center justify-center bg-[#e7ede7] dark:bg-emerald-950/70 text-[#0f480a] dark:text-emerald-400 border border-[#0f480a]/20 dark:border-emerald-500/30">
-                    <Microscope className="h-5 w-5" />
-                  </div>
-                  <span className="text-[11px] font-medium text-[#b38714] dark:text-amber-400">
-                    {fac.location}
-                  </span>
+                <div className="aspect-[16/9] w-full bg-[#0d1f14] border-b border-slate-200 dark:border-white/10 overflow-hidden">
+                  <ContentImage
+                    src={fac.image}
+                    fallbackSrc="/images/defaults/facility-lab.svg"
+                    alt={fac.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
 
-                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
-                  {fac.name}
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-                  {fac.description}
-                </p>
+                <div className="p-6">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#b38714] dark:text-amber-400 mb-2">
+                    {fac.location}
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                    {fac.name}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {fac.description}
+                  </p>
+                </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+              <div className="px-6 pb-6 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
                 {fac.features.slice(0, 3).map((feat, i) => (
                   <div
                     key={i}

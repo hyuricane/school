@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, BookOpen } from "lucide-react";
+import { ContentImage } from "@/components/ui/ContentImage";
 import type { Publication } from "@/types";
 
 export function ResearchSection({ publications }: { publications: Publication[] }) {
@@ -29,14 +30,21 @@ export function ResearchSection({ publications }: { publications: Publication[] 
               key={pub.id}
               className="bg-white dark:bg-[#090d16] border border-slate-200/90 dark:border-white/10 flex flex-col justify-between hover:border-[#0f480a] dark:hover:border-emerald-500/60 transition-colors"
             >
-              {/* Top Academic Banner Header */}
               <div>
-                <div className="bg-[#14301c] dark:bg-[#0c2113] px-5 py-4 flex items-center justify-between border-b-2 border-[#ddb533]">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#f3d46b]">
-                    <BookOpen className="h-3.5 w-3.5" />
+                <div className="aspect-[16/9] w-full bg-[#102617] border-b border-slate-200 dark:border-white/10 overflow-hidden relative">
+                  <ContentImage
+                    src={pub.image}
+                    fallbackSrc="/images/defaults/research-cover.svg"
+                    alt={pub.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-[#0d1f14]/90 border border-[#ddb533]/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#f3d46b]">
+                    <BookOpen className="h-3 w-3" />
                     <span>{pub.indexing}</span>
+                  </div>
+                  <span className="absolute top-3 right-3 bg-[#0d1f14]/90 px-2 py-1 text-[11px] font-mono text-white">
+                    {pub.year}
                   </span>
-                  <span className="text-xs font-mono text-white/80">{pub.year}</span>
                 </div>
 
                 <div className="p-6 space-y-3">

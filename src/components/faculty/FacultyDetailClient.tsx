@@ -5,6 +5,7 @@ import { getFacultyBySlug, getFacultyList } from "@/lib/api";
 import Link from "next/link";
 import { ArrowLeft, Mail, GraduationCap, Calendar, BookOpen, ExternalLink } from "lucide-react";
 import { LoadingState } from "@/components/ui/LoadingState";
+import { ContentImage } from "@/components/ui/ContentImage";
 import type { FacultyDetail } from "@/types";
 
 export function FacultyDetailClient({ slug }: { slug: string }) {
@@ -29,6 +30,7 @@ export function FacultyDetailClient({ slug }: { slug: string }) {
               title: summary.role,
               academicRank: summary.academicRank,
               email: `${summary.slug}@fk.usk.ac.id`,
+              avatar: summary.avatar,
               affiliations: summary.affiliations,
               specialty: summary.specialty,
               bio: `Konsulen dan staf pendidik spesialis bedah saraf FK USK / RSUD dr. Zainoel Abidin untuk divisi ${summary.specialty}.`,
@@ -89,8 +91,13 @@ export function FacultyDetailClient({ slug }: { slug: string }) {
         <div className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 sm:p-10 backdrop-blur-md space-y-6 shadow-xs dark:shadow-none">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-100 dark:border-white/10">
             <div className="flex items-center gap-5">
-              <div className="flex h-16 w-16 items-center justify-center bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-400 font-mono font-bold text-xl">
-                {doc.name.slice(0, 2)}
+              <div className="h-20 w-20 border border-slate-200 dark:border-white/15 bg-[#e7ede7] dark:bg-slate-900 overflow-hidden shrink-0">
+                <ContentImage
+                  src={doc.avatar}
+                  fallbackSrc="/images/defaults/avatar-male.svg"
+                  alt={doc.name}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div>
                 <span className="border border-cyan-600/30 dark:border-cyan-500/30 bg-cyan-50 dark:bg-cyan-950/80 px-2.5 py-0.5 text-[11px] font-mono text-cyan-800 dark:text-cyan-300 uppercase">

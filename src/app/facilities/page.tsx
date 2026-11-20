@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getFacilities } from "@/lib/api";
 import { Microscope, MapPin, Check, Building2 } from "lucide-react";
 import { LoadingState } from "@/components/ui/LoadingState";
+import { ContentImage } from "@/components/ui/ContentImage";
 import type { Facility } from "@/types";
 
 export default function FacilitiesPage() {
@@ -43,8 +44,17 @@ export default function FacilitiesPage() {
           {facilities.map((fac) => (
             <div
               key={fac.id}
-              className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-6 shadow-xs dark:shadow-none"
+              className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 overflow-hidden backdrop-blur-md shadow-xs dark:shadow-none"
             >
+              <div className="aspect-[21/9] max-h-64 w-full bg-[#0d1f14] border-b border-slate-200 dark:border-white/10 overflow-hidden">
+                <ContentImage
+                  src={fac.image}
+                  fallbackSrc="/images/defaults/facility-lab.svg"
+                  alt={fac.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6 md:p-8 space-y-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-100 dark:border-white/10 gap-4">
                 <div className="flex items-center gap-4">
                   <div className="flex h-11 w-11 items-center justify-center bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-400">
@@ -78,6 +88,7 @@ export default function FacilitiesPage() {
                     </div>
                   ))}
                 </div>
+              </div>
               </div>
             </div>
           ))}

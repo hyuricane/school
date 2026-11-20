@@ -5,6 +5,7 @@ import { getFacultyList } from "@/lib/api";
 import Link from "next/link";
 import { Calendar, Award, ArrowRight } from "lucide-react";
 import { LoadingState } from "@/components/ui/LoadingState";
+import { ContentImage } from "@/components/ui/ContentImage";
 import type { FacultySummary } from "@/types";
 
 export default function FacultyPage() {
@@ -48,8 +49,13 @@ export default function FacultyPage() {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-400 font-mono font-bold text-base">
-                    {doc.name.slice(0, 2)}
+                  <div className="h-14 w-14 border border-slate-200 dark:border-white/15 bg-[#e7ede7] dark:bg-slate-900 overflow-hidden shrink-0">
+                    <ContentImage
+                      src={doc.avatar}
+                      fallbackSrc="/images/defaults/avatar-male.svg"
+                      alt={doc.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <span className="border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900 px-3 py-1 text-xs font-mono text-cyan-800 dark:text-cyan-300">
                     {doc.specialty}

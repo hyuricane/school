@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#e7ede7"/>
+  <rect x="16" y="16" width="368" height="368" stroke="#0f480a" stroke-opacity="0.18" stroke-width="2"/>
+  <!-- Headscarf / Academic Portrait Silhouette -->
+  <path d="M126 236 C120 154 148 94 200 94 C252 94 280 154 274 236 L296 286 H104 Z" fill="#14381e"/>
+  <!-- Shoulders / Coat -->
+  <path d="M88 384 C88 302 134 264 200 264 C266 264 312 302 312 384 Z" fill="#0f480a"/>
+  <path d="M170 266 L200 334 L230 266 Z" fill="#ffffff"/>
+  <path d="M194 266 L200 302 L206 266 Z" fill="#ddb533"/>
+  <!-- Face -->
+  <circle cx="200" cy="166" r="46" fill="#2a5f38"/>
+  <!-- Subtle Top Gold Bar -->
+  <rect x="16" y="16" width="368" height="6" fill="#ddb533"/>
+</svg>
