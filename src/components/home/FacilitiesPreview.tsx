@@ -11,10 +11,10 @@ export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
           <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
             Infrastruktur & Dampak
           </div>
-          <h2 className="text-2xl sm:text-[28px] font-bold text-[#224203] dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#224203] dark:text-white">
             Fasilitas Pelatihan & Jejaring Layanan
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
             Dukungan fasilitas laboratorium mikrobedah, kamar operasi hibrida, dan jejaring rumah
             sakit pendidikan untuk pengabdian serta pelayanan bedah saraf di Aceh.
           </p>

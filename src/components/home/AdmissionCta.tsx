@@ -22,10 +22,10 @@ export function AdmissionCta({
               <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
                 Sekretariat Departemen
               </div>
-              <h2 className="text-2xl sm:text-[28px] font-bold text-[#224203] dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#224203] dark:text-white">
                 Contact Info
               </h2>
-              <div className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <div className="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="h-4 w-4 text-[#0f480a] dark:text-emerald-400 shrink-0 mt-1" />
                   <span>{config.program.contact.address}</span>

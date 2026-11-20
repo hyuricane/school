@@ -23,10 +23,10 @@ export function FacultySpotlight({ faculty }: { faculty: FacultySummary[] }) {
           <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
             Ahli
           </div>
-          <h2 className="text-2xl sm:text-[28px] font-bold text-[#224203] dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#224203] dark:text-white">
             Para Ahli Departemen
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
             Staf pengajar dan konsulen bedah saraf FK USK – RSUD dr. Zainoel Abidin yang membimbing
             pendidikan klinis, operasi subspesialis, dan penelitian residen.
           </p>

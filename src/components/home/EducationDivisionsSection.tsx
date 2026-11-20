@@ -20,10 +20,10 @@ export function EducationDivisionsSection({
               <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
                 Pendidikan Spesialis
               </div>
-              <h2 className="text-2xl sm:text-[28px] font-bold leading-snug text-[#224203] dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold leading-snug text-[#224203] dark:text-white">
                 Program Pendidikan dan Pelatihan
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 Program pendidikan kami telah terakreditasi <strong>Unggul</strong> oleh LAM-PTKes
                 serta memberikan pengalaman klinis bertahap, simulasi mikrobedah, dan pendampingan
                 penelitian yang komprehensif selama 5 tahun (10 semester).

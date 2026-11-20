@@ -92,10 +92,10 @@ export function Navbar() {
             <Shield className="h-4 w-4" />
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-wide text-[#224203] dark:text-white group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 transition-colors leading-tight">
+            <span className="text-base font-bold tracking-wide text-[#224203] dark:text-white group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 transition-colors leading-tight">
               BEDAH SARAF
             </span>
-            <span className="text-[11px] text-slate-600 dark:text-slate-400 tracking-tight leading-tight">
+            <span className="text-xs text-slate-600 dark:text-slate-400 tracking-tight leading-tight">
               FK USK • RSUDZA
             </span>
           </div>
@@ -112,7 +112,7 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`ml-2 inline-flex items-center gap-1 whitespace-nowrap border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${active
+                    className={`ml-2 inline-flex items-center gap-1 whitespace-nowrap border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${active
                         ? "border-[#ddb533] bg-[#1a6113] dark:bg-emerald-500 text-white ring-1 ring-[#ddb533]"
                         : "border-[#0f480a] bg-[#0f480a] dark:border-emerald-500 dark:bg-emerald-600 text-white hover:bg-[#1a6113] dark:hover:bg-emerald-500"
                       }`}
@@ -127,7 +127,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`whitespace-nowrap px-3 py-1.5 text-xs transition-colors border-b-2 ${active
+                  className={`whitespace-nowrap px-3 py-2 text-sm transition-colors border-b-2 ${active
                       ? "border-[#0f480a] dark:border-emerald-400 bg-[#e7ede7] dark:bg-emerald-950/60 font-semibold text-[#0f480a] dark:text-emerald-300"
                       : "border-transparent font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f480a] dark:hover:text-emerald-400 hover:bg-[#e7ede7]/60 dark:hover:bg-white/5"
                     }`}

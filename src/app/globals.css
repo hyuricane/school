@@ -20,6 +20,10 @@
   --brand-gold: #eab308;
 }
 
+html {
+  font-size: 17px;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);

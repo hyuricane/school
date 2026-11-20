@@ -47,11 +47,11 @@ export function HeroSection({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
             {/* Left Column: Editorial Headline + Paragraphs */}
             <div className="space-y-5">
-              <h2 className="text-2xl sm:text-[28px] font-bold leading-snug text-[#224203] dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold leading-snug text-[#224203] dark:text-white">
                 Sinergi, Unggul, dan Berdampak untuk Kemajuan Ilmu Bedah Saraf Indonesia
               </h2>
 
-              <div className="space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
                 <p>
                   Ilmu Bedah Saraf merupakan cabang ilmu kedokteran spesialis yang berfokus pada
                   pencegahan, diagnosis, penatalaksanaan bedah, serta rehabilitasi gangguan pada
@@ -148,7 +148,7 @@ export function HeroSection({
               <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
                 Visi Kami
               </div>
-              <h2 className="text-2xl sm:text-[28px] font-bold leading-snug text-[#224203] dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold leading-snug text-[#224203] dark:text-white">
                 Menjadikan Departemen Ilmu Bedah Saraf FK USK – RSUD dr. Zainoel Abidin sebagai
                 rumah akademik yang harmonis, unggul dalam layanan, pendidikan, dan penelitian
                 bedah saraf di tingkat nasional dan Asia Tenggara.
@@ -164,7 +164,7 @@ export function HeroSection({
                 {MISSIONS.map((mission, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 text-sm text-slate-800 dark:text-slate-200 leading-relaxed"
+                    className="flex items-start gap-3 text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed"
                   >
                     <CheckCircle2 className="h-4 w-4 text-[#0f480a] dark:text-emerald-400 shrink-0 mt-1" />
                     <span>{mission}</span>

@@ -13,10 +13,10 @@ export function ResearchSection({ publications }: { publications: Publication[] 
           <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
             Kontribusi Ilmiah
           </div>
-          <h2 className="text-2xl sm:text-[28px] font-bold text-[#224203] dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#224203] dark:text-white">
             Riset dan Inovasi
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
             Publikasi internasional bereputasi dan inovasi klinis dari staf pengajar serta residen
             Departemen Ilmu Bedah Saraf FK USK.
           </p>
