@@ -9,14 +9,10 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci
 
-# Copy configuration, source code, and static content
+# Copy configuration, source code, and static content (including public/api/v1)
 COPY tsconfig.json next.config.ts .oxlintrc.json* ./
 COPY public ./public
 COPY src ./src
-COPY data ./data
-
-# Ensure data JSONs are mirrored into public API directory before building
-RUN mkdir -p public/api && cp -r data/api/v1 public/api/
 
 # Build static HTML/CSS/JS export
 RUN npm run build
