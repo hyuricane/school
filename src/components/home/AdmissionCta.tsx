@@ -1,80 +1,99 @@
 import Link from "next/link";
-import { ArrowRight, GraduationCap, CheckCircle } from "lucide-react";
-import type { AdmissionInfo } from "@/types";
+import { ArrowRight, MapPin, Phone, Mail, CheckCircle } from "lucide-react";
+import type { AdmissionInfo, ProgramConfig } from "@/types";
 
-export function AdmissionCta({ admission }: { admission: AdmissionInfo }) {
+export function AdmissionCta({
+  admission,
+  config,
+}: {
+  admission: AdmissionInfo;
+  config: ProgramConfig;
+}) {
   const currentIntake = admission.intakePeriods[0];
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-950 dark:to-[#090D16]">
+    /* SECTION 7 (Part 2): Contact Info & Admissions Block (matching bottom of reference Section 7) */
+    <section className="bg-[#e7ede7] dark:bg-[#0e1713] pb-16 md:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative border border-cyan-600/30 dark:border-cyan-500/30 bg-white dark:bg-slate-950 p-8 sm:p-12 md:p-16 shadow-lg dark:shadow-none">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 border border-cyan-600/40 dark:border-cyan-500/40 bg-cyan-500/10 dark:bg-cyan-950/60 px-3.5 py-1 text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-300 uppercase tracking-wider">
-                <GraduationCap className="h-4 w-4 text-cyan-700 dark:text-cyan-400" />
-                <span>Penerimaan PPDS TA {admission.academicYear}</span>
+        <div className="border-t border-slate-300/80 dark:border-white/15 pt-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Contact Info (matching reference Contact Info block) */}
+            <div className="lg:col-span-6 space-y-4">
+              <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
+                Sekretariat Departemen
               </div>
-
-              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight uppercase leading-tight">
-                Siap Menjadi Ahli Bedah Saraf Masa Depan Indonesia?
+              <h2 className="text-2xl sm:text-[28px] font-bold text-[#224203] dark:text-white">
+                Contact Info
               </h2>
-
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                Daftarkan diri Anda untuk mengikuti seleksi masuk Program Studi Spesialis Bedah Saraf FK USK. Akses panduan lengkap persyaratan administrasi, uji psikomotorik wet-lab, dan beasiswa pemerintah.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="h-4 w-4 text-[#0f480a] dark:text-emerald-400 shrink-0 mt-1" />
+                  <span>{config.program.contact.address}</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 text-[#0f480a] dark:text-emerald-400 shrink-0" />
+                  <span>Telephone: {config.program.contact.phone}</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Mail className="h-4 w-4 text-[#0f480a] dark:text-emerald-400 shrink-0" />
+                  <span>Email: {config.program.contact.email}</span>
+                </div>
+              </div>
+              <div className="pt-2">
                 <Link
                   href="/admission"
-                  className="inline-flex items-center gap-2 border border-cyan-500 bg-cyan-500 px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-black hover:bg-cyan-400 transition-all shadow-md shadow-cyan-500/20"
+                  className="inline-flex items-center gap-2 bg-[#0f480a] dark:bg-emerald-600 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#1a6113] dark:hover:bg-emerald-500 transition-colors"
                 >
-                  <span>Panduan & Syarat Pendaftaran</span>
+                  <span>Admissions — Pendaftaran PPDS</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/curriculum"
-                  className="inline-flex items-center gap-2 border border-slate-300 dark:border-white/20 bg-slate-50 dark:bg-slate-900 px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-all"
-                >
-                  <span>Target Logbook Operasi</span>
                 </Link>
               </div>
             </div>
 
-            {/* Quick intake card - sharp technical box */}
-            <div className="lg:col-span-5 border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090d16] p-6 space-y-4">
+            {/* Right: Current Intake Schedule Card */}
+            <div className="lg:col-span-6 bg-white dark:bg-[#090d16] border border-slate-200 dark:border-white/10 p-6 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
-                <div className="text-xs font-mono font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                  {currentIntake.name}
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#b38714] dark:text-amber-400">
+                    Penerimaan PPDS TA {admission.academicYear}
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                    {currentIntake.name}
+                  </div>
                 </div>
-                <span className="border border-cyan-600/30 dark:border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-mono text-cyan-800 dark:text-cyan-300 uppercase">
+                <span className="border border-[#0f480a]/30 dark:border-emerald-500/30 bg-[#e7ede7] dark:bg-emerald-950/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f480a] dark:text-emerald-300">
                   {currentIntake.status}
                 </span>
               </div>
 
-              <div className="space-y-2 text-xs font-mono">
+              <div className="space-y-2 text-xs">
                 <div className="flex justify-between text-slate-600 dark:text-slate-400">
                   <span>Pendaftaran:</span>
-                  <span className="text-slate-900 dark:text-white font-medium">{currentIntake.registration}</span>
+                  <span className="text-slate-900 dark:text-white font-semibold">
+                    {currentIntake.registration}
+                  </span>
                 </div>
                 <div className="flex justify-between text-slate-600 dark:text-slate-400">
                   <span>Ujian Seleksi & Lab:</span>
-                  <span className="text-cyan-700 dark:text-cyan-400 font-medium">{currentIntake.selectionDate}</span>
+                  <span className="text-[#0f480a] dark:text-emerald-400 font-semibold">
+                    {currentIntake.selectionDate}
+                  </span>
                 </div>
                 <div className="flex justify-between text-slate-600 dark:text-slate-400">
                   <span>Mulai Kuliah:</span>
-                  <span className="text-slate-900 dark:text-white font-medium">{currentIntake.commencement}</span>
+                  <span className="text-slate-900 dark:text-white font-semibold">
+                    {currentIntake.commencement}
+                  </span>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-200 dark:border-white/5 space-y-1.5 font-mono">
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Jalur Pembiayaan:</span>
-                <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
-                  <CheckCircle className="h-3 w-3 text-cyan-600 dark:text-cyan-400 shrink-0" />
-                  <span>Beasiswa Dokter Spesialis Kemenkes RI</span>
+              <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle className="h-3.5 w-3.5 text-[#0f480a] dark:text-emerald-400 shrink-0" />
+                  <span>Beasiswa Kemenkes RI</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
-                  <CheckCircle className="h-3 w-3 text-cyan-600 dark:text-cyan-400 shrink-0" />
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle className="h-3.5 w-3.5 text-[#0f480a] dark:text-emerald-400 shrink-0" />
                   <span>Beasiswa LPDP Dokter Spesialis</span>
                 </div>
               </div>

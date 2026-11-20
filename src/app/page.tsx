@@ -9,10 +9,11 @@ import {
   getFacilities,
   getFacultyList,
   getAdmissionInfo,
+  getPublications,
 } from "@/lib/api";
 import { HeroSection } from "@/components/home/HeroSection";
-import { StagesBentoGrid } from "@/components/home/StagesBentoGrid";
-import { DivisionsGrid } from "@/components/home/DivisionsGrid";
+import { EducationDivisionsSection } from "@/components/home/EducationDivisionsSection";
+import { ResearchSection } from "@/components/home/ResearchSection";
 import { FacilitiesPreview } from "@/components/home/FacilitiesPreview";
 import { FacultySpotlight } from "@/components/home/FacultySpotlight";
 import { AdmissionCta } from "@/components/home/AdmissionCta";
@@ -25,6 +26,7 @@ import type {
   Facility,
   FacultySummary,
   AdmissionInfo,
+  Publication,
 } from "@/types";
 
 export default function HomePage() {
@@ -36,6 +38,7 @@ export default function HomePage() {
     facilities: Facility[];
     faculty: FacultySummary[];
     admission: AdmissionInfo;
+    publications: Publication[];
   } | null>(null);
 
   useEffect(() => {
@@ -48,11 +51,23 @@ export default function HomePage() {
       getFacilities(),
       getFacultyList(),
       getAdmissionInfo(),
-    ]).then(([config, stats, stages, divisions, facilities, faculty, admission]) => {
-      if (isMounted) {
-        setData({ config, stats, stages, divisions, facilities, faculty, admission });
-      }
-    });
+      getPublications(),
+    ]).then(
+      ([config, stats, stages, divisions, facilities, faculty, admission, publications]) => {
+        if (isMounted) {
+          setData({
+            config,
+            stats,
+            stages,
+            divisions,
+            facilities,
+            faculty,
+            admission,
+            publications,
+          });
+        }
+      },
+    );
 
     return () => {
       isMounted = false;
@@ -60,17 +75,24 @@ export default function HomePage() {
   }, []);
 
   if (!data) {
-    return <LoadingState endpoint="/api/v1/[config, stats, stages, divisions, facilities, faculty, admission]" />;
+    return (
+      <LoadingState endpoint="/api/v1/[config, stats, stages, divisions, facilities, faculty, admission, publications]" />
+    );
   }
 
   return (
     <div className="flex flex-col">
+      {/* Sections 1, 2, 3: Department Title Band + Editorial Intro Split + Visi & Misi */}
       <HeroSection config={data.config} stats={data.stats} />
-      <StagesBentoGrid stages={data.stages} />
-      <DivisionsGrid divisions={data.divisions} />
-      <FacilitiesPreview facilities={data.facilities} />
+      {/* Section 4: Program Pendidikan dan Pelatihan + Divisi Sub-Spesialisasi (50/50 Split) */}
+      <EducationDivisionsSection stages={data.stages} divisions={data.divisions} />
+      {/* Section 5: Riset dan Inovasi (Centered 3-Column Grid) */}
+      <ResearchSection publications={data.publications} />
+      {/* Section 6: Para Ahli Departemen (Centered Multi-Column Personnel Grid) */}
       <FacultySpotlight faculty={data.faculty} />
-      <AdmissionCta admission={data.admission} />
+      {/* Section 7: Fasilitas & Dampak + Contact Info & Admissions */}
+      <FacilitiesPreview facilities={data.facilities} />
+      <AdmissionCta admission={data.admission} config={data.config} />
     </div>
   );
 }

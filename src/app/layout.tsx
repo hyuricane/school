@@ -35,7 +35,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 selection:bg-cyan-500 selection:text-black transition-colors duration-150">
+      <body className="min-h-full flex flex-col bg-[#f9f9f9] dark:bg-[#090d16] text-slate-900 dark:text-slate-100 selection:bg-[#0f480a] selection:text-white transition-colors duration-150">
         <ThemeProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
