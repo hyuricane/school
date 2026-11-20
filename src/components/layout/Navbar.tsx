@@ -10,12 +10,12 @@ import { getProgramConfig } from "@/lib/api";
 
 const DEFAULT_NAV: ProgramConfig["navigation"] = [
   { label: "Beranda", href: "/" },
-  { label: "Kurikulum & Tahap", href: "/curriculum" },
-  { label: "Divisi Sub-Spesialis", href: "/divisions" },
-  { label: "Konsulen & Staf", href: "/faculty" },
-  { label: "Fasilitas & Lab", href: "/facilities" },
-  { label: "Riset & Publikasi", href: "/research" },
-  { label: "Penerimaan PPDS", href: "/admission", isCta: true },
+  { label: "Kurikulum", href: "/curriculum" },
+  { label: "Divisi", href: "/divisions" },
+  { label: "Konsulen", href: "/faculty" },
+  { label: "Fasilitas", href: "/facilities" },
+  { label: "Riset", href: "/research" },
+  { label: "Pendaftaran", href: "/admission", isCta: true },
 ];
 
 export function Navbar() {
@@ -55,9 +55,10 @@ export function Navbar() {
     let mounted = true;
     getProgramConfig()
       .then((res) => {
+        console.log("[DEBUG] config", res);
         if (mounted) setConfig(res);
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       mounted = false;
     };
@@ -85,24 +86,24 @@ export function Navbar() {
       </div>
 
       {/* Main Navbar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="flex h-10 w-10 items-center justify-center bg-[#0f480a] text-[#ddb533] border border-[#0f480a] dark:bg-emerald-950 dark:border-emerald-700/60 dark:text-amber-400 group-hover:bg-[#195f12] transition-colors">
-            <Shield className="h-5 w-5" />
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <div className="flex h-9 w-9 items-center justify-center bg-[#0f480a] text-[#ddb533] border border-[#0f480a] dark:bg-emerald-950 dark:border-emerald-700/60 dark:text-amber-400 group-hover:bg-[#195f12] transition-colors">
+            <Shield className="h-4 w-4" />
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-wide text-[#224203] dark:text-white group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 transition-colors">
-              DEPARTEMEN ILMU BEDAH SARAF
+            <span className="text-sm font-bold tracking-wide text-[#224203] dark:text-white group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 transition-colors leading-tight">
+              BEDAH SARAF
             </span>
-            <span className="text-[11px] text-slate-600 dark:text-slate-400 tracking-tight">
-              Fakultas Kedokteran USK — RSUD dr. Zainoel Abidin
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 tracking-tight leading-tight">
+              FK USK • RSUDZA
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-2">
-          <nav className="flex items-center gap-0.5">
+          <nav className="flex items-center gap-1">
             {config.navigation.map((item) => {
               const active = isActive(item.href);
               if (item.isCta) {
@@ -111,11 +112,10 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`ml-3 inline-flex items-center gap-1.5 border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
-                      active
+                    className={`ml-2 inline-flex items-center gap-1 whitespace-nowrap border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${active
                         ? "border-[#ddb533] bg-[#1a6113] dark:bg-emerald-500 text-white ring-1 ring-[#ddb533]"
                         : "border-[#0f480a] bg-[#0f480a] dark:border-emerald-500 dark:bg-emerald-600 text-white hover:bg-[#1a6113] dark:hover:bg-emerald-500"
-                    }`}
+                      }`}
                   >
                     <span>{item.label}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -127,11 +127,10 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`px-3 py-2 text-xs transition-colors border-b-2 ${
-                    active
+                  className={`whitespace-nowrap px-3 py-1.5 text-xs transition-colors border-b-2 ${active
                       ? "border-[#0f480a] dark:border-emerald-400 bg-[#e7ede7] dark:bg-emerald-950/60 font-semibold text-[#0f480a] dark:text-emerald-300"
                       : "border-transparent font-medium text-slate-700 dark:text-slate-300 hover:text-[#0f480a] dark:hover:text-emerald-400 hover:bg-[#e7ede7]/60 dark:hover:bg-white/5"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -169,15 +168,14 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setIsOpen(false)}
-                  className={`px-3 py-2.5 text-xs font-semibold uppercase tracking-wider border-l-2 ${
-                    item.isCta
+                  className={`px-3 py-2.5 text-xs font-semibold uppercase tracking-wider border-l-2 ${item.isCta
                       ? active
                         ? "border-[#ddb533] bg-[#1a6113] dark:bg-emerald-500 text-white text-center mt-1"
                         : "border-transparent bg-[#0f480a] dark:bg-emerald-600 text-white text-center mt-1"
                       : active
                         ? "border-[#0f480a] dark:border-emerald-400 bg-[#e7ede7] dark:bg-emerald-950/60 text-[#0f480a] dark:text-emerald-300"
                         : "border-transparent text-slate-700 dark:text-slate-300 hover:bg-[#e7ede7] dark:hover:bg-white/5 hover:text-[#0f480a] dark:hover:text-emerald-400"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </Link>

@@ -22,11 +22,11 @@
   },
   "navigation": [
     { "label": "Beranda", "href": "/" },
-    { "label": "Kurikulum & Tahap", "href": "/curriculum" },
-    { "label": "Divisi Sub-Spesialis", "href": "/divisions" },
-    { "label": "Konsulen & Staf", "href": "/faculty" },
-    { "label": "Fasilitas & Lab", "href": "/facilities" },
-    { "label": "Riset & Publikasi", "href": "/research" },
-    { "label": "Penerimaan PPDS", "href": "/admission", "isCta": true }
+    { "label": "Kurikulum", "href": "/curriculum" },
+    { "label": "Divisi", "href": "/divisions" },
+    { "label": "Konsulen", "href": "/faculty" },
+    { "label": "Fasilitas", "href": "/facilities" },
+    { "label": "Riset", "href": "/research" },
+    { "label": "Pendaftaran", "href": "/admission", "isCta": true }
   ]
 }
