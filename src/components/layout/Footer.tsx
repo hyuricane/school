@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { Shield, MapPin, Phone, Mail, Award, ArrowUpRight } from "lucide-react";
 import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
-import type { ProgramConfig } from "@/types";
-import { useEffect, useState } from "react";
 import { getProgramConfig } from "@/lib/api";
+import type { ProgramConfig } from "@/types";
+import { ArrowUpRight, Award, Mail, MapPin, Phone, Shield } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export function Footer() {
   const [config, setConfig] = useState<ProgramConfig>({
@@ -26,6 +26,10 @@ export function Footer() {
         website: "https://fk.usk.ac.id",
         address: "Jl. Tgk. Tanoh Abee, Kopelma Darussalam, Kec. Syiah Kuala, Kota Banda Aceh, Aceh 23111",
         secretariat: "Departemen Bedah Saraf FK USK",
+      },
+      logoImage: {
+        dark: "",
+        light: "",
       },
       description:
         "Program pendidikan dokter spesialis bedah saraf terkemuka yang memadukan pelatihan mikrobedah mutakhir, volume kasus rujukan regional & nasional, dan riset translasi.",
@@ -68,13 +72,15 @@ export function Footer() {
             <p className="text-xs sm:text-sm leading-relaxed text-slate-300/90 max-w-md">
               {config.program.description}
             </p>
-            <div className="inline-flex items-center gap-2 border border-[#ddb533]/40 bg-[#ddb533]/10 px-3 py-1.5 text-xs text-[#f3d46b]">
-              <Award className="h-4 w-4 shrink-0" />
-              <span>
-                Akreditasi {config.program.accreditation.rating} ({config.program.accreditation.body}) • Berlaku hingga{" "}
-                {config.program.accreditation.validUntil}
-              </span>
-            </div>
+            {config.program.accreditation && (
+              <div className="inline-flex items-center gap-2 border border-[#ddb533]/40 bg-[#ddb533]/10 px-3 py-1.5 text-xs text-[#f3d46b]">
+                <Award className="h-4 w-4 shrink-0" />
+                <span>
+                  Akreditasi {config.program.accreditation.rating} ({config.program.accreditation.body}) • Berlaku hingga{" "}
+                  {config.program.accreditation.validUntil}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Col 2: Tautan / Navigasi */}
@@ -85,12 +91,12 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link href="/curriculum" className="hover:text-[#ddb533] transition-colors">
-                  Kurikulum & 4 Tahap Pelatihan
+                  Kurikulum & Tahap Pelatihan
                 </Link>
               </li>
               <li>
                 <Link href="/divisions" className="hover:text-[#ddb533] transition-colors">
-                  6 Divisi Sub-Spesialisasi
+                  Divisi Sub-Spesialisasi
                 </Link>
               </li>
               <li>

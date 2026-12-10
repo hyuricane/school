@@ -4,15 +4,14 @@
     "shortName": "PPDS Ilmu Bedah Saraf",
     "institution": "Fakultas Kedokteran Universitas Syiah Kuala",
     "hospital": "RSUD dr. Zainoel Abidin",
-    "accreditation": {
-      "rating": "Unggul",
-      "body": "LAM-PTKes",
-      "international": "WFME Recognition Status",
-      "validUntil": "2029"
-    },
+    "accreditation": null,
     "tagline": "Pioneering Neurosurgical Excellence, Research & Clinical Mastery",
     "description": "Program pendidikan dokter spesialis bedah saraf terkemuka di Indonesia yang memadukan pelatihan mikrobedah mutakhir, volume kasus rujukan regional & nasional, dan riset translasi bereputasi internasional.",
-    "heroImage": "/images/defaults/hero-department.svg",
+    "logoImage": {
+      "light": "/images/logo-light.webp",
+      "dark": "/images/logo-dark.webp"
+    },
+    "heroImage": "",
     "contact": {
       "secretariat": "Departemen Bedah Saraf FK USK - Gedung Pusat Pendidikan Profesi Dokter, RSUD dr. Zainoel Abidin",
       "address": "Jl. Tgk. Tanoh Abee, Kopelma Darussalam, Kec. Syiah Kuala, Kota Banda Aceh, Aceh 23111",

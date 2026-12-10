@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, MapPin, Phone, Mail, CheckCircle } from "lucide-react";
 import type { AdmissionInfo, ProgramConfig } from "@/types";
+import { ArrowRight, CheckCircle, Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
 
 export function AdmissionCta({
   admission,
@@ -10,6 +10,10 @@ export function AdmissionCta({
   config: ProgramConfig;
 }) {
   const currentIntake = admission.intakePeriods[0];
+
+  if (!currentIntake) {
+    return null
+  }
 
   return (
     /* SECTION 7 (Part 2): Contact Info & Admissions Block (matching bottom of reference Section 7) */

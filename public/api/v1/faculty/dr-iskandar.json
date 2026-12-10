@@ -1,20 +1,39 @@
 {
-  "slug": "dr-ahmad-fauzi",
-  "name": "Dr. dr. Ahmad Fauzi, Sp.BS(K)",
-  "title": "Ketua Divisi Bedah Saraf Vaskular & Endovaskular",
-  "academicRank": "Lektor Kepala / Dokter Pendidik Klinis Utama",
-  "email": "ahmad.fauzi@fk.usk.ac.id",
-  "avatar": "/images/defaults/avatar-male.svg",
-  "affiliations": ["RSUD dr. Zainoel Abidin", "FK USK"],
+  "slug": "dr-iskandar",
+  "name": "Dr.dr. Iskandar, Sp.OT(K), M.Kes",
+  "title": "Guru Besar Bidang Bedah Saraf",
+  "academicRank": "Lektor / Dokter Pendidik Klinis Madya",
+  "email": "",
+  "avatar": "/images/iskandar.jpeg",
+  "affiliations": [
+    "RSUD dr. Zainoel Abidin",
+    "FK USK"
+  ],
   "specialty": "Vaskular & Endovaskular",
   "bio": "Pakar bedah saraf vaskular terkemuka dengan pengalaman klinis lebih dari 18 tahun. Memimpin program pelatihan mikro-anastomosis dan intervensi stroke hiperakut di Aceh dan Sumatera.",
   "education": [
-    { "degree": "Dokter Spesialis Bedah Saraf (Sp.BS)", "institution": "Kolegium Bedah Saraf Indonesia", "year": 2008 },
-    { "degree": "Fellowship in Cerebrovascular & Skull Base Surgery", "institution": "Shinshu University, Japan", "year": 2012 },
-    { "degree": "Doktor Ilmu Kedokteran (Dr.)", "institution": "Universitas Syiah Kuala", "year": 2018 }
+    {
+      "degree": "Dokter Spesialis Bedah Saraf (Sp.BS)",
+      "institution": "Kolegium Bedah Saraf Indonesia",
+      "year": 2008
+    },
+    {
+      "degree": "Fellowship in Cerebrovascular & Skull Base Surgery",
+      "institution": "Shinshu University, Japan",
+      "year": 2012
+    },
+    {
+      "degree": "Doktor Ilmu Kedokteran (Dr.)",
+      "institution": "Universitas Syiah Kuala",
+      "year": 2018
+    }
   ],
   "clinicSchedule": [
-    { "hospital": "Poli Bedah Saraf Eksekutif RSUDZA", "days": "Selasa & Kamis", "hours": "14:00 - 17:00 WIB" }
+    {
+      "hospital": "Poli Bedah Saraf Eksekutif RSUDZA",
+      "days": "Selasa & Kamis",
+      "hours": "14:00 - 17:00 WIB"
+    }
   ],
   "metrics": {
     "scopusId": "57201948201",

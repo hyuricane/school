@@ -1,14 +1,14 @@
-import Link from "next/link";
+import type { DivisionSummary } from "@/types";
 import {
   Activity,
-  Target,
-  ShieldCheck,
-  HeartHandshake,
   AlertTriangle,
-  Cpu,
   ArrowRight,
+  Cpu,
+  HeartHandshake,
+  ShieldCheck,
+  Target,
 } from "lucide-react";
-import type { DivisionSummary } from "@/types";
+import Link from "next/link";
 
 const iconMap: Record<string, React.ElementType> = {
   Activity,
@@ -20,6 +20,10 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export function DivisionsGrid({ divisions }: { divisions: DivisionSummary[] }) {
+  if (divisions.length === 0) {
+    return null
+  }
+
   return (
     <section className="py-16 md:py-24 border-b border-slate-200 dark:border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -29,7 +33,7 @@ export function DivisionsGrid({ divisions }: { divisions: DivisionSummary[] }) {
               Keunggulan Sub-Spesialisasi
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
-              6 Divisi Pelatihan Klinis Terdepan
+              {divisions.length} Divisi Pelatihan Klinis Terdepan
             </h2>
             <p className="mt-2 text-slate-600 dark:text-slate-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
               Residen mendapatkan eksposur langsung pada seluruh spektrum bedah saraf modern, dipandu oleh konsulen spesialis terkemuka di rumah sakit rujukan nasional.

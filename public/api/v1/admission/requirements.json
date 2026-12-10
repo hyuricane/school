@@ -6,17 +6,17 @@
   "intakePeriods": [
     {
       "name": "Periode Ganjil 2026/2027",
-      "registration": "Februari - Maret 2026",
-      "selectionDate": "April 2026",
-      "commencement": "Juli 2026",
-      "status": "Akan Datang"
+      "registration": "20 April - 04 Juni 2026",
+      "selectionDate": "Juni 2026",
+      "commencement": "Agustus 2026",
+      "status": "Selesai"
     },
     {
       "name": "Periode Genap 2026/2027",
-      "registration": "Agustus - September 2026",
-      "selectionDate": "Oktober 2026",
+      "registration": "13 November - Desember 2026",
+      "selectionDate": "Desember 2026",
       "commencement": "Januari 2027",
-      "status": "Jadwal Mendatang"
+      "status": "Berlangsung"
     }
   ],
   "requirements": [
@@ -67,7 +67,7 @@
     },
     {
       "step": "02",
-      "title": "Ujian Masuk PPDS USK (TPA & Bahasa Inggris)",
+      "title": "Ujian Masuk PPDS USK (Kesehatan, MMPT, Psikotes, dan Bahasa Inggris)",
       "desc": "Ujian tertulis tersentralisasi Universitas Syiah Kuala untuk mengukur kemampuan logika analitis dan pemahaman teks medis."
     },
     {
@@ -77,8 +77,8 @@
     },
     {
       "step": "04",
-      "title": "Uji Keterampilan Psikomotorik & Mikro-Diseksi",
-      "desc": "Pengujian langsung koordinasi mikroskopis di Wet-Lab FK USK, keterampilan menjahit pembuluh halus, dan ketelitian manipulasi instrumen mikro."
+      "title": "Uji Keterampilan OSCE",
+      "desc": "Pengujian langsung keterampilan diagnostik dan desicion making"
     },
     {
       "step": "05",
@@ -87,20 +87,6 @@
     }
   ],
   "fundingOptions": [
-    {
-      "name": "Beasiswa Dokter Spesialis Kementerian Kesehatan RI",
-      "type": "Pemerintah RI",
-      "coverage": "Biaya pendidikan penuh, tunjangan biaya hidup, dan asuransi kesehatan."
-    },
-    {
-      "name": "Beasiswa LPDP Dokter Spesialis",
-      "type": "LPDP Kemenkeu",
-      "coverage": "SPP universitas, dana riset tesis, tunjangan bulanan, dan publikasi internasional."
-    },
-    {
-      "name": "Tugas Belajar RSUD / Pemerintah Aceh (BPSDM)",
-      "type": "Pemerintah Daerah",
-      "coverage": "Dukungan sponsor Pemerintah Aceh / Pemda untuk pemenuhan dokter spesialis di rumah sakit daerah."
-    }
+    
   ]
 }

@@ -1,9 +1,13 @@
-import Link from "next/link";
-import { ArrowRight, Award } from "lucide-react";
 import { ContentImage } from "@/components/ui/ContentImage";
 import type { FacultySummary } from "@/types";
+import { ArrowRight, Award } from "lucide-react";
+import Link from "next/link";
 
 export function FacultySpotlight({ faculty }: { faculty: FacultySummary[] }) {
+  if (faculty.length === 0) {
+    return null
+  }
+
   return (
     /* SECTION 6: Para Ahli Departemen (Centered Header + Clean Multi-Column Personnel Grid on #f9f9f9) */
     <section className="bg-[#f9f9f9] dark:bg-[#090d16] py-14 md:py-20 border-b border-slate-200/80 dark:border-white/10">

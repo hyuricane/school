@@ -12,6 +12,10 @@ export interface ProgramConfig {
     };
     tagline: string;
     description: string;
+    logoImage: {
+      light?: string;
+      dark?: string;
+    };
     heroImage?: string;
     contact: {
       secretariat: string;
@@ -110,9 +114,9 @@ export interface FacultySummary {
   specialty: string;
   avatar?: string;
   affiliations: string[];
-  hIndex: number;
-  citations: number;
-  clinicDays: string;
+  hIndex?: number;
+  citations?: number;
+  clinicDays?: string;
 }
 
 export interface FacultyDetail {
@@ -135,7 +139,7 @@ export interface FacultyDetail {
     days: string;
     hours: string;
   }>;
-  metrics: {
+  metrics?: {
     scopusId: string;
     hIndex: number;
     citations: number;

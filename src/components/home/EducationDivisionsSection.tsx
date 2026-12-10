@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, GraduationCap, ChevronRight } from "lucide-react";
 import type { CurriculumStage, DivisionSummary } from "@/types";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export function EducationDivisionsSection({
   stages,
@@ -64,84 +64,38 @@ export function EducationDivisionsSection({
           </div>
 
           {/* Right Column (7 cols): Program Titles + Clean Directory of Divisions (Reference Style) */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Program Pendidikan Links */}
-            <div className="border border-slate-200 dark:border-white/10 divide-y divide-slate-200 dark:divide-white/10">
-              <Link
-                href="/curriculum"
-                className="group flex items-center justify-between p-5 bg-[#f9f9f9] dark:bg-slate-900/50 hover:bg-[#e7ede7] dark:hover:bg-emerald-950/40 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <GraduationCap className="h-5 w-5 text-[#0f480a] dark:text-emerald-400 shrink-0" />
-                  <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-[#0f480a] dark:text-emerald-300">
-                      Pendidikan Dokter Spesialis Bedah Saraf (PPDS)
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                      Kurikulum 10 Semester Berbasis Kompetensi — Gelar Sp.BS
-                    </p>
-                  </div>
-                </div>
-                <ChevronRight className="h-5 w-5 text-slate-400 group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 shrink-0" />
-              </Link>
-
-              <Link
-                href="/facilities"
-                className="group flex items-center justify-between p-5 bg-[#f9f9f9] dark:bg-slate-900/50 hover:bg-[#e7ede7] dark:hover:bg-emerald-950/40 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <GraduationCap className="h-5 w-5 text-[#0f480a] dark:text-emerald-400 shrink-0" />
-                  <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-[#0f480a] dark:text-emerald-300">
-                      Pelatihan Mikrobedah & Simulasi Wet-Lab
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                      Anastomosis Mikrovaskular, Cadaveric Dissection & Neuroendoskopi
-                    </p>
-                  </div>
-                </div>
-                <ChevronRight className="h-5 w-5 text-slate-400 group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 shrink-0" />
-              </Link>
-            </div>
-
-            {/* Divisions List (matching reference vertical directory of Divisi) */}
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-                  Divisi Sub-Spesialisasi ({divisions.length})
-                </span>
-                <Link
-                  href="/divisions"
-                  className="text-xs font-semibold text-[#0f480a] dark:text-emerald-400 hover:underline"
-                >
-                  Semua Divisi →
-                </Link>
-              </div>
-
-              <div className="border-t border-slate-200 dark:border-white/10 divide-y divide-slate-200 dark:divide-white/10">
-                {divisions.map((div) => (
+          {divisions.length > 0 && (
+            <div className="lg:col-span-7 space-y-6">
+              {/* Divisions List (matching reference vertical directory of Divisi) */}
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                    Divisi Sub-Spesialisasi ({divisions.length})
+                  </span>
                   <Link
-                    key={div.id}
-                    href={`/divisions/${div.id}`}
-                    className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4 px-2 hover:bg-[#e7ede7]/50 dark:hover:bg-emerald-950/30 transition-colors"
+                    href="/divisions"
+                    className="text-xs font-semibold text-[#0f480a] dark:text-emerald-400 hover:underline"
                   >
-                    <div>
-                      <h3 className="text-base font-semibold text-[#0f480a] dark:text-emerald-300 group-hover:underline">
-                        {div.title}
-                      </h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                        Ketua: {div.leadDoctor} • {div.annualCases}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 shrink-0">
-                      <span>Detail</span>
-                      <ChevronRight className="h-4 w-4" />
-                    </span>
+                    Semua Divisi →
                   </Link>
-                ))}
+                </div>
+                <div className="border-t border-slate-200 dark:border-white/10 divide-y divide-slate-200 dark:divide-white/10">
+                  {divisions.map((div) => (
+                    <div
+                      key={div.id}
+                      className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4 px-2 hover:bg-[#e7ede7]/50 dark:hover:bg-emerald-950/30 transition-colors"
+                    >
+                      <div>
+                        <h3 className="text-base font-semibold text-[#0f480a] dark:text-emerald-300">
+                          {div.title}
+                        </h3>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

@@ -1,12 +1,13 @@
 "use client";
 
+import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
+import { getProgramConfig } from "@/lib/api";
+import type { ProgramConfig } from "@/types";
+import { ChevronRight, Menu, Shield, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Shield, ChevronRight } from "lucide-react";
-import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
-import type { ProgramConfig } from "@/types";
-import { getProgramConfig } from "@/lib/api";
+import { useTheme } from "../theme/ThemeProvider";
 
 const DEFAULT_NAV: ProgramConfig["navigation"] = [
   { label: "Beranda", href: "/" },
@@ -17,6 +18,19 @@ const DEFAULT_NAV: ProgramConfig["navigation"] = [
   { label: "Riset", href: "/research" },
   { label: "Pendaftaran", href: "/admission", isCta: true },
 ];
+
+function Logo({ light, dark, className, ...props }: React.HTMLAttributes<HTMLDivElement> & { light: string; dark: string }) {
+  const { resolvedTheme } = useTheme();
+  let imgSrc = light;
+  if (resolvedTheme === "dark") imgSrc = dark;
+  if (!imgSrc) return <div {...props} className={`flex items-center justify-center h-9 w-9 text-[#0f480a] dark:text-[#ddb533] ${className}`}>
+    <Shield className="h-full w-full" />
+  </div>;
+  return <div {...props} className={`flex items-center justify-center h-9 w-9 ${className}`}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={imgSrc} alt="logo" className="h-full w-full object-contain" />
+  </div>;
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -46,6 +60,10 @@ export function Navbar() {
         secretariat: "",
       },
       description: "",
+      logoImage: {
+        light: "",
+        dark: "",
+      },
       shortName: "PPDS Ilmu Bedah Saraf",
       tagline: "",
     },
@@ -55,7 +73,6 @@ export function Navbar() {
     let mounted = true;
     getProgramConfig()
       .then((res) => {
-        console.log("[DEBUG] config", res);
         if (mounted) setConfig(res);
       })
       .catch(() => { });
@@ -69,16 +86,18 @@ export function Navbar() {
       {/* Top institutional bar (Kingster / FK academic style) */}
       <div className="bg-[#0f480a] dark:bg-[#0b2914] px-4 py-2 text-xs text-white/90">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block h-1.5 w-1.5 bg-[#ddb533]" />
-            <span className="text-[11px] uppercase tracking-wider font-semibold text-white">
-              {config.program.accreditation.body} • Terakreditasi {config.program.accreditation.rating}
-            </span>
-            <span className="hidden sm:inline text-white/30">|</span>
-            <span className="hidden sm:inline text-[11px] text-[#f3d46b]">
-              {config.program.accreditation.international}
-            </span>
-          </div>
+          {config.program.accreditation && (
+            <div className="flex items-center gap-2.5">
+              <span className="inline-block h-1.5 w-1.5 bg-[#ddb533]" />
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-white">
+                {config.program.accreditation.body} • Terakreditasi {config.program.accreditation.rating}
+              </span>
+              <span className="hidden sm:inline text-white/30">|</span>
+              <span className="hidden sm:inline text-[11px] text-[#f3d46b]">
+                {config.program.accreditation.international}
+              </span>
+            </div>
+          )}
           <div className="hidden md:block text-[11px] text-white/80">
             {config.program.hospital} • {config.program.institution}
           </div>
@@ -88,9 +107,7 @@ export function Navbar() {
       {/* Main Navbar */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="flex h-9 w-9 items-center justify-center bg-[#0f480a] text-[#ddb533] border border-[#0f480a] dark:bg-emerald-950 dark:border-emerald-700/60 dark:text-amber-400 group-hover:bg-[#195f12] transition-colors">
-            <Shield className="h-4 w-4" />
-          </div>
+          <Logo light={config.program.logoImage?.light || ""} dark={config.program.logoImage?.dark || ""} className="flex h-9 w-9 items-center justify-center" />
           <div className="flex flex-col">
             <span className="text-base font-bold tracking-wide text-[#224203] dark:text-white group-hover:text-[#0f480a] dark:group-hover:text-emerald-400 transition-colors leading-tight">
               BEDAH SARAF

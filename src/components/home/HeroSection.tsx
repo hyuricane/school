@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { ChevronRight, FileText, Award, CheckCircle2 } from "lucide-react";
 import { ContentImage } from "@/components/ui/ContentImage";
 import type { ProgramConfig, StatItem } from "@/types";
+import { Award, CheckCircle2 } from "lucide-react";
 
 const MISSIONS = [
   "Membangun harmonisasi antar-pemangku kepentingan akademik dan klinis di lingkungan FK USK dan RSUD dr. Zainoel Abidin.",
@@ -32,12 +31,14 @@ export function HeroSection({
                 DEPARTEMEN ILMU BEDAH SARAF
               </h1>
             </div>
-            <div className="inline-flex items-center gap-2 border border-[#0f480a]/25 dark:border-emerald-500/30 bg-white/80 dark:bg-emerald-950/40 px-3 py-1.5 text-xs font-medium text-[#0f480a] dark:text-emerald-300 self-start sm:self-auto">
-              <Award className="h-3.5 w-3.5 text-[#c99a1e] dark:text-amber-400" />
-              <span>
-                Akreditasi {config.program.accreditation.rating} ({config.program.accreditation.body})
-              </span>
-            </div>
+            {config.program.accreditation && (
+              <div className="inline-flex items-center gap-2 border border-[#0f480a]/25 dark:border-emerald-500/30 bg-white/80 dark:bg-emerald-950/40 px-3 py-1.5 text-xs font-medium text-[#0f480a] dark:text-emerald-300 self-start sm:self-auto">
+                <Award className="h-3.5 w-3.5 text-[#c99a1e] dark:text-amber-400" />
+                <span>
+                  Akreditasi {config.program.accreditation.rating} ({config.program.accreditation.body})
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -75,7 +76,7 @@ export function HeroSection({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/curriculum"
                   className="inline-flex items-center gap-2 bg-[#0f480a] dark:bg-emerald-600 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#1a6113] dark:hover:bg-emerald-500 transition-colors"
@@ -90,35 +91,39 @@ export function HeroSection({
                   <FileText className="h-4 w-4" />
                   <span>Panduan Seleksi PPDS</span>
                 </Link>
-              </div>
+              </div> */}
             </div>
 
             {/* Right Column: Institutional Photo + 4 Stats Grid */}
             <div className="border border-slate-200 dark:border-white/10 bg-[#0d1f14] text-white overflow-hidden">
-              <div className="aspect-[16/9] w-full bg-[#0d1f14] border-b border-white/15 overflow-hidden">
-                <ContentImage
-                  src={config.program.heroImage}
-                  fallbackSrc="/images/defaults/hero-department.svg"
-                  alt={config.program.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              {config.program.heroImage && (
+                <div className="aspect-[16/9] w-full bg-[#0d1f14] border-b border-white/15 overflow-hidden">
+                  <ContentImage
+                    src={config.program.heroImage}
+                    fallbackSrc="/images/defaults/hero-department.svg"
+                    alt={config.program.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
 
-              <div className="grid grid-cols-2 gap-px bg-white/15 p-px">
-                {stats.map((stat) => (
-                  <div key={stat.id} className="bg-[#0d1f14] p-4">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#ddb533] tracking-tight">
-                      {stat.value}
+              {stats?.length > 0 && (
+                <div className="grid grid-cols-2 gap-px bg-white/15 p-px">
+                  {stats.map((stat) => (
+                    <div key={stat.id} className="bg-[#0d1f14] p-4">
+                      <div className="text-2xl sm:text-3xl font-extrabold text-[#ddb533] tracking-tight">
+                        {stat.value}
+                      </div>
+                      <div className="mt-1 text-xs font-semibold text-white">
+                        {stat.label}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-emerald-100/65">
+                        {stat.subtext}
+                      </div>
                     </div>
-                    <div className="mt-1 text-xs font-semibold text-white">
-                      {stat.label}
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-emerald-100/65">
-                      {stat.subtext}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

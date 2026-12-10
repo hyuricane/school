@@ -2,7 +2,7 @@
   {
     "stage": "01",
     "id": "tahap-1",
-    "name": "Tahap Magang Bedah Dasar & Neuro-Emergensi",
+    "name": "Tahap Bedah Saraf Dasar",
     "semesters": "Semester 1 - 2",
     "duration": "12 Bulan",
     "badge": "Fondasi Klinis & Bedah",
@@ -10,10 +10,11 @@
     "competencies": [
       "Penanganan cedera kepala berat (GCS ≤ 8) dan politrauma",
       "Pemasangan External Ventricular Drain (EVD) & ICP monitor",
-      "Kraniotomi dekompresi darurat pada perdarahan epidural / subdural akut",
-      "Latihan mikro-diseksi dasar di Wet-Lab Bedah Saraf FK USK (50 jam)"
+      "Kraniotomi dekompresi darurat pada perdarahan epidural / subdural akut"
     ],
-    "hospitalRotations": ["RSUD dr. Zainoel Abidin", "RSUD Meuraxa"],
+    "hospitalRotations": [
+      "RSUD dr. Zainoel Abidin"
+    ],
     "logbookTarget": "≥ 80 prosedur terasistensi / mandiri tersupervisi"
   },
   {
@@ -47,7 +48,10 @@
       "Fusi servikal posterior & anterior (ACDF) dan reduksi deformitas",
       "Simulasi mikrovaskular bypass end-to-side pada pembuluh 1 mm"
     ],
-    "hospitalRotations": ["RSUD dr. Zainoel Abidin", "RS Universitas Syiah Kuala", "RSUD Meuraxa"],
+    "hospitalRotations": [
+      "RSUD dr. Zainoel Abidin",
+      "RS Universitas Syiah Kuala"
+    ],
     "logbookTarget": "≥ 350 prosedur mikrobedah lanjut"
   },
   {

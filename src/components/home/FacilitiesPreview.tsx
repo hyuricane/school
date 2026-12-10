@@ -1,9 +1,13 @@
-import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
 import { ContentImage } from "@/components/ui/ContentImage";
 import type { Facility } from "@/types";
+import { ArrowRight, Check } from "lucide-react";
+import Link from "next/link";
 
 export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
+  if (facilities.length === 0) {
+    return null
+  }
+
   return (
     /* SECTION 7 (Part 1): Infrastruktur & Dampak (Centered Header + 3-Column Grid on #e7ede7) */
     <section className="bg-[#e7ede7] dark:bg-[#0e1713] pt-14 pb-12 md:pt-20 md:pb-16">

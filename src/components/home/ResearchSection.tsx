@@ -1,10 +1,14 @@
-import Link from "next/link";
-import { ArrowRight, ExternalLink, BookOpen } from "lucide-react";
 import { ContentImage } from "@/components/ui/ContentImage";
 import type { Publication } from "@/types";
+import { ArrowRight, BookOpen, ExternalLink } from "lucide-react";
+import Link from "next/link";
 
 export function ResearchSection({ publications }: { publications: Publication[] }) {
   const featured = publications.slice(0, 3);
+
+  if (featured.length === 0) {
+    return null
+  }
 
   return (
     /* SECTION 5: Riset dan Inovasi (Centered Header + 3-Column Card Grid on #e7ede7) */
@@ -31,13 +35,15 @@ export function ResearchSection({ publications }: { publications: Publication[] 
               className="bg-white dark:bg-[#090d16] border border-slate-200/90 dark:border-white/10 flex flex-col justify-between hover:border-[#0f480a] dark:hover:border-emerald-500/60 transition-colors"
             >
               <div>
-                <div className="aspect-[16/9] w-full bg-[#102617] border-b border-slate-200 dark:border-white/10 overflow-hidden relative">
-                  <ContentImage
-                    src={pub.image}
-                    fallbackSrc="/images/defaults/research-cover.svg"
-                    alt={pub.title}
-                    className="w-full h-full object-cover"
-                  />
+                <div className="w-full bg-[#102617] border-b border-slate-200 dark:border-white/10 overflow-hidden relative">
+                  {pub.image && (
+                    <ContentImage
+                      src={pub.image}
+                      fallbackSrc="/images/defaults/research-cover.svg"
+                      alt={pub.title}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
                   <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-[#0d1f14]/90 border border-[#ddb533]/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#f3d46b]">
                     <BookOpen className="h-3 w-3" />
                     <span>{pub.indexing}</span>

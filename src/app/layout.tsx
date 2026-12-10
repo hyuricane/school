@@ -1,9 +1,9 @@
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "PPDS Ilmu Bedah Saraf FK USK - RSUD dr. Zainoel Abidin",
   description:
-    "Program Studi Spesialis Bedah Saraf Fakultas Kedokteran Universitas Syiah Kuala - Pusat pendidikan bedah saraf unggulan regional & nasional dengan kurikulum 5 tahun, 6 divisi sub-spesialisasi, dan fasilitas wet-lab canggih di Banda Aceh.",
+    "Program Studi Spesialis Bedah Saraf Fakultas Kedokteran Universitas Syiah Kuala - Pusat pendidikan bedah saraf unggulan regional & nasional",
 };
 
 export default async function RootLayout({

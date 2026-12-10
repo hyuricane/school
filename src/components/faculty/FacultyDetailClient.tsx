@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getFacultyBySlug, getFacultyList } from "@/lib/api";
-import Link from "next/link";
-import { ArrowLeft, Mail, GraduationCap, Calendar, BookOpen, ExternalLink } from "lucide-react";
-import { LoadingState } from "@/components/ui/LoadingState";
 import { ContentImage } from "@/components/ui/ContentImage";
+import { LoadingState } from "@/components/ui/LoadingState";
+import { getFacultyBySlug, getFacultyList } from "@/lib/api";
 import type { FacultyDetail } from "@/types";
+import { ArrowLeft, BookOpen, Calendar, ExternalLink, GraduationCap, Mail } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export function FacultyDetailClient({ slug }: { slug: string }) {
   const [doc, setDoc] = useState<FacultyDetail | null>(null);
@@ -29,22 +29,13 @@ export function FacultyDetailClient({ slug }: { slug: string }) {
               name: summary.name,
               title: summary.role,
               academicRank: summary.academicRank,
-              email: `${summary.slug}@fk.usk.ac.id`,
+              email: "",
               avatar: summary.avatar,
               affiliations: summary.affiliations,
               specialty: summary.specialty,
               bio: `Konsulen dan staf pendidik spesialis bedah saraf FK USK / RSUD dr. Zainoel Abidin untuk divisi ${summary.specialty}.`,
-              education: [
-                { degree: "Dokter Spesialis Bedah Saraf (Sp.BS)", institution: "Kolegium Bedah Saraf Indonesia", year: 2010 }
-              ],
-              clinicSchedule: [
-                { hospital: "RSUD dr. Zainoel Abidin", days: summary.clinicDays, hours: "Jam Kerja Poliklinik" }
-              ],
-              metrics: {
-                scopusId: "57200000000",
-                hIndex: summary.hIndex,
-                citations: summary.citations,
-              },
+              education: [],
+              clinicSchedule: [],
               publications: []
             });
           } else {
@@ -110,7 +101,7 @@ export function FacultyDetailClient({ slug }: { slug: string }) {
                 <div className="text-xs text-slate-500 dark:text-slate-400">{doc.academicRank}</div>
               </div>
             </div>
-
+            {doc.metrics && (
             <div className="flex sm:flex-col items-center sm:items-end gap-3 text-xs font-mono">
               <div className="border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950 p-3 text-center sm:text-right">
                 <div className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Scopus H-Index</div>
@@ -118,6 +109,7 @@ export function FacultyDetailClient({ slug }: { slug: string }) {
                 <div className="text-[10px] text-slate-500 dark:text-slate-400">{doc.metrics.citations} Sitasi</div>
               </div>
             </div>
+            )}
           </div>
 
           <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
