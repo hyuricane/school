@@ -2,72 +2,61 @@
 
 import { useEffect, useState } from "react";
 import {
-  getProgramConfig,
-  getStats,
-  getCurriculumStages,
-  getDivisions,
-  getFacilities,
-  getFacultyList,
-  getAdmissionInfo,
-  getPublications,
-} from "@/lib/api";
-import { HeroSection } from "@/components/home/HeroSection";
+  getAdmissionContent,
+  getCurriculumContent,
+  getDivisionsContent,
+  getFacilitiesContent,
+  getFacultyContent,
+  getHomeContent,
+  getResearchContent,
+  getSiteContent,
+} from "@/lib/content";
+import { AdmissionCta } from "@/components/home/AdmissionCta";
 import { EducationDivisionsSection } from "@/components/home/EducationDivisionsSection";
-import { ResearchSection } from "@/components/home/ResearchSection";
 import { FacilitiesPreview } from "@/components/home/FacilitiesPreview";
 import { FacultySpotlight } from "@/components/home/FacultySpotlight";
-import { AdmissionCta } from "@/components/home/AdmissionCta";
+import { HeroSection } from "@/components/home/HeroSection";
+import { ResearchSection } from "@/components/home/ResearchSection";
 import { LoadingState } from "@/components/ui/LoadingState";
 import type {
-  ProgramConfig,
-  StatItem,
-  CurriculumStage,
-  DivisionSummary,
-  Facility,
-  FacultySummary,
-  AdmissionInfo,
-  Publication,
+  AdmissionContent,
+  CurriculumContent,
+  DivisionsContent,
+  FacilitiesContent,
+  FacultyContent,
+  HomeContent,
+  ResearchContent,
+  SiteContent,
 } from "@/types";
 
 export default function HomePage() {
   const [data, setData] = useState<{
-    config: ProgramConfig;
-    stats: StatItem[];
-    stages: CurriculumStage[];
-    divisions: DivisionSummary[];
-    facilities: Facility[];
-    faculty: FacultySummary[];
-    admission: AdmissionInfo;
-    publications: Publication[];
+    site: SiteContent;
+    home: HomeContent;
+    curriculum: CurriculumContent;
+    divisions: DivisionsContent;
+    facilities: FacilitiesContent;
+    faculty: FacultyContent;
+    admission: AdmissionContent;
+    research: ResearchContent;
   } | null>(null);
 
   useEffect(() => {
     let isMounted = true;
     Promise.all([
-      getProgramConfig(),
-      getStats(),
-      getCurriculumStages(),
-      getDivisions(),
-      getFacilities(),
-      getFacultyList(),
-      getAdmissionInfo(),
-      getPublications(),
-    ]).then(
-      ([config, stats, stages, divisions, facilities, faculty, admission, publications]) => {
-        if (isMounted) {
-          setData({
-            config,
-            stats,
-            stages,
-            divisions,
-            facilities,
-            faculty,
-            admission,
-            publications,
-          });
-        }
-      },
-    );
+      getSiteContent(),
+      getHomeContent(),
+      getCurriculumContent(),
+      getDivisionsContent(),
+      getFacilitiesContent(),
+      getFacultyContent(),
+      getAdmissionContent(),
+      getResearchContent(),
+    ]).then(([site, home, curriculum, divisions, facilities, faculty, admission, research]) => {
+      if (isMounted) {
+        setData({ site, home, curriculum, divisions, facilities, faculty, admission, research });
+      }
+    });
 
     return () => {
       isMounted = false;
@@ -75,24 +64,34 @@ export default function HomePage() {
   }, []);
 
   if (!data) {
-    return (
-      <LoadingState endpoint="/api/v1/[config, stats, stages, divisions, facilities, faculty, admission, publications]" />
-    );
+    return <LoadingState />;
   }
 
   return (
     <div className="flex flex-col">
-      {/* Sections 1, 2, 3: Department Title Band + Editorial Intro Split + Visi & Misi */}
-      <HeroSection config={data.config} stats={data.stats} />
-      {/* Section 4: Program Pendidikan dan Pelatihan + Divisi Sub-Spesialisasi (50/50 Split) */}
-      <EducationDivisionsSection stages={data.stages} divisions={data.divisions} />
-      {/* Section 5: Riset dan Inovasi (Centered 3-Column Grid) */}
-      <ResearchSection publications={data.publications} />
-      {/* Section 6: Para Ahli Departemen (Centered Multi-Column Personnel Grid) */}
-      <FacultySpotlight faculty={data.faculty} />
-      {/* Section 7: Fasilitas & Dampak + Contact Info & Admissions */}
-      <FacilitiesPreview facilities={data.facilities} />
-      <AdmissionCta admission={data.admission} config={data.config} />
+      <HeroSection site={data.site} home={data.home} />
+      <EducationDivisionsSection
+        section={data.home.sections.education}
+        stages={data.curriculum.stages}
+        divisions={data.divisions.items}
+      />
+      <ResearchSection
+        section={data.home.sections.research}
+        publications={data.research.items}
+      />
+      <FacultySpotlight
+        section={data.home.sections.faculty}
+        faculty={data.faculty.items}
+      />
+      <FacilitiesPreview
+        section={data.home.sections.facilities}
+        facilities={data.facilities.items}
+      />
+      <AdmissionCta
+        section={data.home.sections.contact}
+        admission={data.admission}
+        site={data.site}
+      />
     </div>
   );
 }

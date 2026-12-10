@@ -1,28 +1,35 @@
 import { ContentImage } from "@/components/ui/ContentImage";
-import type { Facility } from "@/types";
+import type { Facility, SectionHeading } from "@/types";
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 
-export function FacilitiesPreview({ facilities }: { facilities: Facility[] }) {
+export function FacilitiesPreview({
+  section,
+  facilities,
+}: {
+  section: SectionHeading;
+  facilities: Facility[];
+}) {
   if (facilities.length === 0) {
-    return null
+    return null;
   }
 
   return (
-    /* SECTION 7 (Part 1): Infrastruktur & Dampak (Centered Header + 3-Column Grid on #e7ede7) */
+    /* SECTION 7 (Part 1): Infrastruktur & Dampak */
     <section className="bg-[#e7ede7] dark:bg-[#0e1713] pt-14 pb-12 md:pt-20 md:pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
           <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
-            Infrastruktur & Dampak
+            {section.eyebrow}
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#224203] dark:text-white">
-            Fasilitas Pelatihan & Jejaring Layanan
+            {section.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Dukungan fasilitas laboratorium mikrobedah, kamar operasi hibrida, dan jejaring rumah
-            sakit pendidikan untuk pengabdian serta pelayanan bedah saraf di Aceh.
-          </p>
+          {section.description && (
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              {section.description}
+            </p>
+          )}
         </div>
 
         {/* 3-Column Facility Cards */}

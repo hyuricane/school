@@ -1,4 +1,9 @@
 {
+  "pageHeader": {
+    "badge": "Penerimaan Dokter Spesialis (PPDS)",
+    "title": "Panduan Seleksi & Syarat Masuk",
+    "description": "Informasi komprehensif bagi calon peserta didik spesialis (PPDS) Bedah Saraf FK USK - RSUD dr. Zainoel Abidin mengenai kriteria eligibilitas, jadwal intake, tahapan seleksi, dan pembiayaan."
+  },
   "academicYear": "2026/2027",
   "programName": "Program Pendidikan Dokter Spesialis (PPDS) Bedah Saraf FK USK",
   "duration": "10 Semester (5 Tahun)",
@@ -78,7 +83,7 @@
     {
       "step": "04",
       "title": "Uji Keterampilan OSCE",
-      "desc": "Pengujian langsung keterampilan diagnostik dan desicion making"
+      "desc": "Pengujian langsung keterampilan diagnostik dan decision making"
     },
     {
       "step": "05",
@@ -86,7 +91,5 @@
       "desc": "Wawancara pendalaman visi, komitmen ketahanan residensi 5 tahun, integritas bioetika, motivasi riset, dan stabilitas emosional."
     }
   ],
-  "fundingOptions": [
-    
-  ]
+  "fundingOptions": []
 }

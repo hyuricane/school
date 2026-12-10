@@ -1,0 +1,24 @@
+{
+  "pageHeader": {
+    "badge": "Riset & Publikasi Ilmiah",
+    "title": "Publikasi & Riset Translasi",
+    "description": "Deskripsi pengantar halaman riset dan publikasi."
+  },
+  "items": [
+    {
+      "id": "pub-01",
+      "title": "Judul Lengkap Artikel Ilmiah atau Inovasi Riset",
+      "authors": [
+        "Penulis Pertama",
+        "Penulis Kedua"
+      ],
+      "journal": "World Neurosurgery",
+      "year": 2026,
+      "doi": "https://doi.org/10.0000/contoh",
+      "division": "Neurovaskular & Endovaskular",
+      "indexing": "Scopus Q1",
+      "image": "/images/defaults/research-cover.svg",
+      "abstract": "Ringkasan abstrak penelitian dan temuan klinis utama."
+    }
+  ]
+}

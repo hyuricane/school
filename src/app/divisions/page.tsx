@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getDivisions } from "@/lib/api";
+import { getDivisionsContent } from "@/lib/content";
 import Link from "next/link";
 import {
   Activity,
@@ -13,7 +13,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { LoadingState } from "@/components/ui/LoadingState";
-import type { DivisionSummary } from "@/types";
+import type { DivisionsContent } from "@/types";
 
 const iconMap: Record<string, React.ElementType> = {
   Activity,
@@ -25,20 +25,20 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export default function DivisionsPage() {
-  const [divisions, setDivisions] = useState<DivisionSummary[] | null>(null);
+  const [content, setContent] = useState<DivisionsContent | null>(null);
 
   useEffect(() => {
     let isMounted = true;
-    getDivisions().then((res) => {
-      if (isMounted) setDivisions(res);
+    getDivisionsContent().then((res) => {
+      if (isMounted) setContent(res);
     });
     return () => {
       isMounted = false;
     };
   }, []);
 
-  if (!divisions) {
-    return <LoadingState endpoint="/api/v1/divisions/index.json" />;
+  if (!content) {
+    return <LoadingState />;
   }
 
   return (
@@ -46,18 +46,18 @@ export default function DivisionsPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 border border-cyan-600/30 dark:border-cyan-500/30 bg-cyan-500/10 dark:bg-cyan-950/40 px-3.5 py-1 text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-300 uppercase tracking-wider">
-            <span>Pusat Unggulan Sub-Spesialisasi</span>
+            <span>{content.pageHeader.badge}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
-            6 Divisi Sub-Spesialis Bedah Saraf
+            {content.pageHeader.title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Menyediakan keunggulan klinis dan pelatihan bedah tersier dengan volume operasi tertinggi di Indonesia, diperkuat oleh peralatan navigasi bedah, endoskopi, dan teknik mikrobedah mutakhir.
+            {content.pageHeader.description}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-200 dark:bg-white/10 p-px">
-          {divisions.map((div) => {
+          {content.items.map((div) => {
             const Icon = iconMap[div.icon] || Activity;
             return (
               <Link
@@ -89,12 +89,18 @@ export default function DivisionsPage() {
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 dark:border-white/5 space-y-2">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                    <span className="text-slate-400 dark:text-slate-500">Ketua Divisi: </span>
-                    <span className="text-slate-800 dark:text-slate-200 font-medium">{div.leadDoctor}</span>
-                  </div>
+                  {div.leadDoctor && (
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="text-slate-400 dark:text-slate-500">Ketua Divisi: </span>
+                      <span className="text-slate-800 dark:text-slate-200 font-medium">
+                        {div.leadDoctor}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-cyan-700 dark:text-cyan-400 font-mono font-medium">{div.annualCases}</span>
+                    <span className="text-cyan-700 dark:text-cyan-400 font-mono font-medium">
+                      {div.annualCases || ""}
+                    </span>
                     <span className="inline-flex items-center gap-1 text-cyan-700 dark:text-cyan-400 font-mono text-[11px] font-semibold group-hover:translate-x-1 transition-transform">
                       <span>Detail</span>
                       <ArrowRight className="h-3 w-3" />

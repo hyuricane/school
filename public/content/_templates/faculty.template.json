@@ -1,0 +1,56 @@
+{
+  "pageHeader": {
+    "badge": "Staf Pengajar & Supervisi Klinis",
+    "title": "Konsulen & Pendidik Klinis",
+    "description": "Deskripsi pengantar halaman konsulen & staf pengajar."
+  },
+  "items": [
+    {
+      "slug": "dr-nama-lengkap",
+      "name": "Dr. dr. Nama Lengkap, Sp.BS(K)",
+      "role": "Jabatan Struktural (misal: Ketua Program Studi / Ketua Divisi)",
+      "academicRank": "Jabatan Fungsional (misal: Lektor / Guru Besar)",
+      "specialty": "Bidang Sub-Spesialisasi",
+      "avatar": "/images/defaults/avatar-male.svg",
+      "email": "nama@fk.usk.ac.id",
+      "affiliations": [
+        "RSUD dr. Zainoel Abidin",
+        "FK USK"
+      ],
+      "clinicDays": "Selasa & Kamis (14:00 - 17:00)",
+      "clinicSchedule": [
+        {
+          "hospital": "Poli Bedah Saraf RSUDZA",
+          "days": "Selasa & Kamis",
+          "hours": "14:00 - 17:00 WIB"
+        }
+      ],
+      "metrics": {
+        "scopusId": "57200000000",
+        "hIndex": 12,
+        "citations": 450
+      },
+      "bio": "Biografi singkat pengalaman klinis, riset, dan bidang keahlian konsulen.",
+      "education": [
+        {
+          "degree": "Dokter Spesialis Bedah Saraf (Sp.BS)",
+          "institution": "Nama Universitas / Kolegium",
+          "year": 2012
+        },
+        {
+          "degree": "Fellowship Sub-Spesialis",
+          "institution": "Nama Institusi Fellowship",
+          "year": 2016
+        }
+      ],
+      "publications": [
+        {
+          "title": "Judul Publikasi Ilmiah Internasional",
+          "journal": "Nama Jurnal",
+          "year": 2025,
+          "doi": "https://doi.org/10.0000/contoh"
+        }
+      ]
+    }
+  ]
+}

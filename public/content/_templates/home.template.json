@@ -1,0 +1,65 @@
+{
+  "banner": {
+    "eyebrow": "Fakultas Kedokteran Universitas Syiah Kuala",
+    "title": "DEPARTEMEN ILMU BEDAH SARAF"
+  },
+  "intro": {
+    "headline": "Judul Utama Pengantar Departemen",
+    "paragraphs": [
+      "Paragraf pertama penjelasan bidang ilmu dan layanan.",
+      "Paragraf kedua peran institusi dan rumah sakit pendidikan.",
+      "Paragraf ketiga keunggulan program pendidikan PPDS."
+    ],
+    "image": "/images/defaults/hero-department.svg"
+  },
+  "stats": [
+    {
+      "id": "stat-1",
+      "value": "5 Tahun",
+      "label": "Durasi Pendidikan",
+      "subtext": "10 Semester Berbasis Kompetensi"
+    },
+    {
+      "id": "stat-2",
+      "value": "6 Divisi",
+      "label": "Sub-Spesialisasi",
+      "subtext": "Vaskular hingga Neuropediatric"
+    }
+  ],
+  "visionMission": {
+    "visionLabel": "Visi Kami",
+    "vision": "Pernyataan visi departemen secara lengkap.",
+    "missionLabel": "Misi",
+    "missions": [
+      "Poin misi pertama.",
+      "Poin misi kedua.",
+      "Poin misi ketiga."
+    ]
+  },
+  "sections": {
+    "education": {
+      "eyebrow": "Pendidikan Spesialis",
+      "title": "Program Pendidikan dan Pelatihan",
+      "description": "Ringkasan singkat program pendidikan di beranda."
+    },
+    "research": {
+      "eyebrow": "Kontribusi Ilmiah",
+      "title": "Riset dan Inovasi",
+      "description": "Ringkasan singkat bagian riset di beranda."
+    },
+    "faculty": {
+      "eyebrow": "Ahli",
+      "title": "Para Ahli Departemen",
+      "description": "Ringkasan singkat bagian staf pengajar di beranda."
+    },
+    "facilities": {
+      "eyebrow": "Infrastruktur & Dampak",
+      "title": "Fasilitas Pelatihan & Jejaring Layanan",
+      "description": "Ringkasan singkat bagian fasilitas di beranda."
+    },
+    "contact": {
+      "eyebrow": "Sekretariat Departemen",
+      "title": "Contact Info"
+    }
+  }
+}

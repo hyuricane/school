@@ -1,24 +1,25 @@
 {
-  "program": {
-    "name": "Program Studi Spesialis Bedah Saraf",
+  "brand": {
+    "departmentName": "Departemen Ilmu Bedah Saraf",
+    "programName": "Program Studi Spesialis Bedah Saraf",
     "shortName": "PPDS Ilmu Bedah Saraf",
+    "navbarTitle": "BEDAH SARAF",
+    "navbarSubtitle": "FK USK • RSUDZA",
     "institution": "Fakultas Kedokteran Universitas Syiah Kuala",
     "hospital": "RSUD dr. Zainoel Abidin",
-    "accreditation": null,
-    "tagline": "Pioneering Neurosurgical Excellence, Research & Clinical Mastery",
     "description": "Program pendidikan dokter spesialis bedah saraf terkemuka di Indonesia yang memadukan pelatihan mikrobedah mutakhir, volume kasus rujukan regional & nasional, dan riset translasi bereputasi internasional.",
-    "logoImage": {
+    "logo": {
       "light": "/images/logo-light.webp",
       "dark": "/images/logo-dark.webp"
-    },
-    "heroImage": "",
-    "contact": {
-      "secretariat": "Departemen Bedah Saraf FK USK - Gedung Pusat Pendidikan Profesi Dokter, RSUD dr. Zainoel Abidin",
-      "address": "Jl. Tgk. Tanoh Abee, Kopelma Darussalam, Kec. Syiah Kuala, Kota Banda Aceh, Aceh 23111",
-      "phone": "+62 651 7551843",
-      "email": "bedahsaraf@fk.usk.ac.id",
-      "website": "https://fk.usk.ac.id"
     }
+  },
+  "accreditation": null,
+  "contact": {
+    "secretariat": "Departemen Bedah Saraf FK USK - Gedung Pusat Pendidikan Profesi Dokter, RSUD dr. Zainoel Abidin",
+    "address": "Jl. Tgk. Tanoh Abee, Kopelma Darussalam, Kec. Syiah Kuala, Kota Banda Aceh, Aceh 23111",
+    "phone": "+62 651 7551843",
+    "email": "bedahsaraf@fk.usk.ac.id",
+    "website": "https://fk.usk.ac.id"
   },
   "navigation": [
     { "label": "Beranda", "href": "/" },

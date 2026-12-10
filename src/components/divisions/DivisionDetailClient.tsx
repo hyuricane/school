@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getDivisionById } from "@/lib/api";
+import { getDivisionById } from "@/lib/content";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Microscope, FileText } from "lucide-react";
 import { LoadingState } from "@/components/ui/LoadingState";
-import type { DivisionDetail } from "@/types";
+import type { Division } from "@/types";
 
 export function DivisionDetailClient({ id }: { id: string }) {
-  const [division, setDivision] = useState<DivisionDetail | null>(null);
+  const [division, setDivision] = useState<Division | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -33,7 +33,10 @@ export function DivisionDetailClient({ id }: { id: string }) {
     return (
       <div className="py-24 max-w-5xl mx-auto px-4 text-center">
         <h2 className="text-xl font-mono text-red-500 uppercase">Divisi tidak ditemukan (404)</h2>
-        <Link href="/divisions" className="mt-4 inline-block text-xs font-mono text-cyan-600 dark:text-cyan-400">
+        <Link
+          href="/divisions"
+          className="mt-4 inline-block text-xs font-mono text-cyan-600 dark:text-cyan-400"
+        >
           ← Kembali ke Daftar Divisi
         </Link>
       </div>
@@ -41,7 +44,7 @@ export function DivisionDetailClient({ id }: { id: string }) {
   }
 
   if (!division) {
-    return <LoadingState endpoint={`/api/v1/divisions/${id}.json`} />;
+    return <LoadingState />;
   }
 
   return (
@@ -68,63 +71,85 @@ export function DivisionDetailClient({ id }: { id: string }) {
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
             {division.title}
           </h1>
-          <div className="text-xs sm:text-sm text-cyan-700 dark:text-cyan-400 font-mono">
-            Ketua Divisi: {division.leadDoctor} • Volume Operasi: {division.annualCases}
-          </div>
+          {(division.leadDoctor || division.annualCases) && (
+            <div className="text-xs sm:text-sm text-cyan-700 dark:text-cyan-400 font-mono">
+              {[
+                division.leadDoctor ? `Ketua Divisi: ${division.leadDoctor}` : null,
+                division.annualCases ? `Volume Operasi: ${division.annualCases}` : null,
+              ]
+                .filter(Boolean)
+                .join(" • ")}
+            </div>
+          )}
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-2">
-            {division.overview}
+            {division.overview || division.summary}
           </p>
         </div>
 
-        {/* Sections - sharp panels */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Training Highlights */}
-          <div className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4 shadow-xs dark:shadow-none">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider font-mono">
-              <CheckCircle2 className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
-              <span>Sorotan Pelatihan Residen</span>
-            </h2>
-            <ul className="space-y-3">
-              {division.residentTrainingHighlights.map((item, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                  <span className="h-1.5 w-1.5 bg-cyan-600 dark:bg-cyan-400 mt-1.5 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Training Highlights & Facilities */}
+        {(division.trainingHighlights.length > 0 || division.facilities.length > 0) && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {division.trainingHighlights.length > 0 && (
+              <div className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4 shadow-xs dark:shadow-none">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider font-mono">
+                  <CheckCircle2 className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
+                  <span>Sorotan Pelatihan Residen</span>
+                </h2>
+                <ul className="space-y-3">
+                  {division.trainingHighlights.map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
+                    >
+                      <span className="h-1.5 w-1.5 bg-cyan-600 dark:bg-cyan-400 mt-1.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-          {/* Cutting-edge Tech & Facilities */}
-          <div className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4 shadow-xs dark:shadow-none">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider font-mono">
-              <Microscope className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
-              <span>Teknologi & Fasilitas Bedah</span>
-            </h2>
-            <ul className="space-y-3">
-              {division.facilities.map((fac, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                  <span className="h-1.5 w-1.5 bg-cyan-600 dark:bg-cyan-400 mt-1.5 shrink-0" />
-                  <span>{fac}</span>
-                </li>
-              ))}
-            </ul>
+            {division.facilities.length > 0 && (
+              <div className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4 shadow-xs dark:shadow-none">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider font-mono">
+                  <Microscope className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
+                  <span>Teknologi & Fasilitas Bedah</span>
+                </h2>
+                <ul className="space-y-3">
+                  {division.facilities.map((fac, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
+                    >
+                      <span className="h-1.5 w-1.5 bg-cyan-600 dark:bg-cyan-400 mt-1.5 shrink-0" />
+                      <span>{fac}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-        </div>
+        )}
 
         {/* Research Focus */}
-        <div className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4 shadow-xs dark:shadow-none">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider font-mono">
-            <FileText className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
-            <span>Fokus Riset & Tesis Residen</span>
-          </h2>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {division.researchFocus.map((res, i) => (
-              <li key={i} className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-white/5 p-4 text-xs text-slate-700 dark:text-slate-300">
-                {res}
-              </li>
-            ))}
-          </ul>
-        </div>
+        {division.researchFocus.length > 0 && (
+          <div className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 md:p-8 backdrop-blur-md space-y-4 shadow-xs dark:shadow-none">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 uppercase tracking-wider font-mono">
+              <FileText className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
+              <span>Fokus Riset & Tesis Residen</span>
+            </h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {division.researchFocus.map((res, i) => (
+                <li
+                  key={i}
+                  className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-white/5 p-4 text-xs text-slate-700 dark:text-slate-300"
+                >
+                  {res}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );

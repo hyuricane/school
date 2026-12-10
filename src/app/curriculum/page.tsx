@@ -1,26 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getCurriculumStages } from "@/lib/api";
+import { getCurriculumContent } from "@/lib/content";
 import { CheckCircle2, Hospital, Layers, Award } from "lucide-react";
 import { LoadingState } from "@/components/ui/LoadingState";
-import type { CurriculumStage } from "@/types";
+import type { CurriculumContent } from "@/types";
 
 export default function CurriculumPage() {
-  const [stages, setStages] = useState<CurriculumStage[] | null>(null);
+  const [content, setContent] = useState<CurriculumContent | null>(null);
 
   useEffect(() => {
     let isMounted = true;
-    getCurriculumStages().then((res) => {
-      if (isMounted) setStages(res);
+    getCurriculumContent().then((res) => {
+      if (isMounted) setContent(res);
     });
     return () => {
       isMounted = false;
     };
   }, []);
 
-  if (!stages) {
-    return <LoadingState endpoint="/api/v1/curriculum/stages.json" />;
+  if (!content) {
+    return <LoadingState />;
   }
 
   return (
@@ -30,19 +30,19 @@ export default function CurriculumPage() {
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 border border-cyan-600/30 dark:border-cyan-500/30 bg-cyan-500/10 dark:bg-cyan-950/40 px-3.5 py-1 text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-300 uppercase tracking-wider">
             <Layers className="h-3.5 w-3.5" />
-            <span>Kurikulum Pendidikan Spesialis (5 Tahun / 10 Semester)</span>
+            <span>{content.pageHeader.badge}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
-            Tahapan Pendidikan Berbasis Kompetensi Bedah Saraf
+            {content.pageHeader.title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Kurikulum terstruktur mengacu pada standar Kolegium Bedah Saraf Indonesia dan World Federation of Neurosurgical Societies (WFNS), membimbing residen dari penguasaan neurotrauma dasar hingga mikrobedah tersier dan kepemimpinan klinis.
+            {content.pageHeader.description}
           </p>
         </div>
 
-        {/* Detailed Stages List - sharp technical blocks */}
+        {/* Detailed Stages List */}
         <div className="space-y-6">
-          {stages.map((stage) => (
+          {content.stages.map((stage) => (
             <div
               key={stage.id}
               className="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 p-6 md:p-8 backdrop-blur-md shadow-xs dark:shadow-none"
@@ -86,7 +86,10 @@ export default function CurriculumPage() {
                     </h3>
                     <ul className="space-y-2">
                       {stage.competencies.map((comp, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200"
+                        >
                           <CheckCircle2 className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
                           <span>{comp}</span>
                         </li>

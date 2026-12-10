@@ -1,30 +1,37 @@
 import { ContentImage } from "@/components/ui/ContentImage";
-import type { Publication } from "@/types";
+import type { Publication, SectionHeading } from "@/types";
 import { ArrowRight, BookOpen, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
-export function ResearchSection({ publications }: { publications: Publication[] }) {
+export function ResearchSection({
+  section,
+  publications,
+}: {
+  section: SectionHeading;
+  publications: Publication[];
+}) {
   const featured = publications.slice(0, 3);
 
   if (featured.length === 0) {
-    return null
+    return null;
   }
 
   return (
-    /* SECTION 5: Riset dan Inovasi (Centered Header + 3-Column Card Grid on #e7ede7) */
+    /* SECTION 5: Riset dan Inovasi */
     <section className="bg-[#e7ede7] dark:bg-[#0e1713] py-14 md:py-20 border-b border-slate-200/80 dark:border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
           <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
-            Kontribusi Ilmiah
+            {section.eyebrow}
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#224203] dark:text-white">
-            Riset dan Inovasi
+            {section.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Publikasi internasional bereputasi dan inovasi klinis dari staf pengajar serta residen
-            Departemen Ilmu Bedah Saraf FK USK.
-          </p>
+          {section.description && (
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              {section.description}
+            </p>
+          )}
         </div>
 
         {/* 3-Column Academic Article Cards */}
@@ -35,15 +42,13 @@ export function ResearchSection({ publications }: { publications: Publication[] 
               className="bg-white dark:bg-[#090d16] border border-slate-200/90 dark:border-white/10 flex flex-col justify-between hover:border-[#0f480a] dark:hover:border-emerald-500/60 transition-colors"
             >
               <div>
-                <div className="w-full bg-[#102617] border-b border-slate-200 dark:border-white/10 overflow-hidden relative">
-                  {pub.image && (
-                    <ContentImage
-                      src={pub.image}
-                      fallbackSrc="/images/defaults/research-cover.svg"
-                      alt={pub.title}
-                      className="w-full h-full object-cover"
-                    />
-                  )}
+                <div className="aspect-[16/9] w-full bg-[#102617] border-b border-slate-200 dark:border-white/10 overflow-hidden relative">
+                  <ContentImage
+                    src={pub.image}
+                    fallbackSrc="/images/defaults/research-cover.svg"
+                    alt={pub.title}
+                    className="w-full h-full object-cover"
+                  />
                   <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-[#0d1f14]/90 border border-[#ddb533]/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#f3d46b]">
                     <BookOpen className="h-3 w-3" />
                     <span>{pub.indexing}</span>

@@ -1,0 +1,38 @@
+{
+  "brand": {
+    "departmentName": "Departemen Ilmu Bedah Saraf",
+    "programName": "Program Studi Spesialis Bedah Saraf",
+    "shortName": "PPDS Ilmu Bedah Saraf",
+    "navbarTitle": "BEDAH SARAF",
+    "navbarSubtitle": "FK USK • RSUDZA",
+    "institution": "Fakultas Kedokteran Universitas Syiah Kuala",
+    "hospital": "RSUD dr. Zainoel Abidin",
+    "description": "Deskripsi singkat program yang tampil di Footer dan metadata.",
+    "logo": {
+      "light": "/images/logo-light.webp",
+      "dark": "/images/logo-dark.webp"
+    }
+  },
+  "accreditation": {
+    "rating": "Unggul",
+    "body": "LAM-PTKes",
+    "international": "WFME Recognition Status",
+    "validUntil": "2029"
+  },
+  "contact": {
+    "secretariat": "Nama Gedung & Sekretariat Departemen",
+    "address": "Alamat lengkap sekretariat departemen",
+    "phone": "+62 651 0000000",
+    "email": "bedahsaraf@fk.usk.ac.id",
+    "website": "https://fk.usk.ac.id"
+  },
+  "navigation": [
+    { "label": "Beranda", "href": "/" },
+    { "label": "Kurikulum", "href": "/curriculum" },
+    { "label": "Divisi", "href": "/divisions" },
+    { "label": "Konsulen", "href": "/faculty" },
+    { "label": "Fasilitas", "href": "/facilities" },
+    { "label": "Riset", "href": "/research" },
+    { "label": "Pendaftaran", "href": "/admission", "isCta": true }
+  ]
+}

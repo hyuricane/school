@@ -1,0 +1,44 @@
+{
+  "pageHeader": {
+    "badge": "Penerimaan Dokter Spesialis (PPDS)",
+    "title": "Panduan Seleksi & Syarat Masuk",
+    "description": "Deskripsi pengantar halaman penerimaan PPDS."
+  },
+  "academicYear": "2026/2027",
+  "programName": "Program Pendidikan Dokter Spesialis (PPDS) Bedah Saraf FK USK",
+  "duration": "10 Semester (5 Tahun)",
+  "degree": "Dokter Spesialis Bedah Saraf - Sp.BS",
+  "intakePeriods": [
+    {
+      "name": "Periode Ganjil 2026/2027",
+      "registration": "20 April - 04 Juni 2026",
+      "selectionDate": "Juni 2026",
+      "commencement": "Agustus 2026",
+      "status": "Dibuka"
+    }
+  ],
+  "requirements": [
+    {
+      "category": "Kualifikasi Akademik & Ijazah",
+      "badge": "Mandatory",
+      "items": [
+        "Syarat 1",
+        "Syarat 2"
+      ]
+    }
+  ],
+  "selectionStages": [
+    {
+      "step": "01",
+      "title": "Nama Tahap Seleksi",
+      "desc": "Penjelasan ringkas mengenai tahap seleksi ini."
+    }
+  ],
+  "fundingOptions": [
+    {
+      "name": "Beasiswa Dokter Spesialis Kemenkes RI",
+      "type": "Beasiswa Pemerintah",
+      "coverage": "Menanggung biaya pendidikan (UKT) dan tunjangan hidup sesuai ketentuan."
+    }
+  ]
+}

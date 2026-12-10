@@ -1,0 +1,21 @@
+{
+  "pageHeader": {
+    "badge": "Fasilitas & Infrastruktur Mutakhir",
+    "title": "Laboratorium Simulasi & Jejaring Rumah Sakit",
+    "description": "Deskripsi pengantar halaman fasilitas."
+  },
+  "items": [
+    {
+      "id": "id-fasilitas",
+      "name": "Nama Fasilitas atau Laboratorium",
+      "location": "Gedung / Rumah Sakit, Kota",
+      "description": "Penjelasan fungsi dan kelengkapan fasilitas.",
+      "image": "/images/defaults/facility-lab.svg",
+      "features": [
+        "Fitur unggulan 1",
+        "Fitur unggulan 2",
+        "Fitur unggulan 3"
+      ]
+    }
+  ]
+}

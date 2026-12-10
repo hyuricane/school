@@ -9,7 +9,7 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci
 
-# Copy configuration, source code, and static content (including public/api/v1)
+# Copy configuration, source code, and static content (including public/content)
 COPY tsconfig.json next.config.ts .oxlintrc.json* ./
 COPY public ./public
 COPY src ./src

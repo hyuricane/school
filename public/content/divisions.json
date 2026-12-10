@@ -1,0 +1,201 @@
+{
+  "pageHeader": {
+    "badge": "Pusat Unggulan Sub-Spesialisasi",
+    "title": "6 Divisi Sub-Spesialis Bedah Saraf",
+    "description": "Menyediakan keunggulan klinis dan pelatihan bedah tersier dengan volume operasi tertinggi di wilayah regional, diperkuat oleh peralatan navigasi bedah, endoskopi, dan teknik mikrobedah mutakhir."
+  },
+  "items": [
+    {
+      "id": "neurotrauma",
+      "order": "01",
+      "title": "Divisi Neurotrauma dan Intensive Care",
+      "badge": "Critical Neuro-Care",
+      "icon": "AlertTriangle",
+      "leadDoctor": "Dr. dr. Shafhan Dustur, M.Ked.Klin., Sp.BS",
+      "annualCases": "1,200+ Pasien Trauma & Emergensi",
+      "summary": "Pusat rujukan penanganan trauma kranioserebral berat, cedera medula spinalis akut, resusitasi intrakranial dini, dan tata laksana lanjutan di Neurointensive Care Unit (NICU).",
+      "overview": "Divisi Neurotrauma dan Intensive Care mengelola penanganan gawat darurat trauma kepala dan tulang belakang rujukan regional Aceh dan Sumatera bagian utara. Residen dilatih dalam pengambilan keputusan kilat, resusitasi intrakranial, dekompresi bedah darurat, serta manajemen neurointensif multimodal.",
+      "keyTech": [
+        "Continuous Multimodal ICP / PbtO2 Monitoring",
+        "Protokol Dekompresi TIK Agresif",
+        "Unit Reanimasi Trauma"
+      ],
+      "trainingHighlights": [
+        "Penguasaan protokol dekompresi kraniektomi primer dan sekunder sesuai Brain Trauma Foundation Guidelines",
+        "Pemasangan dan interpretasi monitoring tekanan intrakranial (ICP) intraparenkim & oksigenasi jaringan otak (PbtO2)",
+        "Penanganan cedera vaskular karotis dan vertebra traumatik",
+        "Manajemen hipotermia terapeutik dan optimasi cerebral perfusion pressure (CPP)"
+      ],
+      "facilities": [
+        "IGD Bedah Saraf Terpadu 24/7 RSUDZA",
+        "Neurointensive Care Unit (NICU) dengan Monitor Multimodal",
+        "Peralatan Rapid Infuser & Pemantauan Hemodinamik Lanjut"
+      ],
+      "researchFocus": [
+        "Biomarker serum GFAP dan UCH-L1 dalam memprediksi progresi lesi kontusio serebri",
+        "Studi perbandingan kraniotomi osteoplastik vs kraniektomi dekompresi pada trauma kepala difus"
+      ]
+    },
+    {
+      "id": "spine",
+      "order": "02",
+      "title": "Divisi Tulang Belakang dan Saraf Tepi",
+      "badge": "Minimally Invasive Spine",
+      "icon": "ShieldCheck",
+      "leadDoctor": "Dr. dr. Imam Hidayat, M.Kes, Sp.BS (K) Subsp.N-TB. FINSS. FINPS",
+      "annualCases": "800+ Rekonstruksi & Stabilisasi Spine",
+      "summary": "Penanganan komprehensif kelainan degeneratif tulang belakang, skoliosis, tumor medula spinalis, trauma servikal-torakolumbal, serta rekonstruksi saraf tepi menggunakan teknik invasif minimal.",
+      "overview": "Divisi Tulang Belakang dan Saraf Tepi berfokus pada rekonstruksi biomekanik kolumna vertebralis, reseksi tumor intradural-ekstramedular dan intramedular, koreksi deformitas, serta pembedahan saraf tepi dan pleksus brakialis.",
+      "keyTech": [
+        "Spinal Neuronavigation O-Arm",
+        "Full-Endoscopic Spine Surgery",
+        "Intraoperative Neuromonitoring (IONM)"
+      ],
+      "trainingHighlights": [
+        "Teknik instrumentasi pedicle screw perkutan dan kanulasi transpedikular navigasi O-Arm",
+        "Pembedahan endoskopi spine bi-portal dan uni-portal untuk herniasi nukleus pulposus (HNP)",
+        "Dekompresi mikrosirkular mikroskopis laminektomi & korpektomi servikal",
+        "Pemanfaatan Intraoperative Neuromonitoring (MEP/SSEP) untuk mencegah cedera defisit neurologis"
+      ],
+      "facilities": [
+        "Medtronic O-Arm Multidimensional Imaging System",
+        "32-Channel NIM-Eclipse Intraoperative Neuromonitoring System",
+        "High-speed Spine Drill Midas Rex Legend",
+        "Full-Endoscopic Spine Instrumentation Kits"
+      ],
+      "researchFocus": [
+        "Evaluasi kestabilan biomekanik konstruksi servikotorakal posterior",
+        "Luaran klinis endoskopi dekompresi foraminal stenosis lumbal lansia",
+        "Regenerasi saraf tepi dengan autologus nerve grafting dan konduit kolagen"
+      ]
+    },
+    {
+      "id": "neuro-vascular",
+      "order": "03",
+      "title": "Divisi Neurovaskular dan Endovaskular",
+      "badge": "Advanced Microvascular",
+      "icon": "Activity",
+      "leadDoctor": "Dr. dr. Shafhan Dustur, M.Ked.Klin., Sp.BS",
+      "annualCases": "750+ Kasus Bedah & Intervensi",
+      "summary": "Tata laksana mikrobedah terbuka dan intervensi endovaskular pada aneurisma intrakranial, malformasi arteri-vena (AVM), dural AVF, cavernoma, serta penanganan stroke iskemik akut.",
+      "overview": "Divisi Neurovaskular dan Endovaskular FK USK - RSUDZA merupakan pusat rujukan regional terlengkap untuk kelainan pembuluh darah otak dan medula spinalis di wilayah barat Indonesia. Residen dilatih secara terpadu dalam dua modalitas: mikrobedah terbuka (open microsurgery) dan kateterisasi endovaskular invasif minimal.",
+      "keyTech": [
+        "Hybrid Operating Room",
+        "Biplane Digital Subtraction Angiography",
+        "ICG Videoangiography FLOW 800"
+      ],
+      "trainingHighlights": [
+        "Pelatihan intensif 100 jam di Wet-Lab Mikrobedah FK USK untuk anastomosis arteri end-to-side dan end-to-end",
+        "Keterlibatan langsung pada >50 prosedur Diagnostic Cerebral Angiography (DSA)",
+        "Asistensi mikro-kliping aneurisma sirkulasi anterior dan posterior",
+        "Protokol trombektomi mekanik endovaskular pada window period stroke iskemik hiperakut"
+      ],
+      "facilities": [
+        "Hybrid Operating Suite RSUD dr. Zainoel Abidin",
+        "Biplane Digital Subtraction Angiography (DSA) Suite",
+        "Carl Zeiss Operating Microscope dengan FLOW 800 ICG",
+        "Transducer Doppler Mikro-Vaskular Intraoperatif"
+      ],
+      "researchFocus": [
+        "Hemodinamika aneurisma bifurcation anterior communicating artery",
+        "Evaluasi luaran fungsional pasca-trombektomi mekanik di Aceh",
+        "Rekonstruksi mikrovaskular bypass pada sindroma Moyamoya"
+      ]
+    },
+    {
+      "id": "neuro-oncology",
+      "order": "04",
+      "title": "Divisi Neurooncology",
+      "badge": "Precision Skull Base",
+      "icon": "Target",
+      "leadDoctor": "Dr. dr. Fitra Muhammad, M. Med.Sc., M.Ked.Klin., Sp.BS",
+      "annualCases": "620+ Kasus Reseksi Tumor",
+      "summary": "Reseksi tumor otak primer, glioma ganas, meningioma dasar tengkorak, schwannoma vestibular, dan tumor hipofisis dengan bantuan neuronavigasi 3D dan pemantauan neurofisiologi intraoperatif.",
+      "overview": "Divisi Neurooncology mengelola spektrum terluas kasus neoplasma sistem saraf pusat dan dasar tengkorak. Menggabungkan neuronavigasi mutakhir, awake craniotomy dengan brain mapping fungsional, dan pembedahan endoskopi transnasal.",
+      "keyTech": [
+        "Intraoperative MRI / CT Suite",
+        "Robotic Exoscope",
+        "Endoskopik Transnasal Dasar Tengkorak"
+      ],
+      "trainingHighlights": [
+        "Penguasaan teknik diseksi dasar tengkorak (pendekatan fronto-basal, transpetrosal, dan retrosigmoid)",
+        "Pelatihan pemetaan kortikal intraoperatif pada glioma area elokuen dengan pasien sadar (Awake Craniotomy)",
+        "Pembedahan endoskopi 4-tangan transnasal transsfenoid untuk adenoma hipofisis bersama tim THT",
+        "Integrasi profil genomik molekuler (IDH-1, 1p/19q codeletion) dalam rancangan terapi ajuvan"
+      ],
+      "facilities": [
+        "Intraoperative 3T MRI & High-Field CT Scanner",
+        "Surgical Neuronavigation StealthStation S8",
+        "Olympus & Storz 4K Ultra-HD Neuro-endoscopy Systems",
+        "Cavitron Ultrasonic Surgical Aspirator (CUSA)"
+      ],
+      "researchFocus": [
+        "Kombinasi terapi fotodinamik 5-ALA fluorescence-guided resection pada glioblastoma multiforme",
+        "Analisis molekuler meningioma atipikal dan anaplastik pada populasi Indonesia",
+        "Teknik preservasi fungsi saraf kranialis pada reseksi schwannoma vestibular"
+      ]
+    },
+    {
+      "id": "functional",
+      "order": "05",
+      "title": "Divisi Neurofungsional",
+      "badge": "Neuromodulation Pioneer",
+      "icon": "Cpu",
+      "leadDoctor": "",
+      "annualCases": "250+ Prosedur Neuromodulasi & Fungsional",
+      "summary": "Inovasi Deep Brain Stimulation (DBS) untuk Penyakit Parkinson dan distonia, bedah reseksi epileptogenik terpandu elektrokortikografi (ECoG), serta mikrovaskular dekompresi (MVD) trigeminal neuralgia.",
+      "overview": "Divisi Neurofungsional memimpin kemajuan dalam bedah stereotaktik dan neuromodulasi. Meliputi Deep Brain Stimulation (DBS) untuk gangguan gerak, bedah reseksi epileptogenik presisi, dan penanganan sindrom nyeri neuropatik kronis.",
+      "keyTech": [
+        "Frame-based & Frameless Stereotactic Systems",
+        "Microelectrode Recording (MER)",
+        "Intraoperative ECoG 64-Channel"
+      ],
+      "trainingHighlights": [
+        "Perhitungan koordinat target stereotaktik Subthalamic Nucleus (STN) dan Globus Pallidus internus (GPi)",
+        "Perekaman sinyal neurofisiologi mikroelektroda (Microelectrode Recording / MER) intraoperatif",
+        "Pemasangan grid elektrokortikografi subdural (ECoG) dan Stereo-EEG (sEEG) untuk pemetaan zona bangkitan epilepsi",
+        "Dekompresi mikrovaskular (MVD) saraf kranial V dan VII untuk neuralgia trigeminal dan spasme hemifasial"
+      ],
+      "facilities": [
+        "Leksell Stereotactic System & Software Pemetaan 3D",
+        "FHC Intraoperative Microelectrode Recording (MER)",
+        "Unit Video-EEG Telemetri Presurgikal 32-Channel"
+      ],
+      "researchFocus": [
+        "Efektivitas stimulasi STN vs GPi terhadap kualitas hidup pasien Parkinson di Indonesia",
+        "Hasil kognitif pasca-lobektomi temporal anterior pada epilepsi refrakter"
+      ]
+    },
+    {
+      "id": "pediatric",
+      "order": "06",
+      "title": "Divisi Neuropediatric",
+      "badge": "Pediatric Microsurgery",
+      "icon": "HeartHandshake",
+      "leadDoctor": "Dr. dr. Iskandar, M. Kes., Sp.BS",
+      "annualCases": "400+ Kasus Bedah Saraf Anak",
+      "summary": "Penanganan kasus kelainan kongenital kraniofasial, kraniosinostosis, hidrosefalus neonatus, disrafisme spinal kompleks, dan tumor fossa posterior pediatrik dengan pendekatan multidisiplin.",
+      "overview": "Divisi Neuropediatric menangani spektrum kelainan kongenital dan didapat pada sistem saraf pusat bayi dan anak, mulai dari hidrosefalus neonatus, disrafisme spinal, kraniosinostosis hingga tumor otak anak.",
+      "keyTech": [
+        "Endoscopic Third Ventriculostomy (ETV)",
+        "Distraction Osteogenesis Kraniofasial",
+        "Poli Terpadu Pediatrik"
+      ],
+      "trainingHighlights": [
+        "Teknik Endoscopic Third Ventriculostomy (ETV) dan koagulasi pleksus koroid (CPC) pada bayi",
+        "Koreksi rekonstruksi kraniofasial multidisiplin pada kraniosinostosis kompleks",
+        "Pembedahan mikro reseksi medulloblastoma dan ependymoma fossa posterior",
+        "Tethered cord release dan penutupan mielomeningokel neonatus"
+      ],
+      "facilities": [
+        "Pediatric Operating Suite Terpadu",
+        "Karl Storz Pediatric Flexible & Rigid Neuroendoscopy",
+        "NICU & PICU Bedah Saraf Terintegrasi"
+      ],
+      "researchFocus": [
+        "Prediktor keberhasilan ETV/CPC pada hidrosefalus pasca-meningitis neonatus",
+        "Analisis molekuler subgrup medulloblastoma anak di Indonesia"
+      ]
+    }
+  ]
+}

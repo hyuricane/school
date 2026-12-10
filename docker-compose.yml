@@ -16,5 +16,5 @@ services:
     security_opt:
       - no-new-privileges:true
     volumes:
-      - ./public/api:/usr/share/nginx/html/api
+      - ./public/content:/usr/share/nginx/html/content
       - ./public/images:/usr/share/nginx/html/images

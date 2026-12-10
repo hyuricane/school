@@ -1,0 +1,101 @@
+{
+  "pageHeader": {
+    "badge": "Staf Pengajar & Supervisi Klinis",
+    "title": "Konsulen & Pendidik Klinis",
+    "description": "Tenaga pendidik klinis spesialis bedah saraf yang memegang sertifikasi kolegium, aktif mengajar, membimbing operasi langsung, dan memimpin penelitian bertaraf internasional."
+  },
+  "items": [
+    {
+      "slug": "dr-fitra-muhammad",
+      "name": "Dr. dr. Fitra Muhammad, M. Med.Sc., M.Ked.Klin., Sp.BS",
+      "role": "Ketua Program Studi",
+      "academicRank": "Lektor / Dokter Pendidik Klinis Madya",
+      "specialty": "Onkologi & Skull Base",
+      "avatar": "/images/fitra-muhammad.jpeg",
+      "email": "",
+      "affiliations": [
+        "RSUD dr. Zainoel Abidin",
+        "FK USK"
+      ],
+      "clinicDays": "Senin & Rabu (09:00 - 13:00)",
+      "clinicSchedule": [],
+      "metrics": {
+        "scopusId": "",
+        "hIndex": 22,
+        "citations": 1650
+      },
+      "bio": "",
+      "education": [],
+      "publications": []
+    },
+    {
+      "slug": "dr-imam-hidayat",
+      "name": "Dr. dr. Imam Hidayat, M.Kes, Sp.BS (K) Subsp.N-TB. FINSS. FINPS",
+      "role": "Ketua Divisi Tulang Belakang dan Saraf Tepi",
+      "academicRank": "Lektor / Dokter Pendidik Klinis Madya",
+      "specialty": "Neuro Tulang Belakang",
+      "avatar": "/images/imam-hidayat.jpeg",
+      "email": "",
+      "affiliations": [
+        "RSUD dr. Zainoel Abidin",
+        "RS USK"
+      ],
+      "clinicDays": "Rabu & Jumat (13:00 - 16:00)",
+      "clinicSchedule": [],
+      "metrics": {
+        "scopusId": "",
+        "hIndex": 5,
+        "citations": 26
+      },
+      "bio": "",
+      "education": [],
+      "publications": []
+    },
+    {
+      "slug": "dr-iskandar",
+      "name": "Dr. dr. Iskandar, M. Kes., Sp.BS",
+      "role": "Ketua Divisi Neuropediatric",
+      "academicRank": "Lektor / Dokter Pendidik Klinis Madya",
+      "specialty": "Neuro Onkologi",
+      "avatar": "/images/iskandar.jpeg",
+      "email": "",
+      "affiliations": [
+        "RSUD dr. Zainoel Abidin",
+        "FK USK"
+      ],
+      "clinicDays": "Senin & Kamis (10:00 - 14:00)",
+      "clinicSchedule": [],
+      "metrics": {
+        "scopusId": "",
+        "hIndex": 11,
+        "citations": 430
+      },
+      "bio": "",
+      "education": [],
+      "publications": []
+    },
+    {
+      "slug": "dr-shafhan-dustur",
+      "name": "Dr. dr. Shafhan Dustur, M.Ked.Klin., Sp.BS",
+      "role": "Ketua Divisi Neurotrauma dan Intensive Care",
+      "academicRank": "Lektor / Dokter Pendidik Klinis Madya",
+      "specialty": "Neurovaskular & Endovaskular",
+      "avatar": "/images/shafhan-dustur.jpeg",
+      "email": "",
+      "affiliations": [
+        "RSUD dr. Zainoel Abidin",
+        "RSUD Meuraxa"
+      ],
+      "clinicDays": "Selasa & Jumat (08:00 - 12:00)",
+      "clinicSchedule": [],
+      "metrics": {
+        "scopusId": "",
+        "hIndex": 4,
+        "citations": 26
+      },
+      "bio": "",
+      "education": [],
+      "publications": []
+    }
+  ]
+}

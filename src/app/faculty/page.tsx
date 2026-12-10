@@ -1,28 +1,28 @@
 "use client";
 
-import { ContentImage } from "@/components/ui/ContentImage";
-import { LoadingState } from "@/components/ui/LoadingState";
-import { getFacultyList } from "@/lib/api";
-import type { FacultySummary } from "@/types";
-import { ArrowRight, Award, Calendar } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
+import { getFacultyContent } from "@/lib/content";
+import Link from "next/link";
+import { Calendar, Award, ArrowRight } from "lucide-react";
+import { LoadingState } from "@/components/ui/LoadingState";
+import { ContentImage } from "@/components/ui/ContentImage";
+import type { FacultyContent } from "@/types";
 
 export default function FacultyPage() {
-  const [faculty, setFaculty] = useState<FacultySummary[] | null>(null);
+  const [content, setContent] = useState<FacultyContent | null>(null);
 
   useEffect(() => {
     let isMounted = true;
-    getFacultyList().then((res) => {
-      if (isMounted) setFaculty(res);
+    getFacultyContent().then((res) => {
+      if (isMounted) setContent(res);
     });
     return () => {
       isMounted = false;
     };
   }, []);
 
-  if (!faculty) {
-    return <LoadingState endpoint="/api/v1/faculty/index.json" />;
+  if (!content) {
+    return <LoadingState />;
   }
 
   return (
@@ -30,18 +30,18 @@ export default function FacultyPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 border border-cyan-600/30 dark:border-cyan-500/30 bg-cyan-500/10 dark:bg-cyan-950/40 px-3.5 py-1 text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-300 uppercase tracking-wider">
-            <span>Staf Pengajar & Supervisi Klinis</span>
+            <span>{content.pageHeader.badge}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
-            Konsulen & Pendidik Klinis
+            {content.pageHeader.title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Tenaga pendidik klinis spesialis bedah saraf yang memegang sertifikasi kolegium, aktif mengajar, membimbing operasi langsung, dan memimpin penelitian bertaraf internasional.
+            {content.pageHeader.description}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-200 dark:bg-white/10 p-px">
-          {faculty.map((doc) => (
+          {content.items.map((doc) => (
             <Link
               key={doc.slug}
               href={`/faculty/${doc.slug}`}
@@ -54,7 +54,7 @@ export default function FacultyPage() {
                       src={doc.avatar}
                       fallbackSrc="/images/defaults/avatar-male.svg"
                       alt={doc.name}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <span className="border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900 px-3 py-1 text-xs font-mono text-cyan-800 dark:text-cyan-300">
@@ -80,16 +80,23 @@ export default function FacultyPage() {
                     <span>Jadwal Poli: {doc.clinicDays}</span>
                   </div>
                 )}
-                {doc.hIndex && doc.citations && (
-                  <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-                    <Award className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                    <span>H-Index: {doc.hIndex} ({doc.citations} sitasi)</span>
-                  </div>
-                )}
-                <span className="inline-flex items-center gap-1 text-cyan-700 dark:text-cyan-400 font-semibold group-hover:translate-x-1 transition-transform">
-                  <span>Profil</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
+                <div className="flex items-center justify-between text-slate-600 dark:text-slate-400 pt-1">
+                  {doc.metrics?.hIndex != null ? (
+                    <div className="flex items-center gap-1.5">
+                      <Award className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                      <span>
+                        H-Index: {doc.metrics.hIndex}
+                        {doc.metrics.citations != null ? ` (${doc.metrics.citations} sitasi)` : ""}
+                      </span>
+                    </div>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="inline-flex items-center gap-1 text-cyan-700 dark:text-cyan-400 font-semibold group-hover:translate-x-1 transition-transform">
+                    <span>Profil</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
               </div>
             </Link>
           ))}

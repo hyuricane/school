@@ -1,9 +1,9 @@
-import { getDivisions } from "@/lib/api";
+import { getDivisionsContent } from "@/lib/content";
 import { DivisionDetailClient } from "@/components/divisions/DivisionDetailClient";
 
 export async function generateStaticParams() {
-  const divisions = await getDivisions();
-  return divisions.map((div) => ({
+  const { items } = await getDivisionsContent();
+  return items.map((div) => ({
     id: div.id,
   }));
 }

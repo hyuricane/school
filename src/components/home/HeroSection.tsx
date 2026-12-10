@@ -1,41 +1,35 @@
 import { ContentImage } from "@/components/ui/ContentImage";
-import type { ProgramConfig, StatItem } from "@/types";
+import type { HomeContent, SiteContent } from "@/types";
 import { Award, CheckCircle2 } from "lucide-react";
 
-const MISSIONS = [
-  "Membangun harmonisasi antar-pemangku kepentingan akademik dan klinis di lingkungan FK USK dan RSUD dr. Zainoel Abidin.",
-  "Mengintegrasikan riset translasi, pendidikan berbasis kompetensi, dan peningkatan mutu layanan bedah saraf tersier.",
-  "Mencetak dokter spesialis bedah saraf yang berintelektualitas tinggi, beretika luhur, terampil dalam mikrobedah, dan berdaya saing global.",
-  "Menyelenggarakan pelayanan bedah saraf komprehensif yang berorientasi pada keselamatan pasien (patient safety) dan kedokteran berbasis bukti.",
-  "Melaksanakan pengabdian kepada masyarakat melalui edukasi pencegahan trauma, stroke, serta kolaborasi jejaring rujukan regional dan nasional.",
-];
-
 export function HeroSection({
-  config,
-  stats,
+  site,
+  home,
 }: {
-  config: ProgramConfig;
-  stats: StatItem[];
+  site: SiteContent;
+  home: HomeContent;
 }) {
+  const hasVisualPanel = Boolean(home.intro.image) || home.stats.length > 0;
+
   return (
     <>
-      {/* SECTION 1: Department Title Band (#e7ede7) */}
+      {/* SECTION 1: Department Title Band */}
       <section className="bg-[#e7ede7] dark:bg-[#0e1713] border-b border-slate-200/80 dark:border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b7612] dark:text-amber-400">
-                {config.program.institution}
+                {home.banner.eyebrow}
               </div>
               <h1 className="mt-1 text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-[#224203] dark:text-white">
-                DEPARTEMEN ILMU BEDAH SARAF
+                {home.banner.title}
               </h1>
             </div>
-            {config.program.accreditation && (
+            {site.accreditation && (
               <div className="inline-flex items-center gap-2 border border-[#0f480a]/25 dark:border-emerald-500/30 bg-white/80 dark:bg-emerald-950/40 px-3 py-1.5 text-xs font-medium text-[#0f480a] dark:text-emerald-300 self-start sm:self-auto">
                 <Award className="h-3.5 w-3.5 text-[#c99a1e] dark:text-amber-400" />
                 <span>
-                  Akreditasi {config.program.accreditation.rating} ({config.program.accreditation.body})
+                  Akreditasi {site.accreditation.rating} ({site.accreditation.body})
                 </span>
               </div>
             )}
@@ -43,128 +37,100 @@ export function HeroSection({
         </div>
       </section>
 
-      {/* SECTION 2: Editorial Intro + Institutional Visual Split (50/50 on #f9f9f9) */}
+      {/* SECTION 2: Editorial Intro + Optional Visual / Stats Split */}
       <section className="bg-[#f9f9f9] dark:bg-[#090d16] py-12 md:py-16 border-b border-slate-200/80 dark:border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-            {/* Left Column: Editorial Headline + Paragraphs */}
+          <div
+            className={`grid grid-cols-1 gap-10 lg:gap-14 items-start ${
+              hasVisualPanel ? "lg:grid-cols-2" : "max-w-4xl"
+            }`}
+          >
+            {/* Editorial Headline + Paragraphs */}
             <div className="space-y-5">
               <h2 className="text-2xl sm:text-3xl font-bold leading-snug text-[#224203] dark:text-white">
-                Sinergi, Unggul, dan Berdampak untuk Kemajuan Ilmu Bedah Saraf Indonesia
+                {home.intro.headline}
               </h2>
 
               <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-                <p>
-                  Ilmu Bedah Saraf merupakan cabang ilmu kedokteran spesialis yang berfokus pada
-                  pencegahan, diagnosis, penatalaksanaan bedah, serta rehabilitasi gangguan pada
-                  sistem saraf pusat, sistem saraf tepi, tulang belakang, dan pembuluh darah otak.
-                  Kompleksitas anatomi dan fisiologi sistem saraf menuntut presisi tinggi,
-                  penguasaan teknologi mikrobedah, serta pendekatan klinis yang komprehensif.
-                </p>
-                <p>
-                  Sebagai salah satu pusat pendidikan, penelitian, dan pelayanan bedah saraf
-                  unggulan di Sumatera dan Indonesia, Departemen Ilmu Bedah Saraf{" "}
-                  <strong>{config.program.institution}</strong> bersama{" "}
-                  <strong>{config.program.hospital}</strong> berkomitmen mengembangkan ilmu
-                  pengetahuan dan mutu pelayanan melalui tridarma perguruan tinggi.
-                </p>
-                <p>
-                  {config.program.description} Program pendidikan dokter spesialis (PPDS) kami
-                  berorientasi pada keunggulan akademik, profesionalisme klinis, simulasi wet-lab
-                  mikrobedah berstandar internasional, serta praktik kedokteran berbasis bukti (
-                  <em>evidence-based medicine</em>).
-                </p>
-              </div>
-
-              {/* <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  href="/curriculum"
-                  className="inline-flex items-center gap-2 bg-[#0f480a] dark:bg-emerald-600 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#1a6113] dark:hover:bg-emerald-500 transition-colors"
-                >
-                  <span>Kurikulum & 4 Tahap</span>
-                  <ChevronRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/admission"
-                  className="inline-flex items-center gap-2 border border-[#0f480a]/40 dark:border-emerald-500/40 bg-white dark:bg-slate-900 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0f480a] dark:text-emerald-300 hover:bg-[#e7ede7] dark:hover:bg-emerald-950/60 transition-colors"
-                >
-                  <FileText className="h-4 w-4" />
-                  <span>Panduan Seleksi PPDS</span>
-                </Link>
-              </div> */}
-            </div>
-
-            {/* Right Column: Institutional Photo + 4 Stats Grid */}
-            <div className="border border-slate-200 dark:border-white/10 bg-[#0d1f14] text-white overflow-hidden">
-              {config.program.heroImage && (
-                <div className="aspect-[16/9] w-full bg-[#0d1f14] border-b border-white/15 overflow-hidden">
-                  <ContentImage
-                    src={config.program.heroImage}
-                    fallbackSrc="/images/defaults/hero-department.svg"
-                    alt={config.program.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              )}
-
-              {stats?.length > 0 && (
-                <div className="grid grid-cols-2 gap-px bg-white/15 p-px">
-                  {stats.map((stat) => (
-                    <div key={stat.id} className="bg-[#0d1f14] p-4">
-                      <div className="text-2xl sm:text-3xl font-extrabold text-[#ddb533] tracking-tight">
-                        {stat.value}
-                      </div>
-                      <div className="mt-1 text-xs font-semibold text-white">
-                        {stat.label}
-                      </div>
-                      <div className="mt-0.5 text-[11px] text-emerald-100/65">
-                        {stat.subtext}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: Visi & Misi (50/50 Split on #e7ede7) */}
-      <section className="bg-[#e7ede7] dark:bg-[#0e1713] py-14 md:py-16 border-b border-slate-200/80 dark:border-white/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-            {/* Left: Visi Kami */}
-            <div className="space-y-3">
-              <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
-                Visi Kami
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold leading-snug text-[#224203] dark:text-white">
-                Menjadikan Departemen Ilmu Bedah Saraf FK USK – RSUD dr. Zainoel Abidin sebagai
-                rumah akademik yang harmonis, unggul dalam layanan, pendidikan, dan penelitian
-                bedah saraf di tingkat nasional dan Asia Tenggara.
-              </h2>
-            </div>
-
-            {/* Right: Misi */}
-            <div className="space-y-4">
-              <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
-                Misi
-              </div>
-              <ul className="space-y-3">
-                {MISSIONS.map((mission, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-3 text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed"
-                  >
-                    <CheckCircle2 className="h-4 w-4 text-[#0f480a] dark:text-emerald-400 shrink-0 mt-1" />
-                    <span>{mission}</span>
-                  </li>
+                {home.intro.paragraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
                 ))}
-              </ul>
+              </div>
             </div>
+
+            {/* Optional Right Column: Institutional Photo + Stats Grid */}
+            {hasVisualPanel && (
+              <div className="border border-slate-200 dark:border-white/10 bg-[#0d1f14] text-white overflow-hidden">
+                {home.intro.image && (
+                  <div className="aspect-[16/9] w-full bg-[#0d1f14] border-b border-white/15 overflow-hidden">
+                    <ContentImage
+                      src={home.intro.image}
+                      fallbackSrc="/images/defaults/hero-department.svg"
+                      alt={site.brand.programName}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+
+                {home.stats.length > 0 && (
+                  <div className="grid grid-cols-2 gap-px bg-white/15 p-px">
+                    {home.stats.map((stat) => (
+                      <div key={stat.id} className="bg-[#0d1f14] p-4">
+                        <div className="text-2xl sm:text-3xl font-extrabold text-[#ddb533] tracking-tight">
+                          {stat.value}
+                        </div>
+                        <div className="mt-1 text-xs font-semibold text-white">
+                          {stat.label}
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-emerald-100/65">
+                          {stat.subtext}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
+
+      {/* SECTION 3: Visi & Misi */}
+      {(home.visionMission.vision || home.visionMission.missions.length > 0) && (
+        <section className="bg-[#e7ede7] dark:bg-[#0e1713] py-14 md:py-16 border-b border-slate-200/80 dark:border-white/10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+              {/* Left: Visi Kami */}
+              <div className="space-y-3">
+                <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
+                  {home.visionMission.visionLabel}
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold leading-snug text-[#224203] dark:text-white">
+                  {home.visionMission.vision}
+                </h2>
+              </div>
+
+              {/* Right: Misi */}
+              <div className="space-y-4">
+                <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#b38714] dark:text-amber-400">
+                  {home.visionMission.missionLabel}
+                </div>
+                <ul className="space-y-3">
+                  {home.visionMission.missions.map((mission, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-3 text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-[#0f480a] dark:text-emerald-400 shrink-0 mt-1" />
+                      <span>{mission}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

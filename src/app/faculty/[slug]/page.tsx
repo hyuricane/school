@@ -1,9 +1,9 @@
-import { getFacultyList } from "@/lib/api";
+import { getFacultyContent } from "@/lib/content";
 import { FacultyDetailClient } from "@/components/faculty/FacultyDetailClient";
 
 export async function generateStaticParams() {
-  const faculty = await getFacultyList();
-  return faculty.map((doc) => ({
+  const { items } = await getFacultyContent();
+  return items.map((doc) => ({
     slug: doc.slug,
   }));
 }

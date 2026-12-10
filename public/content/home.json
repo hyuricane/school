@@ -1,0 +1,54 @@
+{
+  "banner": {
+    "eyebrow": "Fakultas Kedokteran Universitas Syiah Kuala",
+    "title": "DEPARTEMEN ILMU BEDAH DIRI"
+  },
+  "intro": {
+    "headline": "Sinergi, Unggul, dan Berdampak untuk Kemajuan Ilmu Bedah Saraf Indonesia",
+    "paragraphs": [
+      "Ilmu Bedah Saraf merupakan cabang ilmu kedokteran spesialis yang berfokus pada pencegahan, diagnosis, penatalaksanaan bedah, serta rehabilitasi gangguan pada sistem saraf pusat, sistem saraf tepi, tulang belakang, dan pembuluh darah otak. Kompleksitas anatomi dan fisiologi sistem saraf menuntut presisi tinggi, penguasaan teknologi mikrobedah, serta pendekatan klinis yang komprehensif.",
+      "Sebagai salah satu pusat pendidikan, penelitian, dan pelayanan bedah saraf unggulan di Sumatera dan Indonesia, Departemen Ilmu Bedah Saraf Fakultas Kedokteran Universitas Syiah Kuala bersama RSUD dr. Zainoel Abidin berkomitmen mengembangkan ilmu pengetahuan dan mutu pelayanan melalui tridarma perguruan tinggi.",
+      "Program pendidikan dokter spesialis (PPDS) kami berorientasi pada keunggulan akademik, profesionalisme klinis, simulasi wet-lab mikrobedah berstandar internasional, serta praktik kedokteran berbasis bukti (evidence-based medicine)."
+    ],
+    "image": ""
+  },
+  "stats": [],
+  "visionMission": {
+    "visionLabel": "Visi Kami",
+    "vision": "Menjadikan Departemen Ilmu Bedah Saraf FK USK – RSUD dr. Zainoel Abidin sebagai rumah akademik yang harmonis, unggul dalam layanan, pendidikan, dan penelitian bedah saraf di tingkat nasional dan Asia Tenggara.",
+    "missionLabel": "Misi",
+    "missions": [
+      "Membangun harmonisasi antar-pemangku kepentingan akademik dan klinis di lingkungan FK USK dan RSUD dr. Zainoel Abidin.",
+      "Mengintegrasikan riset translasi, pendidikan berbasis kompetensi, dan peningkatan mutu layanan bedah saraf tersier.",
+      "Mencetak dokter spesialis bedah saraf yang berintelektualitas tinggi, beretika luhur, terampil dalam mikrobedah, dan berdaya saing global.",
+      "Menyelenggarakan pelayanan bedah saraf komprehensif yang berorientasi pada keselamatan pasien (patient safety) dan kedokteran berbasis bukti.",
+      "Melaksanakan pengabdian kepada masyarakat melalui edukasi pencegahan trauma, stroke, serta kolaborasi jejaring rujukan regional dan nasional."
+    ]
+  },
+  "sections": {
+    "education": {
+      "eyebrow": "Pendidikan Spesialis",
+      "title": "Program Pendidikan dan Pelatihan",
+      "description": "Program pendidikan kami memberikan pengalaman klinis bertahap, simulasi mikrobedah, dan pendampingan penelitian yang komprehensif selama 5 tahun (10 semester)."
+    },
+    "research": {
+      "eyebrow": "Kontribusi Ilmiah",
+      "title": "Riset dan Inovasi",
+      "description": "Publikasi internasional bereputasi dan inovasi klinis dari staf pengajar serta residen Departemen Ilmu Bedah Saraf FK USK."
+    },
+    "faculty": {
+      "eyebrow": "Ahli",
+      "title": "Para Ahli Departemen",
+      "description": "Staf pengajar dan konsulen bedah saraf FK USK – RSUD dr. Zainoel Abidin yang membimbing pendidikan klinis, operasi subspesialis, dan penelitian residen."
+    },
+    "facilities": {
+      "eyebrow": "Infrastruktur & Dampak",
+      "title": "Fasilitas Pelatihan & Jejaring Layanan",
+      "description": "Dukungan fasilitas laboratorium mikrobedah, kamar operasi hibrida, dan jejaring rumah sakit pendidikan untuk pengabdian serta pelayanan bedah saraf di Aceh."
+    },
+    "contact": {
+      "eyebrow": "Sekretariat Departemen",
+      "title": "Contact Info"
+    }
+  }
+}

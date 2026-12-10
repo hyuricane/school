@@ -1,0 +1,27 @@
+{
+  "pageHeader": {
+    "badge": "Kurikulum Pendidikan Spesialis (5 Tahun / 10 Semester)",
+    "title": "Judul Halaman Kurikulum",
+    "description": "Deskripsi pengantar halaman kurikulum."
+  },
+  "stages": [
+    {
+      "stage": "01",
+      "id": "tahap-1",
+      "name": "Nama Tahap Pendidikan",
+      "semesters": "Semester 1 - 2",
+      "duration": "12 Bulan",
+      "badge": "Label Singkat Tahap",
+      "focus": "Penjelasan fokus utama pembelajaran pada tahap ini.",
+      "competencies": [
+        "Target kompetensi 1",
+        "Target kompetensi 2"
+      ],
+      "hospitalRotations": [
+        "RSUD dr. Zainoel Abidin",
+        "RS Universitas Syiah Kuala"
+      ],
+      "logbookTarget": "≥ 80 prosedur terasistensi / mandiri tersupervisi"
+    }
+  ]
+}

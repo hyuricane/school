@@ -1,17 +1,17 @@
 "use client";
 
 import { LoadingState } from "@/components/ui/LoadingState";
-import { getAdmissionInfo } from "@/lib/api";
-import type { AdmissionInfo } from "@/types";
+import { getAdmissionContent } from "@/lib/content";
+import type { AdmissionContent } from "@/types";
 import { Award, Calendar, CheckCircle2, GraduationCap } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function AdmissionPage() {
-  const [admission, setAdmission] = useState<AdmissionInfo | null>(null);
+  const [admission, setAdmission] = useState<AdmissionContent | null>(null);
 
   useEffect(() => {
     let isMounted = true;
-    getAdmissionInfo().then((res) => {
+    getAdmissionContent().then((res) => {
       if (isMounted) setAdmission(res);
     });
     return () => {
@@ -20,7 +20,7 @@ export default function AdmissionPage() {
   }, []);
 
   if (!admission) {
-    return <LoadingState endpoint="/api/v1/admission/requirements.json" />;
+    return <LoadingState />;
   }
 
   return (
@@ -30,17 +30,17 @@ export default function AdmissionPage() {
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 border border-cyan-600/30 dark:border-cyan-500/30 bg-cyan-500/10 dark:bg-cyan-950/40 px-3.5 py-1 text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-300 uppercase tracking-wider">
             <GraduationCap className="h-3.5 w-3.5" />
-            <span>Penerimaan Dokter Spesialis (PPDS)</span>
+            <span>{admission.pageHeader.badge}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
-            Panduan Seleksi & Syarat Masuk
+            {admission.pageHeader.title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Informasi komprehensif bagi calon peserta didik spesialis (PPDS) Bedah Saraf FK USK - RSUD dr. Zainoel Abidin mengenai kriteria eligibilitas, jadwal intake, tahapan seleksi psikomotorik wet-lab, dan beasiswa.
+            {admission.pageHeader.description}
           </p>
         </div>
 
-        {/* Intake Schedule Cards - sharp panels */}
+        {/* Intake Schedule Cards */}
         {admission.intakePeriods.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {admission.intakePeriods.map((period, i) => (
@@ -61,15 +61,23 @@ export default function AdmissionPage() {
                 <div className="space-y-2.5 text-xs">
                   <div className="flex justify-between text-slate-600 dark:text-slate-300">
                     <span className="text-slate-500 dark:text-slate-400">Pendaftaran Online:</span>
-                    <span className="font-semibold text-slate-900 dark:text-white">{period.registration}</span>
+                    <span className="font-semibold text-slate-900 dark:text-white">
+                      {period.registration}
+                    </span>
                   </div>
                   <div className="flex justify-between text-slate-600 dark:text-slate-300">
-                    <span className="text-slate-500 dark:text-slate-400">Jadwal Ujian & Seleksi:</span>
-                    <span className="font-semibold text-cyan-700 dark:text-cyan-400">{period.selectionDate}</span>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      Jadwal Ujian & Seleksi:
+                    </span>
+                    <span className="font-semibold text-cyan-700 dark:text-cyan-400">
+                      {period.selectionDate}
+                    </span>
                   </div>
                   <div className="flex justify-between text-slate-600 dark:text-slate-300">
                     <span className="text-slate-500 dark:text-slate-400">Mulai Perkuliahan:</span>
-                    <span className="font-semibold text-slate-900 dark:text-white">{period.commencement}</span>
+                    <span className="font-semibold text-slate-900 dark:text-white">
+                      {period.commencement}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -77,7 +85,7 @@ export default function AdmissionPage() {
           </div>
         )}
 
-        {/* 5 Selection Stages (Bento inspired by ai-coe numbered style) */}
+        {/* Selection Stages */}
         {admission.selectionStages.length > 0 && (
           <div className="space-y-6">
             {admission.selectionStages.length > 1 && (
@@ -87,10 +95,7 @@ export default function AdmissionPage() {
             )}
             <div className="grid grid-cols-1 md:grid-cols-5 gap-px bg-slate-200 dark:bg-white/10 p-px">
               {admission.selectionStages.map((stage) => (
-                <div
-                  key={stage.step}
-                  className="bg-white dark:bg-[#090d16] p-5 space-y-3"
-                >
+                <div key={stage.step} className="bg-white dark:bg-[#090d16] p-5 space-y-3">
                   <div className="flex h-9 w-9 items-center justify-center bg-cyan-500/10 border border-cyan-500/30 font-mono text-sm font-bold text-cyan-700 dark:text-cyan-400">
                     {stage.step}
                   </div>
@@ -128,7 +133,10 @@ export default function AdmissionPage() {
                   </div>
                   <ul className="space-y-2.5">
                     {req.items.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300"
+                      >
                         <CheckCircle2 className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
@@ -166,9 +174,7 @@ export default function AdmissionPage() {
                   <span className="text-[10px] text-cyan-700 dark:text-cyan-400 uppercase tracking-wider">
                     {fund.type}
                   </span>
-                  <h3 className="text-xs font-bold text-slate-900 dark:text-white">
-                    {fund.name}
-                  </h3>
+                  <h3 className="text-xs font-bold text-slate-900 dark:text-white">{fund.name}</h3>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
                     {fund.coverage}
                   </p>

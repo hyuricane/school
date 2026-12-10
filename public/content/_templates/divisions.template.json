@@ -1,0 +1,36 @@
+{
+  "pageHeader": {
+    "badge": "Pusat Unggulan Sub-Spesialisasi",
+    "title": "Divisi Sub-Spesialis Bedah Saraf",
+    "description": "Deskripsi pengantar halaman daftar divisi."
+  },
+  "items": [
+    {
+      "id": "slug-divisi-unik",
+      "order": "01",
+      "title": "Divisi Contoh Sub-Spesialisasi",
+      "badge": "Label Keunggulan",
+      "icon": "Activity",
+      "leadDoctor": "Nama Ketua Divisi (kosongkan jika belum ditetapkan)",
+      "annualCases": "500+ Kasus per Tahun",
+      "summary": "Ringkasan singkat yang tampil di kartu daftar divisi.",
+      "overview": "Penjelasan lengkap yang tampil di halaman detail divisi (/divisions/slug-divisi-unik).",
+      "keyTech": [
+        "Teknologi Unggulan 1",
+        "Teknologi Unggulan 2"
+      ],
+      "trainingHighlights": [
+        "Sorotan pelatihan residen 1",
+        "Sorotan pelatihan residen 2"
+      ],
+      "facilities": [
+        "Fasilitas khusus divisi 1",
+        "Fasilitas khusus divisi 2"
+      ],
+      "researchFocus": [
+        "Topik riset & tesis residen 1",
+        "Topik riset & tesis residen 2"
+      ]
+    }
+  ]
+}
