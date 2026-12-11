@@ -1,27 +1,33 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { getDivisionById } from "@/lib/content";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Microscope, FileText } from "lucide-react";
 import { LoadingState } from "@/components/ui/LoadingState";
 import type { Division } from "@/types";
 
-export function DivisionDetailClient({ id }: { id: string }) {
-  const [division, setDivision] = useState<Division | null>(null);
-  const [error, setError] = useState(false);
+export function DivisionDetailClient() {
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id")?.trim() || "";
+
+  const [state, setState] = useState<{
+    id: string;
+    division: Division | null;
+    error: boolean;
+  }>({ id: "", division: null, error: false });
 
   useEffect(() => {
+    if (!id) return;
     let isMounted = true;
     getDivisionById(id)
       .then((res) => {
-        if (isMounted) {
-          if (!res) setError(true);
-          else setDivision(res);
-        }
+        if (!isMounted) return;
+        setState({ id, division: res, error: !res });
       })
       .catch(() => {
-        if (isMounted) setError(true);
+        if (isMounted) setState({ id, division: null, error: true });
       });
 
     return () => {
@@ -29,7 +35,7 @@ export function DivisionDetailClient({ id }: { id: string }) {
     };
   }, [id]);
 
-  if (error) {
+  if (!id || (state.id === id && state.error)) {
     return (
       <div className="py-24 max-w-5xl mx-auto px-4 text-center">
         <h2 className="text-xl font-mono text-red-500 uppercase">Divisi tidak ditemukan (404)</h2>
@@ -43,9 +49,11 @@ export function DivisionDetailClient({ id }: { id: string }) {
     );
   }
 
-  if (!division) {
+  if (state.id !== id || !state.division) {
     return <LoadingState />;
   }
+
+  const division = state.division;
 
   return (
     <div className="py-12 md:py-20">

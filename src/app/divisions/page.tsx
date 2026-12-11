@@ -62,7 +62,7 @@ export default function DivisionsPage() {
             return (
               <Link
                 key={div.id}
-                href={`/divisions/${div.id}`}
+                href={`/divisions/detail?id=${encodeURIComponent(div.id)}`}
                 className="group relative bg-white dark:bg-[#090d16] p-6 hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors flex flex-col justify-between"
               >
                 <div>

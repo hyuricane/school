@@ -37,7 +37,7 @@ export function FacultySpotlight({
           {faculty.map((doc) => (
             <Link
               key={doc.slug}
-              href={`/faculty/${doc.slug}`}
+              href={`/faculty/detail?slug=${encodeURIComponent(doc.slug)}`}
               className="group bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:border-[#0f480a] dark:hover:border-emerald-500/60 transition-colors flex flex-col text-center"
             >
               {/* Avatar Portrait */}

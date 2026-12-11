@@ -14,7 +14,7 @@
       "leadDoctor": "Nama Ketua Divisi (kosongkan jika belum ditetapkan)",
       "annualCases": "500+ Kasus per Tahun",
       "summary": "Ringkasan singkat yang tampil di kartu daftar divisi.",
-      "overview": "Penjelasan lengkap yang tampil di halaman detail divisi (/divisions/slug-divisi-unik).",
+      "overview": "Penjelasan lengkap yang tampil di halaman detail divisi (/divisions/detail?id=slug-divisi-unik).",
       "keyTech": [
         "Teknologi Unggulan 1",
         "Teknologi Unggulan 2"

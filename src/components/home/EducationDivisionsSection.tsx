@@ -89,7 +89,7 @@ export function EducationDivisionsSection({
                   {divisions.map((div) => (
                     <Link
                       key={div.id}
-                      href={`/divisions/${div.id}`}
+                      href={`/divisions/detail?id=${encodeURIComponent(div.id)}`}
                       className="group flex items-center justify-between gap-2 py-4 px-2 hover:bg-[#e7ede7]/50 dark:hover:bg-emerald-950/30 transition-colors"
                     >
                       <h3 className="text-base font-semibold text-[#0f480a] dark:text-emerald-300 group-hover:underline">

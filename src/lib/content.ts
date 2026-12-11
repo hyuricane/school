@@ -11,10 +11,7 @@ import type {
   SiteContent,
 } from "@/types";
 
-let serverPromise: Promise<string> | null = null;
-
-async function getBaseUrl(): Promise<string> {
-  // In browser runtime, relative URLs fetch directly from /content/*.json
+function getBaseUrl(): string {
   if (typeof window !== "undefined") {
     return "";
   }
@@ -27,59 +24,11 @@ async function getBaseUrl(): Promise<string> {
     return process.env.NEXT_PUBLIC_CONTENT_URL.replace(/\/$/, "");
   }
 
-  const port = process.env.PORT || "3000";
-  try {
-    const res = await fetch(`http://127.0.0.1:${port}/content/site.json`, {
-      method: "HEAD",
-    });
-    if (res.ok) {
-      return `http://127.0.0.1:${port}`;
-    }
-  } catch {
-    // Fallback to temporary internal HTTP server during Next.js SSG build
-  }
-
-  if (!serverPromise) {
-    serverPromise = (async () => {
-      const http = await import("node:http");
-      const fs = await import("node:fs");
-      const path = await import("node:path");
-
-      return new Promise<string>((resolve) => {
-        const server = http.createServer((req, res) => {
-          const rawUrl = req.url || "/";
-          const parsedPath = rawUrl.split("?")[0];
-          const filePath = path.join(process.cwd(), "public", parsedPath);
-
-          if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-            res.writeHead(200, {
-              "Content-Type": "application/json",
-              "Access-Control-Allow-Origin": "*",
-            });
-            fs.createReadStream(filePath).pipe(res);
-          } else {
-            res.writeHead(404, {
-              "Content-Type": "application/json",
-            });
-            res.end(JSON.stringify({ error: "Content file not found" }));
-          }
-        });
-
-        server.listen(0, "127.0.0.1", () => {
-          const address = server.address();
-          const boundPort = typeof address === "object" && address ? address.port : 0;
-          server.unref();
-          resolve(`http://127.0.0.1:${boundPort}`);
-        });
-      });
-    })();
-  }
-
-  return serverPromise;
+  return "";
 }
 
 export async function fetchContent<T>(fileName: string): Promise<T> {
-  const baseUrl = await getBaseUrl();
+  const baseUrl = getBaseUrl();
   const normalized = fileName.startsWith("/") ? fileName : `/content/${fileName}`;
   const url = `${baseUrl}${normalized}`;
 

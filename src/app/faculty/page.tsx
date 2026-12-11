@@ -44,7 +44,7 @@ export default function FacultyPage() {
           {content.items.map((doc) => (
             <Link
               key={doc.slug}
-              href={`/faculty/${doc.slug}`}
+              href={`/faculty/detail?slug=${encodeURIComponent(doc.slug)}`}
               className="group bg-white dark:bg-[#090d16] p-6 hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors flex flex-col justify-between"
             >
               <div>

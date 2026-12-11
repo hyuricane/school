@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { getFacultyBySlug } from "@/lib/content";
 import Link from "next/link";
 import { ArrowLeft, Mail, GraduationCap, Calendar, BookOpen, ExternalLink } from "lucide-react";
@@ -8,20 +9,26 @@ import { LoadingState } from "@/components/ui/LoadingState";
 import { ContentImage } from "@/components/ui/ContentImage";
 import type { FacultyMember } from "@/types";
 
-export function FacultyDetailClient({ slug }: { slug: string }) {
-  const [doc, setDoc] = useState<FacultyMember | null>(null);
-  const [error, setError] = useState(false);
+export function FacultyDetailClient() {
+  const searchParams = useSearchParams();
+  const slug = searchParams.get("slug")?.trim() || "";
+
+  const [state, setState] = useState<{
+    slug: string;
+    doc: FacultyMember | null;
+    error: boolean;
+  }>({ slug: "", doc: null, error: false });
 
   useEffect(() => {
+    if (!slug) return;
     let isMounted = true;
     getFacultyBySlug(slug)
       .then((res) => {
         if (!isMounted) return;
-        if (res) setDoc(res);
-        else setError(true);
+        setState({ slug, doc: res, error: !res });
       })
       .catch(() => {
-        if (isMounted) setError(true);
+        if (isMounted) setState({ slug, doc: null, error: true });
       });
 
     return () => {
@@ -29,7 +36,7 @@ export function FacultyDetailClient({ slug }: { slug: string }) {
     };
   }, [slug]);
 
-  if (error) {
+  if (!slug || (state.slug === slug && state.error)) {
     return (
       <div className="py-24 max-w-4xl mx-auto px-4 text-center">
         <h2 className="text-xl font-mono text-red-500 uppercase">
@@ -45,10 +52,11 @@ export function FacultyDetailClient({ slug }: { slug: string }) {
     );
   }
 
-  if (!doc) {
+  if (state.slug !== slug || !state.doc) {
     return <LoadingState />;
   }
 
+  const doc = state.doc;
   const hasSchedule = doc.clinicSchedule.length > 0 || Boolean(doc.clinicDays);
   const hasEducation = doc.education.length > 0;
 

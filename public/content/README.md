@@ -12,8 +12,8 @@ Setiap file JSON di bawah ini terhubung langsung ke halaman atau bagian tertentu
 | `site.json` | **Global (Semua Halaman)**: Navbar (judul, logo terang/gelap, menu navigasi), Footer, kontak sekretariat, dan badge akreditasi. |
 | `home.json` | **Halaman Beranda (`/`)**: Banner judul departemen, headline & paragraf pembuka, foto utama, angka statistik, Visi & Misi, serta judul tiap seksi beranda. |
 | `curriculum.json` | **Halaman Kurikulum (`/curriculum`)** & ringkasan tahapan di Beranda. |
-| `divisions.json` | **Halaman Daftar Divisi (`/divisions`)**, daftar divisi di Beranda, **dan** halaman detail tiap divisi (`/divisions/<id>`). |
-| `faculty.json` | **Halaman Daftar Konsulen (`/faculty`)**, bagian *Para Ahli Departemen* di Beranda, **dan** halaman profil tiap konsulen (`/faculty/<slug>`). |
+| `divisions.json` | **Halaman Daftar Divisi (`/divisions`)**, daftar divisi di Beranda, **dan** halaman detail tiap divisi (`/divisions/detail?id=<id>`). |
+| `faculty.json` | **Halaman Daftar Konsulen (`/faculty`)**, bagian *Para Ahli Departemen* di Beranda, **dan** halaman profil tiap konsulen (`/faculty/detail?slug=<slug>`). |
 | `facilities.json` | **Halaman Fasilitas (`/facilities`)** & kartu fasilitas di Beranda. |
 | `research.json` | **Halaman Riset & Publikasi (`/research`)** & bagian *Riset dan Inovasi* di Beranda. |
 | `admission.json` | **Halaman Penerimaan PPDS (`/admission`)** & blok jadwal pendaftaran di Beranda. |
